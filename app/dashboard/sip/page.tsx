@@ -82,11 +82,11 @@ export default function SIPPage() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-4xl font-bold">SIP Calculator</h1>
-          <p className="text-white/50 mt-2">Plan your wealth creation journey</p>
+          <p className="text-muted-foreground mt-2">Plan your wealth creation journey</p>
         </div>
         {!user && (
           <Link href="/login">
-            <button className="px-6 py-3 bg-white text-black font-medium rounded-lg hover:bg-white/90 transition-colors">
+            <button className="px-6 py-3 bg-card text-background font-medium rounded-lg hover:bg-white/90 transition-colors">
               Login to Save
             </button>
           </Link>
@@ -96,7 +96,7 @@ export default function SIPPage() {
       <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr]">
         {/* Calculator */}
         <div className="space-y-6">
-          <div className="p-6 rounded-xl border border-white/10 bg-white/5">
+          <div className="p-6 rounded-2xl border border-border/40 bg-card">
             <div className="flex items-center gap-2 mb-6">
               <Calculator className="w-5 h-5 text-blue-400" />
               <h2 className="text-xl font-semibold">Configuration</h2>
@@ -104,25 +104,25 @@ export default function SIPPage() {
 
             <div className="grid gap-6 md:grid-cols-2">
               <div>
-                <label className="block text-sm text-white/50 mb-2">Fund Name (Optional)</label>
+                <label className="block text-sm text-muted-foreground mb-2">Fund Name (Optional)</label>
                 <input
                   value={fundName}
                   onChange={(e) => setFundName(e.target.value)}
                   placeholder="e.g., Nifty 50 Index Fund"
-                  className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder:text-white/20 focus:outline-none focus:border-blue-500/50 transition-colors"
+                  className="w-full px-4 py-3 bg-card border border-border/40 rounded-lg text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-blue-500/50 transition-colors"
                 />
               </div>
               <div>
-                <label className="block text-sm text-white/50 mb-2">Monthly Investment (₹)</label>
+                <label className="block text-sm text-muted-foreground mb-2">Monthly Investment (₹)</label>
                 <input
                   type="number"
                   value={amount}
                   onChange={(e) => setAmount(Number(e.target.value))}
-                  className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white font-bold focus:outline-none focus:border-blue-500/50 transition-colors"
+                  className="w-full px-4 py-3 bg-card border border-border/40 rounded-lg text-foreground font-bold focus:outline-none focus:border-blue-500/50 transition-colors"
                 />
               </div>
               <div>
-                <label className="block text-sm text-white/50 mb-2">Duration (Months)</label>
+                <label className="block text-sm text-muted-foreground mb-2">Duration (Months)</label>
                 <div className="flex items-center gap-2">
                   <input
                     type="range"
@@ -133,11 +133,11 @@ export default function SIPPage() {
                     onChange={(e) => setMonths(Number(e.target.value))}
                     className="flex-1"
                   />
-                  <span className="w-16 text-right font-medium text-white">{months}m</span>
+                  <span className="w-16 text-right font-medium text-foreground">{months}m</span>
                 </div>
               </div>
               <div>
-                <label className="block text-sm text-white/50 mb-2">Expected Return (% p.a)</label>
+                <label className="block text-sm text-muted-foreground mb-2">Expected Return (% p.a)</label>
                 <div className="flex items-center gap-2">
                   <input
                     type="range"
@@ -148,7 +148,7 @@ export default function SIPPage() {
                     onChange={(e) => setExpected(Number(e.target.value))}
                     className="flex-1"
                   />
-                  <span className="w-16 text-right font-medium text-white">{expected}%</span>
+                  <span className="w-16 text-right font-medium text-foreground">{expected}%</span>
                 </div>
               </div>
             </div>
@@ -178,10 +178,10 @@ export default function SIPPage() {
                   <Line
                     type="monotone"
                     dataKey="value"
-                    stroke="#3B82F6"
+                    stroke="#FFFFFF"
                     strokeWidth={3}
                     dot={false}
-                    activeDot={{ r: 6, fill: '#3B82F6', stroke: '#fff', strokeWidth: 2 }}
+                    activeDot={{ r: 6, fill: '#FFFFFF', stroke: '#0A0A0A', strokeWidth: 2 }}
                   />
                 </LineChart>
               </ResponsiveContainer>
@@ -200,20 +200,20 @@ export default function SIPPage() {
         {/* Results & History */}
         <div className="space-y-6">
           {/* Results Card */}
-          <div className="p-6 rounded-xl border border-white/10 bg-gradient-to-br from-green-500/10 to-transparent">
+          <div className="p-6 rounded-xl border border-border/40 bg-gradient-to-br from-green-500/10 to-transparent">
             <h2 className="text-xl font-semibold mb-6">Projection</h2>
             <div className="space-y-6">
               <div>
-                <p className="text-sm text-white/50 mb-1">Total Investment</p>
-                <p className="text-2xl font-bold text-white">₹{invested.toLocaleString()}</p>
+                <p className="text-sm text-muted-foreground mb-1">Total Investment</p>
+                <p className="text-2xl font-bold text-foreground">₹{invested.toLocaleString()}</p>
               </div>
               <div>
-                <p className="text-sm text-white/50 mb-1">Estimated Returns</p>
+                <p className="text-sm text-muted-foreground mb-1">Estimated Returns</p>
                 <p className="text-2xl font-bold text-green-400">₹{profit.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}</p>
               </div>
-              <div className="pt-4 border-t border-white/10">
-                <p className="text-sm text-white/50 mb-1">Maturity Value</p>
-                <p className="text-4xl font-bold text-white">₹{fv.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}</p>
+              <div className="pt-4 border-t border-border/40">
+                <p className="text-sm text-muted-foreground mb-1">Maturity Value</p>
+                <p className="text-4xl font-bold text-foreground">₹{fv.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}</p>
               </div>
             </div>
 
@@ -221,7 +221,7 @@ export default function SIPPage() {
               <button
                 onClick={handleSave}
                 disabled={saving || !fundName.trim()}
-                className="w-full mt-8 py-3 bg-white text-black font-medium rounded-lg hover:bg-white/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full mt-8 py-3 bg-card text-background font-medium rounded-lg hover:bg-white/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {saving ? "Saving..." : "Save Projection"}
               </button>
@@ -230,9 +230,9 @@ export default function SIPPage() {
 
           {/* History List */}
           {user && (
-            <div className="rounded-xl border border-white/10 overflow-hidden">
-              <div className="p-4 border-b border-white/10 flex items-center gap-2 bg-white/5">
-                <History className="w-4 h-4 text-white/40" />
+            <div className="rounded-xl border border-border/40 overflow-hidden">
+              <div className="p-4 border-b border-border/40 flex items-center gap-2 bg-card">
+                <History className="w-4 h-4 text-muted-foreground" />
                 <h3 className="font-medium">Saved Simulations</h3>
               </div>
               <div className="max-h-[300px] overflow-y-auto">
@@ -241,19 +241,19 @@ export default function SIPPage() {
                     <div
                       key={sim.id || i}
                       onClick={() => loadSimulation(sim)}
-                      className="p-4 border-b border-white/5 hover:bg-white/5 cursor-pointer transition-colors group"
+                      className="p-4 border-b border-border/40 hover:bg-background/40 cursor-pointer transition-colors group"
                     >
                       <div className="flex items-center justify-between mb-1">
-                        <p className="font-medium text-white">{sim.fundName}</p>
-                        <ArrowRight className="w-4 h-4 text-white/20 group-hover:text-white/60 transition-colors" />
+                        <p className="font-medium text-foreground">{sim.fundName}</p>
+                        <ArrowRight className="w-4 h-4 text-muted-foreground/50 group-hover:text-muted-foreground transition-colors" />
                       </div>
-                      <p className="text-xs text-white/40">
+                      <p className="text-xs text-muted-foreground">
                         ₹{sim.sipAmount}/m • {sim.durationMonths}m • {sim.expectedReturn}%
                       </p>
                     </div>
                   ))
                 ) : (
-                  <div className="p-8 text-center text-white/30 text-sm">
+                  <div className="p-8 text-center text-muted-foreground/70 text-sm">
                     No saved simulations yet
                   </div>
                 )}

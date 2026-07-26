@@ -84,7 +84,7 @@ export default function Hero3DScene() {
             <div className="absolute top-16 left-1/2 -translate-x-1/2 flex gap-8 text-sm font-mono opacity-60">
                 <span className="text-blue-400 animate-pulse">NIFTY</span>
                 <span className="text-green-400 animate-pulse">+2.4%</span>
-                <span className="text-yellow-400 animate-pulse">₹</span>
+                <span className="text-yellow-400 animate-pulse"><span className="font-sans">₹</span></span>
             </div>
 
             <style jsx>{`

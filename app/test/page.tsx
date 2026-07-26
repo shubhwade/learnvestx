@@ -1,5 +1,6 @@
 "use client";
 
+import CanvasTextDemo from "@/components/ui/canvas-text-demo";
 import { useEffect, useState } from "react";
 
 export default function TestPage() {
@@ -69,6 +70,10 @@ export default function TestPage() {
     <div className="min-h-screen bg-gray-900 text-white p-8">
       <div className="max-w-4xl mx-auto">
         <h1 className="text-3xl font-bold mb-8">API Smoke Tests</h1>
+
+        <div className="mb-8 rounded-xl border border-gray-700 bg-gray-800 p-4">
+          <CanvasTextDemo />
+        </div>
 
         {loading && <p className="text-gray-400">Running tests...</p>}
 

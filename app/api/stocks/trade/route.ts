@@ -31,7 +31,7 @@ export async function POST(request: Request) {
     const totalCost = price * quantity;
 
     if (type === "BUY") {
-      if (user.virtualBalance.toNumber && user.virtualBalance.toNumber() < totalCost || !user.virtualBalance.toNumber && user.virtualBalance < totalCost) {
+      if (Number(user.virtualBalance) < totalCost) {
         return NextResponse.json({ error: "Insufficient balance" }, { status: 400 });
       }
 

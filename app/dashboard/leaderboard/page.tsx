@@ -70,11 +70,11 @@ export default function LeaderboardPage() {
   const rest = data.slice(3);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 font-sans">
       {/* Header */}
       <div>
-        <h1 className="text-4xl font-bold text-white">Leaderboard</h1>
-        <p className="text-white/50 mt-2">Top performers ranked by performance</p>
+        <h1 className="text-4xl font-bold text-foreground font-display tracking-tight">Leaderboard</h1>
+        <p className="text-muted-foreground mt-2">Top performers ranked by performance</p>
       </div>
 
       {/* Tabs */}
@@ -86,9 +86,9 @@ export default function LeaderboardPage() {
             <button
               key={t.id}
               onClick={() => setTab(t.id as typeof tab)}
-              className={`px-4 py-2 rounded-lg flex items-center gap-2 text-sm font-medium transition-all ${isActive
-                  ? 'bg-white text-black'
-                  : 'bg-white/5 text-white/60 border border-white/10 hover:border-white/20'
+              className={`px-4 py-2 rounded flex items-center gap-2 text-sm font-semibold transition-all ${isActive
+                  ? 'bg-foreground text-background'
+                  : 'bg-card text-muted-foreground border border-border/40 hover:text-foreground hover:bg-accent'
                 }`}
             >
               <Icon className="w-4 h-4" />
@@ -101,20 +101,20 @@ export default function LeaderboardPage() {
       {loading ? (
         <div className="space-y-6">
           <div className="flex items-end justify-center gap-4 py-8">
-            <div className="w-24 h-28 bg-white/5 rounded-t-xl animate-pulse" />
-            <div className="w-28 h-36 bg-white/5 rounded-t-xl animate-pulse" />
-            <div className="w-24 h-24 bg-white/5 rounded-t-xl animate-pulse" />
+            <div className="w-24 h-28 bg-card border border-border/40 rounded-t-xl animate-pulse" />
+            <div className="w-28 h-36 bg-card border border-border/40 rounded-t-xl animate-pulse" />
+            <div className="w-24 h-24 bg-card border border-border/40 rounded-t-xl animate-pulse" />
           </div>
           <div className="space-y-3">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="h-14 bg-white/5 rounded-lg animate-pulse" />
+              <div key={i} className="h-14 bg-card border border-border/40 rounded animate-pulse" />
             ))}
           </div>
         </div>
       ) : data.length === 0 ? (
-        <div className="text-center py-16 rounded-xl bg-white/5 border border-white/10">
-          <Trophy className="w-12 h-12 mx-auto text-white/20 mb-4" />
-          <p className="text-white/40">No rankings available yet</p>
+        <div className="text-center py-16 rounded-2xl bg-card border border-border/40">
+          <Trophy className="w-12 h-12 mx-auto text-muted-foreground/20 mb-4" />
+          <p className="text-muted-foreground">No rankings available yet</p>
         </div>
       ) : (
         <>
@@ -123,56 +123,56 @@ export default function LeaderboardPage() {
             <div className="flex items-end justify-center gap-3 py-4">
               {/* 2nd Place */}
               <div className="flex flex-col items-center">
-                <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white/60 font-medium mb-2">
+                <div className="w-12 h-12 rounded-full bg-card border border-border/40 flex items-center justify-center text-muted-foreground font-semibold mb-2">
                   {getInitials(top3[1].name, top3[1].email)}
                 </div>
-                <p className="text-sm font-medium text-white/70 mb-1 truncate max-w-[80px]">
+                <p className="text-sm font-semibold text-foreground mb-1 truncate max-w-[80px] font-sans">
                   {top3[1].name || top3[1].email.split("@")[0]}
                 </p>
-                <p className="text-xs text-white/40 mb-2">{formatScore(top3[1])}</p>
-                <div className="w-20 h-20 bg-white/10 rounded-t-lg flex items-center justify-center border-t border-x border-white/10">
-                  <span className="text-2xl font-bold text-white/50">2</span>
+                <p className="text-xs text-muted-foreground mb-2 font-mono">{formatScore(top3[1])}</p>
+                <div className="w-20 h-20 bg-card rounded-t-lg flex items-center justify-center border-t border-x border-border/40">
+                  <span className="text-2xl font-bold text-muted-foreground/50 font-display">2</span>
                 </div>
               </div>
 
               {/* 1st Place */}
               <div className="flex flex-col items-center -mt-4">
-                <div className="w-14 h-14 rounded-full bg-white/20 flex items-center justify-center text-white font-medium mb-2">
+                <div className="w-14 h-14 rounded-full bg-card border border-border/40 flex items-center justify-center text-foreground font-semibold mb-2">
                   {getInitials(top3[0].name, top3[0].email)}
                 </div>
-                <p className="text-sm font-semibold text-white mb-1 truncate max-w-[90px]">
+                <p className="text-sm font-bold text-foreground mb-1 truncate max-w-[90px] font-sans">
                   {top3[0].name || top3[0].email.split("@")[0]}
                 </p>
-                <p className="text-xs text-white/50 mb-2">{formatScore(top3[0])}</p>
-                <div className="w-24 h-28 bg-white/15 rounded-t-lg flex items-center justify-center border-t border-x border-white/20">
-                  <span className="text-3xl font-bold text-white/70">1</span>
+                <p className="text-xs text-muted-foreground mb-2 font-mono">{formatScore(top3[0])}</p>
+                <div className="w-24 h-28 bg-card rounded-t-lg flex items-center justify-center border-t border-x border-border/40">
+                  <span className="text-3xl font-bold text-foreground/75 font-display">1</span>
                 </div>
               </div>
 
               {/* 3rd Place */}
               <div className="flex flex-col items-center">
-                <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white/60 font-medium mb-2">
+                <div className="w-12 h-12 rounded-full bg-card border border-border/40 flex items-center justify-center text-muted-foreground font-semibold mb-2">
                   {getInitials(top3[2].name, top3[2].email)}
                 </div>
-                <p className="text-sm font-medium text-white/70 mb-1 truncate max-w-[80px]">
+                <p className="text-sm font-semibold text-foreground mb-1 truncate max-w-[80px] font-sans">
                   {top3[2].name || top3[2].email.split("@")[0]}
                 </p>
-                <p className="text-xs text-white/40 mb-2">{formatScore(top3[2])}</p>
-                <div className="w-20 h-16 bg-white/10 rounded-t-lg flex items-center justify-center border-t border-x border-white/10">
-                  <span className="text-2xl font-bold text-white/50">3</span>
+                <p className="text-xs text-muted-foreground mb-2 font-mono">{formatScore(top3[2])}</p>
+                <div className="w-20 h-16 bg-card rounded-t-lg flex items-center justify-center border-t border-x border-border/40">
+                  <span className="text-2xl font-bold text-muted-foreground/50 font-display">3</span>
                 </div>
               </div>
             </div>
           )}
 
           {/* Rest of Leaderboard */}
-          <div className="rounded-xl border border-white/10 overflow-hidden">
-            <div className="p-4 border-b border-white/10 bg-white/5 flex items-center justify-between">
-              <span className="text-sm text-white/50 font-medium">Rank</span>
-              <span className="text-sm text-white/50 font-medium">{getScoreLabel()}</span>
+          <div className="rounded-2xl border border-border/40 bg-card overflow-hidden">
+            <div className="p-4 border-b border-border/40 bg-background/20 flex items-center justify-between">
+              <span className="text-sm text-muted-foreground font-semibold">Rank</span>
+              <span className="text-sm text-muted-foreground font-semibold">{getScoreLabel()}</span>
             </div>
 
-            <div className="divide-y divide-white/5">
+            <div className="divide-y divide-border/40">
               {(top3.length < 3 ? data : rest).map((user, i) => {
                 const rank = top3.length < 3 ? i + 1 : i + 4;
                 const isCurrentUser = currentUser?.id === user.id;
@@ -181,30 +181,30 @@ export default function LeaderboardPage() {
                   <div
                     key={user.id}
                     className={`flex items-center justify-between p-4 transition-colors ${isCurrentUser
-                        ? 'bg-white/10'
-                        : 'hover:bg-white/5'
+                        ? 'bg-primary/10'
+                        : 'hover:bg-background/40'
                       }`}
                   >
                     <div className="flex items-center gap-4">
-                      <div className="w-8 h-8 flex items-center justify-center rounded-lg bg-white/5">
-                        <span className="text-sm font-bold text-white/40">#{rank}</span>
+                      <div className="w-8 h-8 flex items-center justify-center rounded bg-background border border-border/40">
+                        <span className="text-sm font-bold text-muted-foreground font-mono">#{rank}</span>
                       </div>
 
-                      <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white/60 font-medium text-sm">
+                      <div className="w-10 h-10 rounded-full bg-background border border-border/40 flex items-center justify-center text-muted-foreground font-semibold text-sm">
                         {getInitials(user.name, user.email)}
                       </div>
 
                       <div>
-                        <p className="font-medium text-white/80">
+                        <p className="font-semibold text-foreground">
                           {user.name || user.email.split("@")[0]}
                           {isCurrentUser && (
-                            <span className="ml-2 text-xs text-white/40 bg-white/10 px-2 py-0.5 rounded">You</span>
+                            <span className="ml-2 text-xs font-mono text-primary bg-primary/20 px-2 py-0.5 rounded">You</span>
                           )}
                         </p>
                       </div>
                     </div>
 
-                    <p className="font-semibold text-white/70">{formatScore(user)}</p>
+                    <p className="font-bold text-foreground font-mono">{formatScore(user)}</p>
                   </div>
                 );
               })}

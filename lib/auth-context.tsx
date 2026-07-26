@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { api } from "./api";
 import posthog from "posthog-js";
+import { SessionProvider, useSession, signOut as nextAuthSignOut } from "next-auth/react";
 
 type User = {
   id: number;
@@ -23,6 +24,39 @@ type AuthContextType = {
 };
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
+
+function AuthStateSync({ children, setUser, setLoading }: { children: ReactNode; setUser: (u: User | null) => void; setLoading: (l: boolean) => void }) {
+  const { data: session, status } = useSession();
+
+  useEffect(() => {
+    if (status === "authenticated" && (session as any)?.accessToken) {
+      const currentToken = localStorage.getItem("accessToken");
+      if (currentToken !== (session as any).accessToken) {
+        localStorage.setItem("accessToken", (session as any).accessToken);
+        setLoading(true);
+        api.auth
+          .me()
+          .then((userData) => {
+            setUser(userData);
+            posthog.identify(userData.id.toString(), {
+              email: userData.email,
+              name: userData.name
+            });
+            if (["/", "/login", "/signup"].includes(window.location.pathname)) {
+              window.location.href = "/dashboard";
+            }
+          })
+          .catch(() => {
+            localStorage.removeItem("accessToken");
+            setUser(null);
+          })
+          .finally(() => setLoading(false));
+      }
+    }
+  }, [session, status, setUser, setLoading]);
+
+  return <>{children}</>;
+}
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -68,7 +102,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     localStorage.removeItem("accessToken");
     setUser(null);
     posthog.reset();
-    window.location.href = "/login";
+    nextAuthSignOut({ redirect: false }).then(() => {
+      window.location.href = "/login";
+    });
   };
 
   const refreshUser = async () => {
@@ -81,9 +117,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, signup, logout, refreshUser }}>
-      {children}
-    </AuthContext.Provider>
+    <SessionProvider>
+      <AuthContext.Provider value={{ user, loading, login, signup, logout, refreshUser }}>
+        <AuthStateSync setUser={setUser} setLoading={setLoading}>
+          {children}
+        </AuthStateSync>
+      </AuthContext.Provider>
+    </SessionProvider>
   );
 }
 
@@ -94,3 +134,4 @@ export function useAuth() {
   }
   return context;
 }
+

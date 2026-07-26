@@ -127,24 +127,24 @@ export default function LessonDetailPage() {
     if (!content) return "";
     return content
       // Horizontal rules
-      .replace(/^---$/gim, '<hr class="border-white/10 my-8" />')
+      .replace(/^---$/gim, '<hr class="border-border/40 my-8" />')
       // Headers with proper spacing
-      .replace(/^### (.*$)/gim, '<h3 class="text-lg font-semibold text-white mt-8 mb-4">$1</h3>')
-      .replace(/^## (.*$)/gim, '<h2 class="text-2xl font-bold text-white mt-10 mb-5 pb-3 border-b border-white/20">$1</h2>')
-      .replace(/^# (.*$)/gim, '<h1 class="text-3xl font-bold text-white mt-6 mb-6">$1</h1>')
+      .replace(/^### (.*$)/gim, '<h3 class="text-lg font-semibold text-foreground font-display mt-8 mb-4">$1</h3>')
+      .replace(/^## (.*$)/gim, '<h2 class="text-2xl font-bold text-foreground font-display mt-10 mb-5 pb-3 border-b border-border/40">$1</h2>')
+      .replace(/^# (.*$)/gim, '<h1 class="text-3xl font-bold text-foreground font-display mt-6 mb-6">$1</h1>')
       // Bold and italic
-      .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-semibold">$1</strong>')
-      .replace(/\*Source: (.*?)\*/g, '<p class="text-green-400/80 text-sm mt-3 mb-6 italic border-l-2 border-green-400/50 pl-4">📚 Source: $1</p>')
-      .replace(/\*(.*?)\*/g, '<em class="text-white/80">$1</em>')
+      .replace(/\*\*(.*?)\*\*/g, '<strong class="text-foreground font-semibold">$1</strong>')
+      .replace(/\*Source: (.*?)\*/g, '<p class="text-green-400/80 text-sm mt-3 mb-6 italic border-l-2 border-green-400/50 pl-4">Source: $1</p>')
+      .replace(/\*(.*?)\*/g, '<em class="text-muted-foreground">$1</em>')
       // Special characters
-      .replace(/✓/g, '<span class="text-green-400 font-bold">✓</span>')
-      .replace(/❌/g, '<span class="text-red-400">❌</span>')
-      .replace(/✅/g, '<span class="text-green-400">✅</span>')
+      .replace(/\u2713/g, '<span class="text-foreground font-bold">check</span>')
+      .replace(/\u274C/g, '<span class="text-foreground">x</span>')
+      .replace(/\u2705/g, '<span class="text-foreground">check</span>')
       // Lists with proper indentation
-      .replace(/^- (.*$)/gim, '<li class="ml-6 my-2 text-white/80 list-disc">$1</li>')
-      .replace(/^\d+\. (.*$)/gim, '<li class="ml-6 my-2 text-white/80 list-decimal">$1</li>')
+      .replace(/^- (.*$)/gim, '<li class="ml-6 my-2 text-muted-foreground list-disc">$1</li>')
+      .replace(/^\d+\. (.*$)/gim, '<li class="ml-6 my-2 text-muted-foreground list-decimal">$1</li>')
       // Paragraphs
-      .replace(/\n\n/g, '</p><p class="text-white/70 leading-relaxed my-4 text-base">')
+      .replace(/\n\n/g, '</p><p class="text-muted-foreground leading-relaxed my-4 text-base">')
       .replace(/\n/g, '<br/>');
   };
 
@@ -152,8 +152,8 @@ export default function LessonDetailPage() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-4 border-white/20 border-t-white mx-auto mb-4"></div>
-          <p className="text-white/50">Loading lesson...</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-4 border-border/40 border-t-white mx-auto mb-4"></div>
+          <p className="text-muted-foreground">Loading lesson...</p>
         </div>
       </div>
     );
@@ -162,9 +162,9 @@ export default function LessonDetailPage() {
   if (!lesson) {
     return (
       <div className="text-center py-20">
-        <BookOpen className="w-16 h-16 mx-auto text-white/20 mb-4" />
-        <h2 className="text-xl text-white/60 mb-2">Lesson not found</h2>
-        <Link href="/dashboard/lessons" className="text-blue-400 hover:underline">Back to lessons</Link>
+        <BookOpen className="w-16 h-16 mx-auto text-muted-foreground/20 mb-4" />
+        <h2 className="text-xl text-muted-foreground mb-2">Lesson not found</h2>
+        <Link href="/dashboard/lessons" className="text-primary hover:underline">Back to lessons</Link>
       </div>
     );
   }
@@ -175,46 +175,46 @@ export default function LessonDetailPage() {
   const videos = youtubeResources[lesson.title] || defaultVideos;
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6">
+    <div className="max-w-4xl mx-auto space-y-6 font-sans">
       {/* Back */}
-      <Link href="/dashboard/lessons" className="inline-flex items-center gap-2 text-white/50 hover:text-white">
+      <Link href="/dashboard/lessons" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground">
         <ArrowLeft className="w-4 h-4" />
         <span>Back to lessons</span>
       </Link>
 
       {/* Header */}
-      <div className="p-6 rounded-xl bg-white/5 border border-white/10">
+      <div className="p-6 rounded-2xl bg-card border border-border/40">
         <div className="flex items-center gap-3 mb-3">
           <div className={`p-2 rounded-lg ${config.bgColor}`}>
             <Icon className={`w-5 h-5 ${config.color}`} />
           </div>
-          <span className={`text-sm font-medium ${config.color}`}>{lesson.category}</span>
-          <span className="text-white/30">•</span>
-          <div className="flex items-center gap-1 text-white/50 text-sm">
+          <span className={`text-sm font-semibold font-mono ${config.color}`}>{lesson.category}</span>
+          <span className="text-muted-foreground/30 font-mono">•</span>
+          <div className="flex items-center gap-1 text-muted-foreground text-sm font-mono">
             <Clock className="w-4 h-4" />
             <span>{config.duration} read</span>
           </div>
         </div>
-        <h1 className="text-3xl font-bold text-white">{lesson.title}</h1>
+        <h1 className="text-3xl font-bold text-foreground font-display tracking-tight">{lesson.title}</h1>
       </div>
 
       {/* Content */}
-      <article className="px-8 py-10 rounded-xl bg-white/5 border border-white/10">
+      <article className="px-8 py-10 rounded-2xl bg-card border border-border/40">
         <div
           className="prose prose-invert prose-lg max-w-none leading-relaxed"
-          dangerouslySetInnerHTML={{ __html: `<div class="text-white/80 leading-relaxed text-base">${renderMarkdown(lesson.content)}</div>` }}
+          dangerouslySetInnerHTML={{ __html: `<div class="text-muted-foreground leading-relaxed text-base">${renderMarkdown(lesson.content)}</div>` }}
         />
       </article>
 
       {/* YouTube Resources */}
-      <div className="p-6 rounded-xl bg-white/5 border border-white/10">
+      <div className="p-6 rounded-2xl bg-card border border-border/40">
         <div className="flex items-center gap-3 mb-4">
           <div className="p-2 rounded-lg bg-red-500/10">
             <Youtube className="w-5 h-5 text-red-400" />
           </div>
           <div>
-            <h3 className="text-lg font-bold text-white">Video Resources</h3>
-            <p className="text-white/50 text-sm">Learn from top educators</p>
+            <h3 className="text-lg font-bold text-foreground font-display tracking-tight">Video Resources</h3>
+            <p className="text-muted-foreground text-sm">Learn from top educators</p>
           </div>
         </div>
 
@@ -225,16 +225,16 @@ export default function LessonDetailPage() {
               href={video.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 p-4 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 hover:border-red-500/30 transition-all group"
+              className="flex items-center gap-3 p-4 rounded-lg bg-background hover:bg-accent border border-border/40 hover:border-red-500/30 transition-all group"
             >
               <div className="p-2 rounded-lg bg-red-500/20">
                 <Play className="w-4 h-4 text-red-400" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="font-medium text-white truncate group-hover:text-red-400">{video.title}</p>
-                <p className="text-sm text-white/50">{video.channel}</p>
+                <p className="font-medium text-foreground truncate group-hover:text-red-400">{video.title}</p>
+                <p className="text-sm text-muted-foreground">{video.channel}</p>
               </div>
-              <ExternalLink className="w-4 h-4 text-white/30 group-hover:text-red-400" />
+              <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-red-400" />
             </a>
           ))}
         </div>
@@ -245,11 +245,11 @@ export default function LessonDetailPage() {
         <button
           onClick={handleMarkComplete}
           disabled={completed || marking}
-          className={`flex-1 py-3 px-6 rounded-lg font-medium flex items-center justify-center gap-2 transition-all ${completed
-            ? 'bg-green-500/20 text-green-400 border border-green-500/30'
+          className={`flex-1 py-3 px-6 rounded font-semibold flex items-center justify-center gap-2 transition-all ${completed
+            ? 'bg-green-500/20 text-green-400 border border-green-500/30 font-mono'
             : marking
-              ? 'bg-white/50 text-black/50 cursor-wait'
-              : 'bg-white text-black hover:bg-white/90'
+              ? 'bg-foreground/50 text-background/50 cursor-wait'
+              : 'bg-foreground text-background hover:bg-foreground/90'
             }`}
         >
           <CheckCircle2 className={`w-5 h-5 ${marking ? 'animate-spin' : ''}`} />
@@ -257,23 +257,23 @@ export default function LessonDetailPage() {
         </button>
 
         <Link href="/dashboard/quiz" className="flex-1">
-          <button className="w-full py-3 px-6 rounded-lg font-medium bg-blue-500/20 text-blue-400 border border-blue-500/30 hover:bg-blue-500/30 transition-all">
+          <button className="w-full py-3 px-6 rounded font-semibold bg-card border border-border/40 text-foreground hover:bg-accent transition-all">
             Take Quiz
           </button>
         </Link>
       </div>
 
       {/* Navigation */}
-      <div className="flex justify-between pt-4 border-t border-white/10">
+      <div className="flex justify-between pt-4 border-t border-border/40">
         {nav.prev ? (
-          <Link href={`/dashboard/lessons/${nav.prev.id}`} className="flex items-center gap-2 text-white/50 hover:text-white group">
+          <Link href={`/dashboard/lessons/${nav.prev.id}`} className="flex items-center gap-2 text-muted-foreground hover:text-foreground group">
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
             <span className="text-sm">{nav.prev.title}</span>
           </Link>
         ) : <div />}
 
         {nav.next ? (
-          <Link href={`/dashboard/lessons/${nav.next.id}`} className="flex items-center gap-2 text-white/50 hover:text-white text-right group">
+          <Link href={`/dashboard/lessons/${nav.next.id}`} className="flex items-center gap-2 text-muted-foreground hover:text-foreground text-right group">
             <span className="text-sm">{nav.next.title}</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </Link>

@@ -1,19 +1,34 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Outfit, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/lib/auth-context";
 import { PHProvider } from "./providers/PostHogProvider";
 import PostHogPageView from "./providers/PostHogPageView";
-// import { AICopilot } from "@/components/ai/AICopilot";
+import { cn } from "@/lib/utils";
 
+const inter = Inter({ 
+  subsets: ["latin"], 
+  variable: "--font-inter",
+  display: 'swap',
+});
 
-const inter = Inter({ subsets: ["latin"] });
+const outfit = Outfit({ 
+  subsets: ["latin"], 
+  variable: "--font-outfit",
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({ 
+  subsets: ["latin"], 
+  variable: "--font-mono",
+  display: 'swap',
+});
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#000000',
+  themeColor: '#0A0A0A',
 };
 
 export const metadata: Metadata = {
@@ -85,13 +100,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
+    <html lang="en" className={cn(inter.variable, outfit.variable, jetbrainsMono.variable, "font-sans dark")}>
+      <body className="antialiased selection:bg-[#333333] selection:text-white">
         <PHProvider>
           <PostHogPageView />
           <AuthProvider>
             {children}
-            {/* <AICopilot /> */}
           </AuthProvider>
         </PHProvider>
       </body>

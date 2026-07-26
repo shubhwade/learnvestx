@@ -16,7 +16,7 @@ export function Tabs({ tabs, value, onChange, className }: TabsProps) {
   return (
     <div
       className={cn(
-        "inline-flex items-center rounded-2xl border border-slate-200 bg-white p-1 shadow-sm",
+        "inline-flex items-center rounded-2xl border border-border/40 bg-card p-1",
         className
       )}
     >
@@ -29,8 +29,8 @@ export function Tabs({ tabs, value, onChange, className }: TabsProps) {
             className={cn(
               "px-4 py-2 text-sm font-semibold rounded-xl transition",
               active
-                ? "bg-[#0A2342] text-white shadow-md"
-                : "text-slate-600 hover:text-[#0A2342]"
+                ? "bg-foreground text-background"
+                : "text-muted-foreground hover:text-foreground"
             )}
             type="button"
           >

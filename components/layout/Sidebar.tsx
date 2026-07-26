@@ -38,7 +38,7 @@ export function Sidebar({ className }: SidebarProps) {
   return (
     <aside
       className={cn(
-        "hidden lg:flex lg:w-64 lg:flex-col border-r border-white/10 bg-black p-6",
+        "hidden lg:flex lg:w-64 lg:flex-col border-r border-border/40 bg-card p-6",
         className
       )}
     >
@@ -48,14 +48,13 @@ export function Sidebar({ className }: SidebarProps) {
           alt="LearnVestX"
           width={180}
           height={40}
-          className="h-10 w-auto object-contain bg-black"
+          className="h-10 w-auto object-contain bg-transparent"
           priority
         />
       </Link>
 
       <nav className="space-y-1 flex-1">
         {navItems.map((item) => {
-          // Dashboard should only be active on exact match, other items can match sub-paths
           const active = item.href === "/dashboard"
             ? pathname === "/dashboard"
             : pathname === item.href || pathname.startsWith(item.href + '/');
@@ -65,10 +64,10 @@ export function Sidebar({ className }: SidebarProps) {
               key={item.href}
               href={item.href}
               className={cn(
-                "flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors",
+                "flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all border border-transparent",
                 active
-                  ? "bg-white text-black"
-                  : "text-muted hover:text-white hover:bg-white/5"
+                  ? "bg-background border-border/40 text-foreground font-semibold shadow-sm"
+                  : "text-muted-foreground hover:text-foreground hover:bg-white/5"
               )}
             >
               <Icon className="h-5 w-5" />

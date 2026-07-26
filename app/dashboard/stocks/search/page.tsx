@@ -108,9 +108,9 @@ export default function StockSearchTradePage() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
-          <p className="text-white/60 mb-4">Please log in to trade stocks</p>
+          <p className="text-muted-foreground mb-4">Please log in to trade stocks</p>
           <Link href="/login">
-            <button className="px-6 py-3 bg-white text-black font-medium rounded-lg">Login</button>
+            <button className="px-6 py-3 bg-card text-background font-medium rounded-lg">Login</button>
           </Link>
         </div>
       </div>
@@ -118,72 +118,72 @@ export default function StockSearchTradePage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 font-sans">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-4">
-          <Link href="/dashboard/stocks" className="p-2 hover:bg-white/10 rounded-lg transition-colors">
-            <ArrowLeft className="w-5 h-5" />
+          <Link href="/dashboard/stocks" className="p-2 hover:bg-background/40 rounded-lg transition-colors border border-transparent hover:border-border/40 bg-card">
+            <ArrowLeft className="w-5 h-5 text-foreground" />
           </Link>
           <div>
-            <h1 className="text-3xl font-bold">Search & Trade</h1>
-            <p className="text-white/50 mt-1">Select a stock to buy or sell</p>
+            <h1 className="text-3xl font-bold font-display tracking-tight">Search & Trade</h1>
+            <p className="text-muted-foreground mt-1">Select a stock to buy or sell</p>
           </div>
         </div>
-        <div className="flex items-center gap-2 px-4 py-2 rounded-lg border border-white/10 bg-white/5">
+        <div className="flex items-center gap-2 px-4 py-2 rounded-lg border border-border/40 bg-card">
           <Wallet className="w-4 h-4 text-green-400" />
-          <span className="text-sm text-white/60">Balance:</span>
-          <span className="font-bold text-white">₹{Number(user.virtualBalance).toLocaleString()}</span>
+          <span className="text-sm text-muted-foreground">Balance:</span>
+          <span className="font-bold text-foreground font-mono">₹{Number(user.virtualBalance).toLocaleString()}</span>
         </div>
       </div>
 
       {/* Alerts */}
       {error && (
-        <div className="p-4 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400">
+        <div className="p-4 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 font-mono text-sm">
           {error}
         </div>
       )}
       {success && (
-        <div className="p-4 rounded-lg bg-green-500/10 border border-green-500/20 text-green-400">
+        <div className="p-4 rounded-lg bg-green-500/10 border border-green-500/20 text-green-400 font-mono text-sm">
           {success}
         </div>
       )}
 
       <div className="grid gap-6 lg:grid-cols-[1fr_400px]">
         {/* Stock Browser */}
-        <div className="rounded-xl border border-white/10 overflow-hidden">
-          <div className="p-4 border-b border-white/10">
+        <div className="rounded-2xl border border-border/40 bg-card overflow-hidden">
+          <div className="p-4 border-b border-border/40">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
               <input
                 type="text"
                 placeholder="Search stocks... (RELIANCE, TCS, INFY)"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:border-white/30"
+                className="w-full pl-10 pr-4 py-3 bg-background border border-border/40 rounded text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-border focus:ring-1 focus:ring-border"
               />
             </div>
           </div>
-          <div className="max-h-[500px] overflow-y-auto">
+          <div className="max-h-[500px] overflow-y-auto divide-y divide-border/40">
             {filteredStocks.map((stock) => (
               <button
                 key={stock.symbol}
                 onClick={() => setSelectedSymbol(stock.symbol)}
-                className={`w-full px-4 py-3 flex items-center justify-between border-b border-white/5 transition-colors ${selectedSymbol === stock.symbol ? 'bg-blue-500/20' : 'hover:bg-white/5'
+                className={`w-full px-4 py-3 flex items-center justify-between border-b border-border/40 transition-colors ${selectedSymbol === stock.symbol ? 'bg-primary/10' : 'hover:bg-background/40'
                   }`}
               >
                 <div className="text-left">
-                  <p className="font-semibold text-white">{stock.symbol}</p>
-                  <p className="text-sm text-white/40">{stock.name}</p>
+                  <p className="font-semibold text-foreground font-sans">{stock.symbol}</p>
+                  <p className="text-sm text-muted-foreground font-sans">{stock.name}</p>
                 </div>
                 <div className="text-right">
-                  <p className="font-medium text-white">₹{stock.price.toLocaleString()}</p>
-                  <p className="text-xs text-white/40">{stock.sector}</p>
+                  <p className="font-medium text-foreground font-mono">₹{stock.price.toLocaleString()}</p>
+                  <p className="text-xs text-muted-foreground font-mono">{stock.sector}</p>
                 </div>
               </button>
             ))}
             {filteredStocks.length === 0 && (
-              <div className="p-8 text-center text-white/40">
+              <div className="p-8 text-center text-muted-foreground font-mono">
                 No stocks found matching "{searchQuery}"
               </div>
             )}
@@ -191,19 +191,19 @@ export default function StockSearchTradePage() {
         </div>
 
         {/* Trade Panel */}
-        <div className="rounded-xl border border-white/10 overflow-hidden h-fit">
+        <div className="rounded-2xl border border-border/40 bg-card overflow-hidden h-fit">
           {selectedSymbol && quote ? (
             <>
               {/* Quote Header */}
-              <div className="p-6 border-b border-white/10 bg-white/5">
+              <div className="p-6 border-b border-border/40 bg-background/20">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h2 className="text-2xl font-bold text-white">{quote.symbol}</h2>
-                    <p className="text-sm text-white/50">{quote.name}</p>
+                    <h2 className="text-2xl font-bold text-foreground font-display tracking-tight">{quote.symbol}</h2>
+                    <p className="text-sm text-muted-foreground">{quote.name}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-2xl font-bold text-white">₹{parseFloat(quote.price).toLocaleString()}</p>
-                    <p className={`text-sm flex items-center gap-1 justify-end ${parseFloat(quote.changePercent) >= 0 ? 'text-green-400' : 'text-red-400'
+                    <p className="text-2xl font-bold text-foreground font-mono">₹{parseFloat(quote.price).toLocaleString()}</p>
+                    <p className={`text-sm flex items-center gap-1 justify-end font-mono ${parseFloat(quote.changePercent) >= 0 ? 'text-green-400' : 'text-red-400'
                       }`}>
                       {parseFloat(quote.changePercent) >= 0 ? (
                         <TrendingUp className="w-4 h-4" />
@@ -214,17 +214,17 @@ export default function StockSearchTradePage() {
                     </p>
                   </div>
                 </div>
-                <p className="text-xs text-white/30 mt-2">{quote.sector}</p>
+                <p className="text-xs text-muted-foreground mt-2 font-mono">{quote.sector}</p>
               </div>
 
               {/* Trade Form */}
               <div className="p-6 space-y-4">
                 <div>
-                  <label className="block text-sm text-white/50 mb-2">Quantity</label>
+                  <label className="block text-sm text-muted-foreground mb-2">Quantity</label>
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => setQty(Math.max(1, qty - 1))}
-                      className="w-10 h-10 flex items-center justify-center rounded-lg border border-white/20 hover:bg-white/10"
+                      className="w-10 h-10 flex items-center justify-center rounded border border-border/40 hover:bg-accent text-foreground text-lg"
                     >
                       -
                     </button>
@@ -233,11 +233,11 @@ export default function StockSearchTradePage() {
                       min={1}
                       value={qty}
                       onChange={(e) => setQty(Math.max(1, Number(e.target.value)))}
-                      className="flex-1 px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-center text-white text-lg font-bold focus:outline-none focus:border-white/30"
+                      className="flex-1 px-4 py-2 bg-background border border-border/40 rounded text-center text-foreground text-lg font-bold font-mono focus:outline-none focus:border-border focus:ring-1 focus:ring-border"
                     />
                     <button
                       onClick={() => setQty(qty + 1)}
-                      className="w-10 h-10 flex items-center justify-center rounded-lg border border-white/20 hover:bg-white/10"
+                      className="w-10 h-10 flex items-center justify-center rounded border border-border/40 hover:bg-accent text-foreground text-lg"
                     >
                       +
                     </button>
@@ -245,16 +245,16 @@ export default function StockSearchTradePage() {
                 </div>
 
                 {/* Total */}
-                <div className="p-4 rounded-lg bg-white/5 border border-white/10">
+                <div className="p-4 rounded bg-background border border-border/40">
                   <div className="flex items-center justify-between">
-                    <span className="text-white/60">Total Value</span>
-                    <span className="text-xl font-bold text-white">₹{total.toLocaleString()}</span>
+                    <span className="text-muted-foreground">Total Value</span>
+                    <span className="text-xl font-bold text-foreground font-mono">₹{total.toLocaleString()}</span>
                   </div>
                 </div>
 
                 {/* Insufficient Balance Warning */}
                 {!canBuy && total > 0 && (
-                  <p className="text-sm text-red-400">Insufficient balance for this purchase</p>
+                  <p className="text-sm text-red-400 font-mono">Insufficient balance for this purchase</p>
                 )}
 
                 {/* Trade Buttons */}
@@ -262,14 +262,14 @@ export default function StockSearchTradePage() {
                   <button
                     onClick={() => handleTrade("BUY")}
                     disabled={!canBuy || trading}
-                    className="py-3 bg-green-500 text-white font-medium rounded-lg hover:bg-green-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="py-3 bg-green-600 text-foreground font-semibold rounded hover:bg-green-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {trading ? "Processing..." : "Buy"}
                   </button>
                   <button
                     onClick={() => handleTrade("SELL")}
                     disabled={trading}
-                    className="py-3 bg-white/10 text-white font-medium rounded-lg hover:bg-white/20 transition-colors border border-white/20"
+                    className="py-3 bg-background text-foreground font-semibold rounded hover:bg-accent transition-colors border border-border"
                   >
                     {trading ? "Processing..." : "Sell"}
                   </button>
@@ -277,9 +277,9 @@ export default function StockSearchTradePage() {
               </div>
             </>
           ) : (
-            <div className="p-12 text-center">
-              <Search className="w-12 h-12 mx-auto text-white/20 mb-4" />
-              <p className="text-white/40">Select a stock from the list to trade</p>
+            <div className="p-12 text-center bg-card">
+              <Search className="w-12 h-12 mx-auto text-muted-foreground/30 mb-4" />
+              <p className="text-muted-foreground">Select a stock from the list to trade</p>
             </div>
           )}
         </div>

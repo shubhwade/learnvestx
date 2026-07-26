@@ -39,13 +39,13 @@ export function MarketNews() {
     }, []);
 
     return (
-        <div className="p-6 rounded-xl border border-white/10 bg-white/5">
+        <div className="p-6 rounded-2xl border border-border/40 bg-card font-sans">
             <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
                     <Newspaper className="w-5 h-5 text-blue-400" />
-                    <span className="text-sm text-white/50">Market News</span>
+                    <span className="text-sm text-muted-foreground font-semibold font-display">Market News</span>
                 </div>
-                <span className="text-[10px] bg-purple-500/20 text-purple-400 px-2 py-0.5 rounded-full border border-purple-500/20 flex items-center gap-1">
+                <span className="text-[10px] bg-purple-500/20 text-purple-400 px-2 py-0.5 rounded border border-purple-500/20 flex items-center gap-1 font-mono font-semibold">
                     <Sparkles className="w-3 h-3" /> AI
                 </span>
             </div>
@@ -54,14 +54,14 @@ export function MarketNews() {
                 {headlines.map((news) => (
                     <div key={news.id} className="flex items-start gap-3 group">
                         <div className={`mt-1.5 w-2 h-2 rounded-full shrink-0 ${news.sentiment === 'positive' ? 'bg-green-400' :
-                                news.sentiment === 'negative' ? 'bg-red-400' : 'bg-gray-400'
+                                news.sentiment === 'negative' ? 'bg-red-400' : 'bg-muted-foreground'
                             }`} />
                         <div className="flex-1">
-                            <p className="text-sm text-white/80 leading-relaxed">
+                            <p className="text-sm text-foreground leading-relaxed">
                                 {news.text}
                             </p>
-                            <div className="flex items-center gap-1 mt-1">
-                                <span className="text-xs text-white/40">{news.relatedStock}</span>
+                            <div className="flex items-center gap-1 mt-1 font-mono">
+                                <span className="text-xs text-muted-foreground">{news.relatedStock}</span>
                                 {news.sentiment === 'positive' && <TrendingUp className="w-3 h-3 text-green-400" />}
                                 {news.sentiment === 'negative' && <TrendingDown className="w-3 h-3 text-red-400" />}
                             </div>

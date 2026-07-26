@@ -31,21 +31,21 @@ export default function ProfilePage() {
   if (!user) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <div className="w-8 h-8 border-2 border-white/20 border-t-white rounded-full animate-spin" />
+        <div className="w-8 h-8 border-2 border-border/40 border-t-white rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 font-sans">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-sm text-white/50">Account</p>
-          <h1 className="text-4xl font-bold mt-2">Profile</h1>
+          <p className="text-sm text-muted-foreground">Account</p>
+          <h1 className="mt-2 text-4xl font-bold font-display tracking-tight text-foreground">Profile</h1>
         </div>
         <button
           onClick={handleLogout}
-          className="px-4 py-2 flex items-center gap-2 border border-white/20 rounded-lg text-white/60 hover:text-white hover:border-white/40 transition-colors"
+          className="flex items-center gap-2 rounded-lg border border-border/40 bg-card px-4 py-2 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
         >
           <LogOut className="w-4 h-4" />
           Logout
@@ -54,48 +54,48 @@ export default function ProfilePage() {
 
       {/* User Info Cards */}
       <div className="grid gap-6 md:grid-cols-2">
-        <div className="p-6 rounded-xl border border-white/10 bg-white/5">
-          <h3 className="text-lg font-semibold mb-4">Account Details</h3>
+        <div className="p-6 rounded-2xl border border-border/40 bg-card">
+          <h3 className="mb-4 text-lg font-semibold font-display tracking-tight text-foreground">Account Details</h3>
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <User className="w-5 h-5 text-white/40" />
+              <User className="w-5 h-5 text-muted-foreground" />
               <div>
-                <p className="text-sm text-white/50">Name</p>
-                <p className="font-medium text-white">{user.name || "Not set"}</p>
+                <p className="text-sm text-muted-foreground">Name</p>
+                <p className="font-medium text-foreground">{user.name || "Not set"}</p>
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <Mail className="w-5 h-5 text-white/40" />
+              <Mail className="w-5 h-5 text-muted-foreground" />
               <div>
-                <p className="text-sm text-white/50">Email</p>
-                <p className="font-medium text-white">{user.email}</p>
+                <p className="text-sm text-muted-foreground">Email</p>
+                <p className="font-medium text-foreground">{user.email}</p>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="p-6 rounded-xl border border-white/10 bg-white/5">
-          <h3 className="text-lg font-semibold mb-4">Stats</h3>
+        <div className="p-6 rounded-2xl border border-border/40 bg-card">
+          <h3 className="mb-4 text-lg font-semibold font-display tracking-tight text-foreground">Stats</h3>
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <Trophy className="w-5 h-5 text-yellow-400" />
               <div>
-                <p className="text-sm text-white/50">Total Points</p>
-                <p className="font-medium text-white">{user.totalPoints.toLocaleString()}</p>
+                <p className="text-sm text-muted-foreground">Total Points</p>
+                <p className="font-medium text-foreground font-mono">{user.totalPoints.toLocaleString()}</p>
               </div>
             </div>
             <div className="flex items-center gap-3">
               <Wallet className="w-5 h-5 text-green-400" />
               <div>
-                <p className="text-sm text-white/50">Virtual Balance</p>
-                <p className="font-medium text-white">₹{Number(user.virtualBalance).toLocaleString()}</p>
+                <p className="text-sm text-muted-foreground">Virtual Balance</p>
+                <p className="font-medium text-foreground font-mono">₹{Number(user.virtualBalance).toLocaleString()}</p>
               </div>
             </div>
             <div className="flex items-center gap-3">
               <Award className="w-5 h-5 text-blue-400" />
               <div>
-                <p className="text-sm text-white/50">Certificates</p>
-                <p className="font-medium text-white">{loading ? '...' : certificates.length}</p>
+                <p className="text-sm text-muted-foreground">Certificates</p>
+                <p className="font-medium text-foreground font-mono">{loading ? '...' : certificates.length}</p>
               </div>
             </div>
           </div>
@@ -104,21 +104,21 @@ export default function ProfilePage() {
 
       {/* Certificates */}
       {certificates.length > 0 && (
-        <div className="rounded-xl border border-white/10 overflow-hidden">
-          <div className="p-6 border-b border-white/10">
-            <h2 className="text-xl font-semibold">Your Certificates</h2>
-            <p className="text-sm text-white/40 mt-1">{certificates.length} earned</p>
+        <div className="overflow-hidden rounded-2xl border border-border/40 bg-card">
+          <div className="p-6 border-b border-border/40">
+            <h2 className="text-xl font-semibold font-display tracking-tight text-foreground">Your Certificates</h2>
+            <p className="mt-1 text-sm text-muted-foreground font-mono">{certificates.length} earned</p>
           </div>
-          <div className="divide-y divide-white/5">
+          <div className="divide-y divide-border/40">
             {certificates.map((cert) => (
-              <div key={cert.id} className="px-6 py-4 flex items-center justify-between hover:bg-white/5 transition-colors">
+              <div key={cert.id} className="px-6 py-4 flex items-center justify-between hover:bg-background/40 transition-colors">
                 <div>
-                  <p className="font-medium text-white">{cert.name}</p>
-                  <p className="text-sm text-white/40">
+                  <p className="font-medium text-foreground">{cert.name}</p>
+                  <p className="text-sm text-muted-foreground font-mono">
                     {new Date(cert.dateIssued).toLocaleDateString()} • {cert.certificateId}
                   </p>
                 </div>
-                <button className="px-4 py-2 text-sm border border-white/20 rounded-lg hover:bg-white/10 transition-colors">
+                <button className="rounded-lg border border-border/40 px-4 py-2 text-sm text-foreground transition-colors hover:bg-accent">
                   View
                 </button>
               </div>

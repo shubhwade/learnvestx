@@ -80,27 +80,27 @@ export default function LessonsPage() {
     return (
       <div className="space-y-8">
         <div className="text-center py-20">
-          <div className="inline-block animate-spin rounded-full h-12 w-12 border-4 border-white/20 border-t-white"></div>
-          <p className="mt-4 text-white/50">Loading lessons...</p>
+          <div className="inline-block animate-spin rounded-full h-12 w-12 border-4 border-border/40 border-t-white"></div>
+          <p className="mt-4 text-muted-foreground">Loading lessons...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 font-sans">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-4xl font-bold text-white">Lessons Library</h1>
-          <p className="text-white/50 mt-2">Learn the fundamentals of investing</p>
+          <h1 className="text-4xl font-bold text-foreground font-display tracking-tight">Lessons Library</h1>
+          <p className="text-muted-foreground mt-2">Learn the fundamentals of investing</p>
         </div>
 
         {/* Filter Buttons */}
         <div className="flex gap-2">
           <button
             onClick={() => setFilter("")}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${filter === "" ? "bg-white text-black" : "bg-white/10 text-white/60 hover:text-white"
+            className={`px-4 py-2 rounded text-sm font-semibold transition-colors ${filter === "" ? "bg-foreground text-background" : "bg-card border border-border/40 text-muted-foreground hover:text-foreground hover:bg-accent"
               }`}
           >
             All
@@ -111,9 +111,9 @@ export default function LessonsPage() {
               <button
                 key={cat}
                 onClick={() => setFilter(cat)}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${filter === cat
-                  ? `${config.bgColor} ${config.color}`
-                  : "bg-white/10 text-white/60 hover:text-white"
+                className={`px-4 py-2 rounded text-sm font-semibold transition-colors ${filter === cat
+                  ? `${config.bgColor} ${config.color} border border-transparent`
+                  : "bg-card border border-border/40 text-muted-foreground hover:text-foreground hover:bg-accent"
                   }`}
               >
                 {cat}
@@ -137,8 +137,8 @@ export default function LessonsPage() {
             {/* Section Header */}
             <div className="flex items-center gap-3 py-2">
               <Icon className={`w-6 h-6 ${config.color}`} />
-              <h2 className={`text-xl font-bold ${config.color}`}>{category}</h2>
-              <span className="text-white/30 text-sm">• {config.duration} each</span>
+              <h2 className={`text-xl font-bold font-display tracking-tight ${config.color}`}>{category}</h2>
+              <span className="text-muted-foreground text-sm font-mono">• {config.duration} each</span>
             </div>
 
             {/* Lesson Cards Grid */}
@@ -147,26 +147,26 @@ export default function LessonsPage() {
                 <Link key={lesson.id} href={`/dashboard/lessons/${lesson.id}`}>
                   <div className={`group h-full p-6 rounded-xl border transition-all cursor-pointer ${lesson.completed
                       ? 'bg-green-500/5 border-green-500/30 hover:bg-green-500/10'
-                      : 'bg-white/5 border-white/10 hover:border-white/20 hover:bg-white/10'
+                      : 'bg-card border-border/40 hover:border-border'
                     }`}>
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2">
                         <Icon className={`w-5 h-5 ${config.color}`} />
                         {lesson.completed && (
-                          <span className="flex items-center gap-1 text-xs font-medium text-green-400 bg-green-500/20 px-2 py-0.5 rounded-full">
+                          <span className="flex items-center gap-1 text-xs font-semibold font-mono text-green-400 bg-green-500/20 px-2 py-0.5 rounded-full">
                             <CheckCircle2 className="w-3 h-3" />
                             Completed
                           </span>
                         )}
                       </div>
-                      <span className={`text-xs font-medium ${config.color}`}>
+                      <span className={`text-xs font-semibold font-mono ${config.color}`}>
                         {config.duration}
                       </span>
                     </div>
-                    <h3 className="text-lg font-semibold text-white mb-2 group-hover:text-white/90">
+                    <h3 className="text-lg font-semibold text-foreground font-display mb-2 group-hover:text-foreground/90">
                       {lesson.title}
                     </h3>
-                    <p className="text-white/40 text-sm line-clamp-2">
+                    <p className="text-muted-foreground text-sm line-clamp-2">
                       {getPreviewText(lesson.content)}
                     </p>
                   </div>
@@ -179,10 +179,10 @@ export default function LessonsPage() {
 
       {/* Empty State */}
       {lessons.length === 0 && (
-        <div className="text-center py-20 rounded-xl bg-white/5 border border-white/10">
-          <BookOpen className="w-16 h-16 mx-auto text-white/20 mb-4" />
-          <h3 className="text-xl font-semibold text-white/60 mb-2">No lessons available</h3>
-          <p className="text-white/40">Check back soon for new content!</p>
+        <div className="text-center py-20 rounded-2xl bg-card border border-border/40">
+          <BookOpen className="w-16 h-16 mx-auto text-muted-foreground/20 mb-4" />
+          <h3 className="text-xl font-semibold font-display text-muted-foreground mb-2">No lessons available</h3>
+          <p className="text-muted-foreground">Check back soon for new content!</p>
         </div>
       )}
     </div>

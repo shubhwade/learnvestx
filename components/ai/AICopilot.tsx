@@ -47,7 +47,7 @@ function generateResponse(input: string, userName: string, portfolioValue: numbe
     }
 
     if (lowerInput.includes("hello") || lowerInput.includes("hi") || lowerInput.includes("hey")) {
-        return `Hello ${userName}! 👋 I'm Dr. Finance, your AI trading assistant. Ask me about stocks, your portfolio, or investment concepts!`;
+        return `Hello ${userName}! I'm Dr. Finance, your AI trading assistant. Ask me about stocks, your portfolio, or investment concepts!`;
     }
 
     return `That's a great question! In general, successful investing requires patience, research, and diversification. Since this is a simulator, feel free to experiment with different strategies. Try asking me about specific stocks like Reliance or TCS, or concepts like P/E ratio and SIP.`;
@@ -116,19 +116,19 @@ export function AICopilot() {
     if (!user) return null;
 
     return (
-        <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end pointer-events-none">
+        <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end pointer-events-none font-sans">
             {/* Chat Window */}
             {isOpen && (
-                <div className="mb-4 w-[350px] sm:w-[400px] h-[500px] bg-gray-900 border border-white/10 rounded-2xl shadow-2xl flex flex-col overflow-hidden pointer-events-auto">
+                <div className="mb-4 w-[350px] sm:w-[400px] h-[500px] bg-card border border-border/40 rounded-2xl shadow-2xl flex flex-col overflow-hidden pointer-events-auto">
                     {/* Header */}
-                    <div className="p-4 bg-gray-800/50 border-b border-white/10 flex items-center justify-between">
+                    <div className="p-4 bg-background/20 border-b border-border/40 flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-500 to-purple-600 flex items-center justify-center">
-                                <Bot className="w-5 h-5 text-white" />
+                            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center">
+                                <Bot className="w-5 h-5 text-foreground" />
                             </div>
                             <div>
-                                <h3 className="font-semibold text-white">Dr. Finance</h3>
-                                <p className="text-xs text-green-400 flex items-center gap-1">
+                                <h3 className="font-semibold text-foreground font-display">Dr. Finance</h3>
+                                <p className="text-xs text-green-400 flex items-center gap-1 font-mono">
                                     <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
                                     Online
                                 </p>
@@ -136,14 +136,14 @@ export function AICopilot() {
                         </div>
                         <button
                             onClick={() => setIsOpen(false)}
-                            className="p-1.5 hover:bg-white/10 rounded-lg text-white/60 hover:text-white"
+                            className="p-1.5 hover:bg-accent rounded-lg text-muted-foreground hover:text-foreground"
                         >
                             <Minimize2 className="w-4 h-4" />
                         </button>
                     </div>
 
                     {/* Messages */}
-                    <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-4">
+                    <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-4 bg-card">
                         {messages.map((m) => (
                             <div
                                 key={m.id}
@@ -151,14 +151,14 @@ export function AICopilot() {
                             >
                                 <div
                                     className={`max-w-[85%] px-4 py-3 rounded-2xl text-sm leading-relaxed ${m.role === "user"
-                                            ? "bg-blue-600 text-white rounded-tr-none"
-                                            : "bg-white/10 text-gray-100 rounded-tl-none border border-white/5"
+                                            ? "bg-primary/20 text-foreground border border-primary/30 rounded-tr-none"
+                                            : "bg-background text-foreground rounded-tl-none border border-border/40"
                                         }`}
                                 >
                                     {m.content.split('\n').map((line, i) => (
                                         <p key={i} className="mb-1 last:mb-0">
                                             {line.split('**').map((part, idx) =>
-                                                idx % 2 === 1 ? <strong key={idx}>{part}</strong> :
+                                                idx % 2 === 1 ? <strong key={idx} className="font-semibold text-foreground">{part}</strong> :
                                                     part.split('*').map((p, pIdx) =>
                                                         pIdx % 2 === 1 ? <em key={pIdx}>{p}</em> : p
                                                     )
@@ -170,28 +170,28 @@ export function AICopilot() {
                         ))}
                         {isTyping && (
                             <div className="flex justify-start">
-                                <div className="bg-white/10 px-4 py-3 rounded-2xl rounded-tl-none flex items-center gap-2">
-                                    <span className="w-2 h-2 bg-white/40 rounded-full animate-bounce [animation-delay:-0.3s]"></span>
-                                    <span className="w-2 h-2 bg-white/40 rounded-full animate-bounce [animation-delay:-0.15s]"></span>
-                                    <span className="w-2 h-2 bg-white/40 rounded-full animate-bounce"></span>
+                                <div className="bg-background border border-border/40 px-4 py-3 rounded-2xl rounded-tl-none flex items-center gap-2">
+                                    <span className="w-2 h-2 bg-foreground/40 rounded-full animate-bounce [animation-delay:-0.3s]"></span>
+                                    <span className="w-2 h-2 bg-foreground/40 rounded-full animate-bounce [animation-delay:-0.15s]"></span>
+                                    <span className="w-2 h-2 bg-foreground/40 rounded-full animate-bounce"></span>
                                 </div>
                             </div>
                         )}
                     </div>
 
                     {/* Input */}
-                    <form onSubmit={handleSubmit} className="p-4 bg-gray-800/30 border-t border-white/10">
+                    <form onSubmit={handleSubmit} className="p-4 bg-background/20 border-t border-border/40">
                         <div className="relative flex items-center">
                             <input
                                 value={input}
                                 onChange={(e) => setInput(e.target.value)}
                                 placeholder="Ask about your portfolio..."
-                                className="w-full bg-gray-900/50 border border-white/10 text-white text-sm rounded-xl pl-4 pr-12 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500/50 placeholder:text-white/30"
+                                className="w-full bg-background border border-border/40 text-foreground text-sm rounded-xl pl-4 pr-12 py-3 focus:outline-none focus:border-border placeholder:text-muted-foreground"
                             />
                             <button
                                 type="submit"
                                 disabled={isTyping || !input.trim()}
-                                className="absolute right-2 p-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg disabled:opacity-50 transition-colors"
+                                className="absolute right-2 p-2 bg-foreground hover:bg-foreground/90 text-background font-bold rounded-lg disabled:opacity-50 transition-colors"
                             >
                                 <Send className="w-4 h-4" />
                             </button>
@@ -203,11 +203,11 @@ export function AICopilot() {
             {/* Toggle Button */}
             <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="pointer-events-auto group relative flex items-center justify-center w-14 h-14 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full shadow-lg hover:scale-110 active:scale-95 transition-all duration-300"
+                className="pointer-events-auto group relative flex items-center justify-center w-14 h-14 bg-gradient-to-tr from-indigo-500 to-purple-600 text-foreground rounded-full shadow-lg hover:scale-110 active:scale-95 transition-all duration-300"
             >
                 {isOpen ? <ChevronDown className="w-7 h-7" /> : <Sparkles className="w-6 h-6" />}
                 {!isOpen && (
-                    <span className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs font-bold flex items-center justify-center rounded-full border-2 border-gray-900">
+                    <span className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-foreground text-xs font-bold flex items-center justify-center rounded-full border-2 border-background">
                         1
                     </span>
                 )}

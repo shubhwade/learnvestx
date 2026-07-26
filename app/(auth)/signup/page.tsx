@@ -2,10 +2,14 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-// import { signIn } from 'next-auth/react';
 import Link from 'next/link';
 import { ArrowRight, Mail, Lock, Eye, EyeOff, User } from 'lucide-react';
-import SignupVisual from '@/components/hero/SignupVisual';
+import { NavBar } from '@/components/landing/nav-bar';
+import { Card, CardContent } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Button } from '@/components/ui/button';
+import { LiveTicker } from '@/components/ui/live-ticker';
 
 export default function SignupPage() {
   const router = useRouter();
@@ -21,13 +25,11 @@ export default function SignupPage() {
     e.preventDefault();
     setError('');
 
-    // Validate passwords match
     if (password !== confirmPassword) {
       setError('Passwords do not match');
       return;
     }
 
-    // Validate password strength
     if (password.length < 6) {
       setError('Password must be at least 6 characters');
       return;
@@ -55,7 +57,6 @@ export default function SignupPage() {
       const data = await res.json();
       localStorage.setItem('accessToken', data.accessToken);
 
-      // Full page redirect to ensure AuthProvider re-reads token
       window.location.href = '/dashboard';
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Signup failed');
@@ -65,200 +66,149 @@ export default function SignupPage() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white">
-      {/* Navigation - same as landing */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-sm border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Link href="/" className="text-2xl font-bold">
-            LearnVestX
-          </Link>
-          <div className="hidden md:flex items-center gap-8">
-            <Link href="/#features" className="text-sm text-white/60 hover:text-white transition-colors">
-              Features
-            </Link>
-            <Link href="/#how-it-works" className="text-sm text-white/60 hover:text-white transition-colors">
-              How It Works
-            </Link>
-            <Link href="/dashboard/lessons" className="text-sm text-white/60 hover:text-white transition-colors">
-              Lessons
-            </Link>
-          </div>
-          <div className="flex items-center gap-4">
-            <Link href="/login">
-              <button className="text-sm text-white/60 hover:text-white transition-colors">
-                Login
-              </button>
-            </Link>
-            <Link href="/signup">
-              <button className="px-6 py-2 bg-white text-black text-sm font-medium rounded-lg hover:bg-white/90 transition-colors">
-                Get Started
-              </button>
-            </Link>
-          </div>
-        </div>
-      </nav>
+    <div className="min-h-screen bg-background text-foreground selection:bg-primary selection:text-black flex flex-col">
+      <NavBar />
 
-      {/* Main Content */}
-      <main className="pt-32 pb-20 px-6 min-h-screen flex items-center">
-        <div className="max-w-7xl mx-auto w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            {/* Left: Form */}
-            <div className="max-w-md w-full lg:pl-12">
-              <div className="mb-10">
-                <h1 className="text-5xl md:text-6xl font-bold leading-none mb-4">
-                  Start your journey.
-                </h1>
-                <p className="text-xl text-white/60">
-                  Create an account and get ₹1,00,000 virtual capital.
-                </p>
-              </div>
-
-              <form onSubmit={handleSignup} className="space-y-5">
-                {/* Name */}
-                <div className="space-y-2">
-                  <label htmlFor="name" className="block text-sm text-white/60">
-                    Full Name
-                  </label>
-                  <div className="relative">
-                    <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" />
-                    <input
-                      id="name"
-                      type="text"
-                      placeholder="John Doe"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      required
-                      className="w-full pl-12 pr-4 py-4 bg-white/5 border border-white/10 rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:border-white/30 transition-colors"
-                      autoComplete="name"
-                    />
-                  </div>
-                </div>
-
-                {/* Email */}
-                <div className="space-y-2">
-                  <label htmlFor="email" className="block text-sm text-white/60">
-                    Email Address
-                  </label>
-                  <div className="relative">
-                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" />
-                    <input
-                      id="email"
-                      type="email"
-                      placeholder="you@example.com"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      required
-                      className="w-full pl-12 pr-4 py-4 bg-white/5 border border-white/10 rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:border-white/30 transition-colors"
-                      autoComplete="email"
-                    />
-                  </div>
-                </div>
-
-                {/* Password */}
-                <div className="space-y-2">
-                  <label htmlFor="password" className="block text-sm text-white/60">
-                    Password
-                  </label>
-                  <div className="relative">
-                    <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" />
-                    <input
-                      id="password"
-                      type={showPassword ? 'text' : 'password'}
-                      placeholder="••••••••"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      required
-                      className="w-full pl-12 pr-12 py-4 bg-white/5 border border-white/10 rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:border-white/30 transition-colors"
-                      autoComplete="new-password"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 hover:text-white/60 transition-colors"
-                    >
-                      {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
-                    </button>
-                  </div>
-                </div>
-
-                {/* Confirm Password */}
-                <div className="space-y-2">
-                  <label htmlFor="confirmPassword" className="block text-sm text-white/60">
-                    Confirm Password
-                  </label>
-                  <div className="relative">
-                    <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" />
-                    <input
-                      id="confirmPassword"
-                      type={showPassword ? 'text' : 'password'}
-                      placeholder="••••••••"
-                      value={confirmPassword}
-                      onChange={(e) => setConfirmPassword(e.target.value)}
-                      required
-                      className="w-full pl-12 pr-4 py-4 bg-white/5 border border-white/10 rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:border-white/30 transition-colors"
-                      autoComplete="new-password"
-                    />
-                  </div>
-                </div>
-
-                {/* Error */}
-                {error && (
-                  <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-lg">
-                    <p className="text-sm text-red-400">{error}</p>
-                  </div>
-                )}
-
-                {/* Submit */}
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full px-8 py-4 bg-white text-black font-medium rounded-lg hover:bg-white/90 transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {loading ? 'Creating account...' : 'Create Account'}
-                  <ArrowRight size={20} />
-                </button>
-
-                {/* Terms */}
-                <p className="text-xs text-white/40 text-center">
-                  By signing up, you agree to our{' '}
-                  <Link href="/terms" className="text-white/60 hover:text-white">Terms of Service</Link>
-                  {' '}and{' '}
-                  <Link href="/privacy" className="text-white/60 hover:text-white">Privacy Policy</Link>
-                </p>
-              </form>
-
-
-
-              {/* Login Link */}
-              <p className="mt-8 text-center text-white/60">
-                Already have an account?{' '}
-                <Link href="/login" className="text-white hover:text-white/80 transition-colors font-medium">
-                  Sign in
-                </Link>
+      <main className="flex-grow flex pt-[72px]">
+        {/* Left: Form (50%) */}
+        <div className="w-full lg:w-1/2 flex items-center justify-center p-6 sm:p-12">
+          <div className="max-w-md w-full">
+            <div className="mb-8">
+              <h1 className="text-4xl md:text-5xl font-display font-bold leading-none mb-4 tracking-tight">
+                Start your journey.
+              </h1>
+              <p className="text-lg text-muted-foreground">
+                Create an account and get <span className="font-sans">₹</span>1,00,000 virtual capital.
               </p>
             </div>
 
-            {/* Right: Visual */}
-            <div className="hidden lg:block">
-              <div className="relative h-[550px]">
-                <SignupVisual />
+            <form onSubmit={handleSignup} className="space-y-5">
+              <div className="space-y-2 relative">
+                <Label htmlFor="name">Full Name</Label>
+                <div className="relative">
+                  <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                  <Input
+                    id="name"
+                    type="text"
+                    placeholder="John Doe"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    required
+                    className="pl-10 h-12 bg-background border-border/40 focus-visible:ring-primary"
+                    autoComplete="name"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2 relative">
+                <Label htmlFor="email">Email Address</Label>
+                <div className="relative">
+                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                  <Input
+                    id="email"
+                    type="email"
+                    placeholder="you@example.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                    className="pl-10 h-12 bg-background border-border/40 focus-visible:ring-primary"
+                    autoComplete="email"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="password">Password</Label>
+                <div className="relative">
+                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                  <Input
+                    id="password"
+                    type={showPassword ? 'text' : 'password'}
+                    placeholder="••••••••"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                    className="pl-10 pr-10 h-12 bg-background border-border/40 focus-visible:ring-primary"
+                    autoComplete="new-password"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                  </button>
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="confirmPassword">Confirm Password</Label>
+                <div className="relative">
+                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                  <Input
+                    id="confirmPassword"
+                    type={showPassword ? 'text' : 'password'}
+                    placeholder="••••••••"
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    required
+                    className="pl-10 h-12 bg-background border-border/40 focus-visible:ring-primary"
+                    autoComplete="new-password"
+                  />
+                </div>
+              </div>
+
+              {error && (
+                <p className="text-sm text-destructive">{error}</p>
+              )}
+
+              <Button
+                type="submit"
+                disabled={loading}
+                className="w-full h-12 bg-foreground text-background hover:bg-foreground/90 font-semibold text-base flex items-center justify-center gap-2 rounded-xl transition-colors"
+              >
+                {loading ? 'Creating account...' : 'Create Account'}
+                <ArrowRight size={18} />
+              </Button>
+
+              <p className="text-xs text-muted-foreground text-center">
+                By signing up, you agree to our{' '}
+                <Link href="/terms" className="text-foreground hover:text-primary transition-colors">Terms of Service</Link>
+                {' '}and{' '}
+                <Link href="/privacy" className="text-foreground hover:text-primary transition-colors">Privacy Policy</Link>
+              </p>
+            </form>
+
+            <p className="mt-8 text-center text-muted-foreground">
+              Already have an account?{' '}
+              <Link href="/login" className="text-foreground hover:text-primary transition-colors font-medium">
+                Sign in
+              </Link>
+            </p>
+          </div>
+        </div>
+
+        {/* Right: Portfolio Card Visual (50%) */}
+        <div className="hidden lg:flex w-1/2 bg-card border-l border-border/20 items-center justify-center p-12 relative overflow-hidden">
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+          
+          <div className="bg-background border border-border p-8 rounded-[1rem] relative overflow-hidden group shadow-2xl w-full max-w-lg z-10">
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+            <LiveTicker initialValue={100000.00} label="Virtual Portfolio Value" />
+            
+            <div className="mt-8 pt-8 border-t border-border/40 grid grid-cols-2 gap-6">
+              <div>
+                <div className="text-xs text-muted-foreground mb-2 uppercase tracking-widest font-semibold">Today's P&L</div>
+                <div className="text-2xl font-mono text-error tabular-nums font-bold">-<span className="font-sans">₹</span>1,240.50</div>
+              </div>
+              <div>
+                <div className="text-xs text-muted-foreground mb-2 uppercase tracking-widest font-semibold">Available Margin</div>
+                <div className="text-2xl font-mono text-foreground tabular-nums font-bold"><span className="font-sans">₹</span>82,400.00</div>
               </div>
             </div>
           </div>
         </div>
       </main>
-
-      {/* Footer */}
-      <footer className="border-t border-white/10 py-8 px-6">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-white/40">© 2024 LearnVestX. All rights reserved.</p>
-          <div className="flex items-center gap-6 text-sm text-white/40">
-            <a href="#" className="hover:text-white transition-colors">Privacy</a>
-            <a href="#" className="hover:text-white transition-colors">Terms</a>
-            <a href="#" className="hover:text-white transition-colors">Support</a>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

@@ -36,7 +36,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-background text-foreground font-sans">
       <div className="flex">
         <Sidebar />
         <main className="flex-1 p-4 pb-20 lg:p-8 lg:pb-8">

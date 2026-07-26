@@ -27,29 +27,29 @@ export default function PortfolioPage() {
   if (!user) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <div className="w-8 h-8 border-2 border-white/20 border-t-white rounded-full animate-spin" />
+        <div className="w-8 h-8 border-2 border-border/40 border-t-white rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 font-sans">
       <div>
-        <p className="text-sm text-white/50">Positions and history</p>
-        <h1 className="text-4xl font-bold mt-2">Portfolio</h1>
+        <p className="text-sm text-muted-foreground">Positions and history</p>
+        <h1 className="mt-2 text-4xl font-bold font-display tracking-tight text-foreground">Portfolio</h1>
       </div>
 
       {/* Holdings */}
-      <div className="rounded-xl border border-white/10 overflow-hidden">
-        <div className="p-6 border-b border-white/10">
-          <h2 className="text-xl font-semibold">Holdings</h2>
-          <p className="text-sm text-white/40 mt-1">{holdings.length} stocks</p>
+      <div className="overflow-hidden rounded-2xl border border-border/40 bg-card">
+        <div className="p-6 border-b border-border/40">
+          <h2 className="text-xl font-semibold font-display tracking-tight text-foreground">Holdings</h2>
+          <p className="mt-1 text-sm text-muted-foreground font-mono">{holdings.length} stocks</p>
         </div>
         {holdings.length > 0 ? (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-white/5">
-                <tr className="text-left text-white/50">
+              <thead className="bg-card">
+                <tr className="text-left text-muted-foreground">
                   <th className="px-6 py-4 font-medium">Symbol</th>
                   <th className="px-6 py-4 font-medium text-right">Qty</th>
                   <th className="px-6 py-4 font-medium text-right">Avg Price</th>
@@ -66,13 +66,13 @@ export default function PortfolioPage() {
                   const pnl = (currentPrice - avgPrice) * h.quantity;
                   const pct = avgPrice > 0 ? ((currentPrice - avgPrice) / avgPrice) * 100 : 0;
                   return (
-                    <tr key={h.stockSymbol} className="border-t border-white/5 hover:bg-white/5 transition-colors">
-                      <td className="px-6 py-4 font-semibold text-white">{h.stockSymbol}</td>
-                      <td className="px-6 py-4 text-right text-white/60">{h.quantity}</td>
-                      <td className="px-6 py-4 text-right text-white/60">₹{avgPrice.toFixed(2)}</td>
-                      <td className="px-6 py-4 text-right text-white">₹{currentPrice.toFixed(2)}</td>
-                      <td className="px-6 py-4 text-right font-medium text-white">₹{value.toFixed(2)}</td>
-                      <td className={`px-6 py-4 text-right font-semibold ${pnl >= 0 ? 'text-green-400' : 'text-red-400'}`}>
+                    <tr key={h.stockSymbol} className="border-t border-border/40 hover:bg-background/40 transition-colors">
+                      <td className="px-6 py-4 font-semibold text-foreground">{h.stockSymbol}</td>
+                      <td className="px-6 py-4 text-right text-muted-foreground font-mono">{h.quantity}</td>
+                      <td className="px-6 py-4 text-right text-muted-foreground font-mono">₹{avgPrice.toFixed(2)}</td>
+                      <td className="px-6 py-4 text-right text-foreground font-mono">₹{currentPrice.toFixed(2)}</td>
+                      <td className="px-6 py-4 text-right font-medium text-foreground font-mono">₹{value.toFixed(2)}</td>
+                      <td className={`px-6 py-4 text-right font-semibold font-mono ${pnl >= 0 ? 'text-green-400' : 'text-red-400'}`}>
                         {pnl >= 0 ? '+' : ''}₹{pnl.toFixed(2)} ({pct.toFixed(2)}%)
                       </td>
                     </tr>
@@ -82,22 +82,22 @@ export default function PortfolioPage() {
             </table>
           </div>
         ) : (
-          <div className="p-12 text-center text-white/40">
-            No holdings yet. <Link href="/dashboard/stocks" className="text-blue-400 hover:underline">Start trading</Link>
+          <div className="p-12 text-center text-muted-foreground">
+            No holdings yet. <Link href="/dashboard/stocks" className="text-foreground hover:underline">Start trading</Link>
           </div>
         )}
       </div>
 
       {/* Transactions */}
-      <div className="rounded-xl border border-white/10 overflow-hidden">
-        <div className="p-6 border-b border-white/10">
-          <h2 className="text-xl font-semibold">Transaction History</h2>
-          <p className="text-sm text-white/40 mt-1">{transactions.length} transactions</p>
+      <div className="overflow-hidden rounded-2xl border border-border/40 bg-card">
+        <div className="p-6 border-b border-border/40">
+          <h2 className="text-xl font-semibold font-display tracking-tight text-foreground">Transaction History</h2>
+          <p className="mt-1 text-sm text-muted-foreground font-mono">{transactions.length} transactions</p>
         </div>
         {transactions.length > 0 ? (
-          <div className="divide-y divide-white/5">
+          <div className="divide-y divide-border/40">
             {transactions.map((tx) => (
-              <div key={tx.id} className="px-6 py-4 flex items-center justify-between hover:bg-white/5 transition-colors">
+              <div key={tx.id} className="px-6 py-4 flex items-center justify-between hover:bg-background/40 transition-colors">
                 <div className="flex items-center gap-4">
                   <div className={`w-10 h-10 rounded-full flex items-center justify-center ${tx.type === 'BUY' ? 'bg-green-500/20' : 'bg-red-500/20'
                     }`}>
@@ -108,23 +108,23 @@ export default function PortfolioPage() {
                     )}
                   </div>
                   <div>
-                    <p className="font-medium text-white">{tx.stockSymbol}</p>
-                    <p className="text-sm text-white/40">
+                    <p className="font-medium text-foreground">{tx.stockSymbol}</p>
+                    <p className="text-sm text-muted-foreground">
                       <span className={tx.type === 'BUY' ? 'text-green-400' : 'text-red-400'}>{tx.type}</span>
-                      {' '}• {tx.quantity} shares
+                      {' '}• <span className="font-mono">{tx.quantity}</span> shares
                     </p>
                   </div>
                 </div>
                 <div className="text-right">
-                  <p className="font-medium text-white">₹{(Number(tx.price) * tx.quantity).toFixed(2)}</p>
-                  <p className="text-sm text-white/40">{new Date(tx.timestamp).toLocaleDateString()}</p>
+                  <p className="font-medium text-foreground font-mono">₹{(Number(tx.price) * tx.quantity).toFixed(2)}</p>
+                  <p className="text-sm text-muted-foreground font-mono">{new Date(tx.timestamp).toLocaleDateString()}</p>
                 </div>
               </div>
             ))}
           </div>
         ) : (
-          <div className="p-12 text-center text-white/40">
-            No transactions yet. <Link href="/dashboard/stocks" className="text-blue-400 hover:underline">Start trading</Link>
+          <div className="p-12 text-center text-muted-foreground">
+            No transactions yet. <Link href="/dashboard/stocks" className="text-foreground hover:underline">Start trading</Link>
           </div>
         )}
       </div>

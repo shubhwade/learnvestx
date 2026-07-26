@@ -44,7 +44,7 @@ export default function CaseStudyDetail() {
   if (!caseStudy) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <p className="text-slate-500">Case study not found</p>
+        <p className="text-muted-foreground">Case study not found</p>
       </div>
     );
   }
@@ -60,8 +60,8 @@ export default function CaseStudyDetail() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-sm text-slate-500">Case {caseId}</p>
-          <h1 className="text-2xl font-bold text-[#0A2342]">{caseStudy.title}</h1>
+          <p className="text-sm text-muted-foreground">Case {caseId}</p>
+          <h1 className="text-2xl font-bold text-foreground font-display tracking-tight">{caseStudy.title}</h1>
         </div>
         <Badge variant="outline">Story</Badge>
       </div>
@@ -76,7 +76,7 @@ export default function CaseStudyDetail() {
               <LineChart data={chartData.length > 0 ? chartData : [{ label: "N/A", value: 0 }]}>
                 <XAxis dataKey="label" stroke="#94a3b8" />
                 <Tooltip />
-                <Line type="monotone" dataKey="value" stroke="#0A2342" strokeWidth={3} dot />
+                <Line type="monotone" dataKey="value" stroke="#FFFFFF" strokeWidth={3} dot />
               </LineChart>
             </ResponsiveContainer>
           </CardContent>
@@ -89,7 +89,7 @@ export default function CaseStudyDetail() {
         </CardHeader>
         <CardContent>
           <div
-            className="prose prose-sm max-w-none text-slate-700"
+            className="prose prose-sm max-w-none text-muted-foreground"
             dangerouslySetInnerHTML={{
               __html: caseStudy.content?.replace(/\n/g, "<br />") || ""
             }}
@@ -102,7 +102,7 @@ export default function CaseStudyDetail() {
           <CardHeader>
             <CardTitle>Lessons learned</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-2 text-sm text-slate-700">
+          <CardContent className="space-y-2 text-sm text-muted-foreground">
             {caseStudy.summaryPoints.map((point: string, idx: number) => (
               <p key={idx}>• {point}</p>
             ))}

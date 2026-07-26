@@ -103,7 +103,7 @@ export async function checkAndUpdateChallenges(userId: number, type?: ChallengeT
                 });
 
                 // Award points if just completed
-                if (isNowComplete && existingProgress.status !== "COMPLETED") {
+                if (isNowComplete) {
                     await prisma.user.update({
                         where: { id: userId },
                         data: { totalPoints: { increment: challenge.rewardPoints } }

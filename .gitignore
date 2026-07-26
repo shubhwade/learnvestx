@@ -40,3 +40,9 @@ next-env.d.ts
 # Prisma
 prisma/*.db
 prisma/*.db-journal
+.env*
+
+# Cache and local scratch files
+.next-run/
+_fix_rs.js
+_fix_rs2.js

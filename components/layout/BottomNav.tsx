@@ -30,7 +30,7 @@ export function BottomNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="lg:hidden fixed bottom-0 left-0 right-0 border-t border-finsim-border bg-white flex items-center justify-around">
+    <nav className="fixed bottom-0 left-0 right-0 flex items-center justify-around border-t border-border/40 bg-card lg:hidden">
       {navItems.map((item) => {
         const active = pathname.startsWith(item.href);
         const Icon = item.icon;
@@ -41,8 +41,8 @@ export function BottomNav() {
             className={cn(
               "flex-1 flex flex-col items-center justify-center py-3 text-xs font-semibold transition-colors",
               active
-                ? "text-finsim-primary border-t-2 border-finsim-primary"
-                : "text-slate-500 hover:text-finsim-primary"
+                ? "border-t-2 border-foreground text-foreground"
+                : "text-muted-foreground hover:text-foreground"
             )}
           >
             <Icon size={20} />

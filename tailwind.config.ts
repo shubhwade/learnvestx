@@ -9,30 +9,21 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Pure black/white system like FacilPay
-        background: "#000000",
+        background: "#0A0A0A", // Near black
         foreground: "#FFFFFF",
         muted: "#999999",
         "muted-dark": "#666666",
-        accent: "#3B82F6",
-        "accent-hover": "#2563EB",
-        success: "#10B981",
-        error: "#EF4444",
+        accent: "#FFFFFF",
+        "accent-hover": "#E5E5E5",
+        success: "#22c55e", // green-500 for gains
+        error: "#ef4444", // red-500 for losses
         border: "#1a1a1a",
+        card: "#121212", // Surface color
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-      },
-      fontSize: {
-        xs: ["12px", { lineHeight: "16px" }],
-        sm: ["14px", { lineHeight: "20px" }],
-        base: ["18px", { lineHeight: "28px" }],
-        lg: ["20px", { lineHeight: "32px" }],
-        xl: ["24px", { lineHeight: "36px" }],
-        "2xl": ["32px", { lineHeight: "40px" }],
-        "3xl": ["40px", { lineHeight: "48px" }],
-        "4xl": ["56px", { lineHeight: "64px", letterSpacing: "-0.02em" }],
-        "5xl": ["72px", { lineHeight: "80px", letterSpacing: "-0.02em" }],
+        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        display: ["var(--font-outfit)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "monospace"],
       },
       spacing: {
         '18': '4.5rem',
@@ -42,6 +33,23 @@ const config: Config = {
       maxWidth: {
         '8xl': '88rem',
         '9xl': '96rem',
+      },
+      borderRadius: {
+        'xl': '1rem',
+      },
+      keyframes: {
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(calc(-100% - var(--gap)))" },
+        },
+        "marquee-vertical": {
+          from: { transform: "translateY(0)" },
+          to: { transform: "translateY(calc(-100% - var(--gap)))" },
+        },
+      },
+      animation: {
+        marquee: "marquee var(--duration) linear infinite",
+        "marquee-vertical": "marquee-vertical var(--duration) linear infinite",
       },
     }
   },

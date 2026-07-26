@@ -2,16 +2,14 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
-import { cn } from "@/lib/utils";
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <nav className="sticky top-0 z-50 bg-white border-b border-finsim-border">
+    <nav className="sticky top-0 z-50 border-b border-border/40 bg-background/90 text-foreground backdrop-blur">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
@@ -27,31 +25,31 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            <Link href="#features" className="text-sm text-slate-600 hover:text-finsim-primary transition">
+          <div className="hidden items-center gap-8 md:flex">
+            <Link href="#features" className="text-sm text-muted-foreground transition hover:text-foreground">
               Features
             </Link>
-            <Link href="#how-it-works" className="text-sm text-slate-600 hover:text-finsim-primary transition">
+            <Link href="#how-it-works" className="text-sm text-muted-foreground transition hover:text-foreground">
               How it Works
             </Link>
-            <Link href="#" className="text-sm text-slate-600 hover:text-finsim-primary transition">
+            <Link href="#" className="text-sm text-muted-foreground transition hover:text-foreground">
               Pricing
             </Link>
           </div>
 
           {/* Desktop Auth Buttons */}
-          <div className="hidden md:flex items-center gap-4">
-            <Link href="/login" className="text-sm font-semibold text-finsim-primary hover:text-finsim-hover transition">
+          <div className="hidden items-center gap-4 md:flex">
+            <Link href="/login" className="text-sm font-semibold text-foreground transition hover:text-muted-foreground">
               Login
             </Link>
-            <Link href="/signup" className="px-6 py-3 bg-finsim-primary text-white rounded-lg font-semibold hover:bg-finsim-hover transition-all duration-300">
+            <Link href="/signup" className="rounded-lg bg-foreground px-6 py-3 font-semibold text-background transition-all duration-300 hover:bg-foreground/90">
               Get Started
             </Link>
           </div>
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2"
+            className="rounded-lg p-2 text-foreground transition hover:bg-card md:hidden"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -60,22 +58,22 @@ export function Navbar() {
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden pb-4 border-t border-finsim-border">
+          <div className="border-t border-border/40 pb-4 md:hidden">
             <div className="flex flex-col gap-2 py-4">
-              <Link href="#features" className="text-sm text-slate-600 hover:text-finsim-primary px-4 py-2">
+              <Link href="#features" className="px-4 py-2 text-sm text-muted-foreground hover:text-foreground">
                 Features
               </Link>
-              <Link href="#how-it-works" className="text-sm text-slate-600 hover:text-finsim-primary px-4 py-2">
+              <Link href="#how-it-works" className="px-4 py-2 text-sm text-muted-foreground hover:text-foreground">
                 How it Works
               </Link>
-              <Link href="#" className="text-sm text-slate-600 hover:text-finsim-primary px-4 py-2">
+              <Link href="#" className="px-4 py-2 text-sm text-muted-foreground hover:text-foreground">
                 Pricing
               </Link>
-              <div className="px-4 pt-4 space-y-2 border-t border-finsim-border">
-                <Link href="/login" className="block px-6 py-3 border-2 border-finsim-primary text-finsim-primary rounded-lg font-semibold text-center hover:bg-finsim-primary hover:text-white transition-all">
+              <div className="space-y-2 border-t border-border/40 px-4 pt-4">
+                <Link href="/login" className="block rounded-lg border border-border/40 px-6 py-3 text-center font-semibold text-foreground transition-all hover:bg-card">
                   Login
                 </Link>
-                <Link href="/signup" className="block px-6 py-3 bg-finsim-primary text-white rounded-lg font-semibold text-center hover:bg-finsim-hover transition-all">
+                <Link href="/signup" className="block rounded-lg bg-foreground px-6 py-3 text-center font-semibold text-background transition-all hover:bg-foreground/90">
                   Get Started
                 </Link>
               </div>

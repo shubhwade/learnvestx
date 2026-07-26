@@ -55,12 +55,12 @@ export default function LoginVisual() {
       </div>
       <div className="absolute bottom-32 left-12 animate-float-delayed">
         <div className="px-3 py-1.5 bg-blue-500/10 border border-blue-500/50 rounded text-blue-400 text-sm font-mono font-medium">
-          ₹1,00,000
+          <span className="font-sans">₹</span>1,00,000
         </div>
       </div>
       <div className="absolute top-40 left-8 animate-float">
         <div className="w-10 h-10 bg-white/10 border border-white/40 rounded-lg flex items-center justify-center text-white/80 text-lg font-bold">
-          ₹
+          <span className="font-sans">₹</span>
         </div>
       </div>
       <div className="absolute bottom-24 right-12 animate-float-delayed">

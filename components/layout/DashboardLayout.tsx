@@ -10,7 +10,7 @@ interface DashboardLayoutProps {
 
 export function DashboardLayout({ children }: DashboardLayoutProps) {
   return (
-    <div className="flex h-screen bg-finsim-light">
+    <div className="flex h-screen bg-background text-foreground font-sans">
       {/* Desktop Sidebar */}
       <Sidebar />
       

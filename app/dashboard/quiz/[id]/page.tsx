@@ -85,10 +85,10 @@ export default function QuizTakePage() {
     if (loading) {
         return (
             <div className="space-y-8">
-                <div className="h-10 w-64 bg-white/10 rounded animate-pulse" />
+                <div className="h-10 w-64 bg-card rounded animate-pulse" />
                 <div className="space-y-4">
                     {[1, 2, 3].map((i) => (
-                        <div key={i} className="h-60 bg-white/5 rounded-xl animate-pulse" />
+                        <div key={i} className="h-60 bg-card rounded-xl animate-pulse" />
                     ))}
                 </div>
             </div>
@@ -98,8 +98,8 @@ export default function QuizTakePage() {
     if (!quiz) {
         return (
             <div className="text-center py-20">
-                <BookOpen className="w-16 h-16 mx-auto text-white/20 mb-4" />
-                <p className="text-white/60">Quiz not found</p>
+                <BookOpen className="w-16 h-16 mx-auto text-muted-foreground/50 mb-4" />
+                <p className="text-muted-foreground">Quiz not found</p>
                 <Link href="/dashboard/quiz" className="text-blue-400 hover:underline mt-4 inline-block">
                     ← Back to quizzes
                 </Link>
@@ -112,11 +112,11 @@ export default function QuizTakePage() {
     const totalQuestions = quiz.questions.length;
 
     return (
-        <div className="space-y-8">
+        <div className="space-y-8 font-sans">
             {/* Back Button */}
             <Link
                 href="/dashboard/quiz"
-                className="inline-flex items-center gap-2 text-white/50 hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
             >
                 <ArrowLeft className="w-4 h-4" />
                 <span className="text-sm">Back to Quizzes</span>
@@ -126,22 +126,22 @@ export default function QuizTakePage() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <div className="flex items-center gap-3 mb-2">
-                        <span className={`text-xs font-medium ${config.color} ${config.bgColor} px-2 py-1 rounded`}>
+                        <span className={`text-xs font-semibold font-mono ${config.color} ${config.bgColor} px-2 py-1 rounded`}>
                             {quiz.category}
                         </span>
                         {!submitted && (
-                            <span className="flex items-center gap-1 text-white/40 text-sm">
+                            <span className="flex items-center gap-1 text-muted-foreground text-sm font-mono">
                                 <Clock className="w-4 h-4" />
                                 ~10 min
                             </span>
                         )}
                     </div>
-                    <h1 className="text-3xl font-bold text-white">{quiz.title}</h1>
+                    <h1 className="text-3xl font-bold text-foreground font-display tracking-tight">{quiz.title}</h1>
                 </div>
                 <div className="flex items-center gap-4">
-                    <div className="px-4 py-2 rounded-lg bg-white/5 border border-white/10">
-                        <span className="text-sm text-white/60">
-                            Pass: <span className="text-white font-medium">{quiz.passingScore}/{totalQuestions}</span>
+                    <div className="px-4 py-2 rounded-lg bg-card border border-border/40 font-mono">
+                        <span className="text-sm text-muted-foreground">
+                            Pass: <span className="text-foreground font-semibold">{quiz.passingScore}/{totalQuestions}</span>
                         </span>
                     </div>
                 </div>
@@ -155,23 +155,23 @@ export default function QuizTakePage() {
                     }`}>
                     <div className="flex items-center gap-4">
                         {result.passed ? (
-                            <Trophy className="w-12 h-12 text-green-400" />
+                          <Trophy className="w-12 h-12 text-green-400" />
                         ) : (
-                            <XCircle className="w-12 h-12 text-red-400" />
+                          <XCircle className="w-12 h-12 text-red-400" />
                         )}
                         <div>
-                            <h2 className={`text-xl font-bold ${result.passed ? 'text-green-400' : 'text-red-400'}`}>
-                                {result.passed ? '🎉 Congratulations! You Passed!' : 'Try Again'}
+                            <h2 className={`text-xl font-bold font-display tracking-tight ${result.passed ? 'text-green-400' : 'text-red-400'}`}>
+                                {result.passed ? 'Congratulations! You Passed!' : 'Try Again'}
                             </h2>
-                            <p className="text-white/60 mt-1">
-                                Score: <span className="text-white font-medium">{result.score}/{totalQuestions}</span>
+                            <p className="text-muted-foreground mt-1 font-mono">
+                                Score: <span className="text-foreground font-semibold">{result.score}/{totalQuestions}</span>
                                 {result.passed && ' • +100 points earned!'}
                             </p>
                             {result.certificateId && (
-                                <p className="text-green-400 mt-2">
+                                <p className="text-green-400 mt-2 font-mono">
                                     Certificate earned! ID: {result.certificateId}
                                     {' - '}
-                                    <Link href="/dashboard/certificates" className="underline">View certificates</Link>
+                                    <Link href="/dashboard/certificates" className="underline font-sans">View certificates</Link>
                                 </p>
                             )}
                         </div>
@@ -187,10 +187,10 @@ export default function QuizTakePage() {
                     return (
                         <div
                             key={q.id}
-                            className="p-6 rounded-xl bg-white/5 border border-white/10"
+                            className="p-6 rounded-2xl bg-card border border-border/40"
                         >
-                            <h3 className="text-lg font-medium text-white mb-4">
-                                <span className="text-white/40 mr-2">Q{index + 1}.</span>
+                            <h3 className="text-lg font-semibold text-foreground font-display mb-4">
+                                <span className="text-muted-foreground font-mono mr-2">Q{index + 1}.</span>
                                 {q.prompt}
                             </h3>
 
@@ -205,16 +205,16 @@ export default function QuizTakePage() {
                                             key={opt.id}
                                             onClick={() => !submitted && setSelected(prev => ({ ...prev, [q.id]: opt.id }))}
                                             disabled={submitted}
-                                            className={`w-full rounded-lg border p-4 text-left transition-all flex items-center justify-between ${isCorrect
+                                            className={`w-full rounded border p-4 text-left transition-all flex items-center justify-between ${isCorrect
                                                     ? 'border-green-500/50 bg-green-500/10'
                                                     : isWrong
                                                         ? 'border-red-500/50 bg-red-500/10'
                                                         : isSelected
-                                                            ? 'border-blue-500/50 bg-blue-500/10'
-                                                            : 'border-white/10 hover:border-white/30'
+                                                            ? 'border-primary/50 bg-primary/10'
+                                                            : 'border-border/40 hover:border-border bg-background'
                                                 } ${submitted ? 'cursor-default' : 'cursor-pointer'}`}
                                         >
-                                            <span className={`${isCorrect ? 'text-green-400' : isWrong ? 'text-red-400' : 'text-white/80'}`}>
+                                            <span className={`text-sm ${isCorrect ? 'text-green-400 font-semibold' : isWrong ? 'text-red-400 font-semibold' : 'text-foreground'}`}>
                                                 {opt.text}
                                             </span>
                                             {isCorrect && <CheckCircle className="w-5 h-5 text-green-400" />}
@@ -226,9 +226,9 @@ export default function QuizTakePage() {
 
                             {/* Explanation */}
                             {submitted && q.explanation && (
-                                <div className="mt-4 p-4 rounded-lg bg-blue-500/10 border border-blue-500/20">
-                                    <p className="text-sm text-blue-300">
-                                        <span className="font-medium">Explanation:</span> {q.explanation}
+                                <div className="mt-4 p-4 rounded bg-primary/5 border border-primary/20">
+                                    <p className="text-sm text-foreground">
+                                        <span className="font-semibold font-display">Explanation:</span> {q.explanation}
                                     </p>
                                 </div>
                             )}
@@ -238,8 +238,8 @@ export default function QuizTakePage() {
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-between py-6 border-t border-white/10 sticky bottom-0 bg-black/90 backdrop-blur-sm -mx-4 px-4">
-                <div className="text-white/60">
+            <div className="flex items-center justify-between py-6 border-t border-border/40 sticky bottom-0 bg-background/95 backdrop-blur-sm -mx-4 px-4">
+                <div className="text-muted-foreground font-mono text-sm">
                     {submitted
                         ? `Final Score: ${result?.score}/${totalQuestions}`
                         : `Answered: ${answeredCount}/${totalQuestions}`
@@ -250,9 +250,9 @@ export default function QuizTakePage() {
                     <button
                         onClick={handleSubmit}
                         disabled={submitting || answeredCount === 0}
-                        className={`px-6 py-3 rounded-lg font-medium transition-all ${submitting || answeredCount === 0
-                                ? 'bg-white/20 text-white/50 cursor-not-allowed'
-                                : 'bg-white text-black hover:bg-white/90'
+                        className={`px-6 py-3 rounded font-semibold transition-all ${submitting || answeredCount === 0
+                                ? 'bg-card border border-border/40 text-muted-foreground/50 cursor-not-allowed'
+                                : 'bg-foreground text-background hover:bg-foreground/90'
                             }`}
                     >
                         {submitting ? 'Submitting...' : `Submit Quiz (${answeredCount}/${totalQuestions} answered)`}
@@ -265,12 +265,12 @@ export default function QuizTakePage() {
                                 setSubmitted(false);
                                 setResult(null);
                             }}
-                            className="px-6 py-3 rounded-lg font-medium bg-white/10 text-white hover:bg-white/20 transition-all"
+                            className="px-6 py-3 rounded font-semibold bg-card border border-border/40 text-foreground hover:bg-accent transition-all"
                         >
                             Retake Quiz
                         </button>
                         <Link href="/dashboard/quiz">
-                            <button className="px-6 py-3 rounded-lg font-medium bg-white text-black hover:bg-white/90 transition-all">
+                            <button className="px-6 py-3 rounded font-semibold bg-foreground text-background hover:bg-foreground/90 transition-all">
                                 Back to Quizzes
                             </button>
                         </Link>

@@ -76,25 +76,25 @@ export function PortfolioHealth() {
     if (!user) return null;
 
     return (
-        <div className="p-6 rounded-xl border border-white/10 bg-white/5 h-full">
+        <div className="p-6 rounded-2xl border border-border/40 bg-card h-full font-sans">
             <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
                     <Activity className="w-5 h-5 text-purple-400" />
-                    <span className="text-sm text-white/50">Portfolio Health</span>
+                    <span className="text-sm text-muted-foreground font-semibold font-display">Portfolio Health</span>
                 </div>
-                <span className="text-[10px] bg-purple-500/20 text-purple-400 px-2 py-0.5 rounded-full border border-purple-500/20 flex items-center gap-1">
+                <span className="text-[10px] bg-purple-500/20 text-purple-400 px-2 py-0.5 rounded border border-purple-500/20 flex items-center gap-1 font-mono font-semibold">
                     <Sparkles className="w-3 h-3" /> AI
                 </span>
             </div>
 
             <div className="flex items-center gap-4 mb-3">
-                <p className={`text-4xl font-bold ${getScoreColor(healthData.score)}`}>{healthData.score}</p>
-                <span className={`px-2 py-1 rounded-full text-xs font-medium border ${getRiskColor(healthData.riskLevel)}`}>
+                <p className={`text-4xl font-bold font-mono ${getScoreColor(healthData.score)}`}>{healthData.score}</p>
+                <span className={`px-2 py-1 rounded text-xs font-semibold border font-mono ${getRiskColor(healthData.riskLevel)}`}>
                     {healthData.riskLevel} Risk
                 </span>
             </div>
 
-            <p className="text-sm text-white/60 leading-relaxed">
+            <p className="text-sm text-muted-foreground leading-relaxed">
                 {healthData.verdict}
             </p>
         </div>

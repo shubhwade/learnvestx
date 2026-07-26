@@ -155,38 +155,38 @@ export default function CertificatesPage() {
   const freeCount = FREE_CERTIFICATES.filter(c => c.free).length;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 font-sans">
       {/* Header */}
       <div>
-        <h1 className="text-4xl font-bold text-white">Finance Certificates</h1>
-        <p className="text-white/50 mt-2">Free and professional certifications • {freeCount} free courses available</p>
+        <h1 className="text-4xl font-bold text-foreground font-display tracking-tight">Finance Certificates</h1>
+        <p className="text-muted-foreground mt-2">Free and professional certifications • <span className="font-mono">{freeCount}</span> free courses available</p>
       </div>
 
       {/* Filters */}
-      <div className="flex flex-wrap gap-2">
-        <Filter className="w-4 h-4 text-white/40 mt-2" />
+      <div className="flex flex-wrap gap-2 items-center">
+        <Filter className="w-4 h-4 text-muted-foreground" />
         {["all", "free", "paid"].map(f => (
           <button
             key={f}
             onClick={() => setFilter(f as typeof filter)}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${filter === f
-                ? 'bg-white text-black'
-                : 'bg-white/5 text-white/60 border border-white/10 hover:border-white/20'
+            className={`px-4 py-2 rounded text-sm font-semibold transition-all ${filter === f
+                ? 'bg-foreground text-background'
+                : 'bg-card text-muted-foreground border border-border/40 hover:text-foreground hover:bg-accent'
               }`}
           >
             {f === "all" ? "All" : f === "free" ? "Free Only" : "Paid"}
           </button>
         ))}
 
-        <span className="w-px h-8 bg-white/10 mx-2" />
+        <span className="w-px h-8 bg-border/40 mx-2" />
 
         {["all", "Beginner", "Intermediate", "Advanced"].map(d => (
           <button
             key={d}
             onClick={() => setDifficultyFilter(d)}
-            className={`px-3 py-2 rounded-lg text-sm transition-all ${difficultyFilter === d
-                ? 'bg-white/20 text-white'
-                : 'text-white/40 hover:text-white/60'
+            className={`px-3 py-2 rounded text-sm font-semibold transition-all ${difficultyFilter === d
+                ? 'bg-card border border-border/40 text-foreground'
+                : 'text-muted-foreground hover:text-foreground/80'
               }`}
           >
             {d === "all" ? "All Levels" : d}
@@ -204,34 +204,34 @@ export default function CertificatesPage() {
             rel="noopener noreferrer"
             className="block group"
           >
-            <div className="p-5 rounded-xl bg-white/5 border border-white/10 hover:border-white/20 hover:bg-white/[0.07] transition-all">
+            <div className="p-5 rounded-2xl bg-card border border-border/40 hover:border-border transition-all">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 {/* Left: Info */}
                 <div className="flex-1">
                   <div className="flex items-center gap-3 mb-2">
-                    <h3 className="text-lg font-semibold text-white group-hover:text-white/90">{cert.title}</h3>
+                    <h3 className="text-lg font-semibold text-foreground font-display group-hover:text-foreground/90">{cert.title}</h3>
                     {cert.free ? (
-                      <span className="text-xs font-medium text-green-400 bg-green-500/10 px-2 py-0.5 rounded">FREE</span>
+                      <span className="text-xs font-semibold font-mono text-green-400 bg-green-500/10 px-2 py-0.5 rounded">FREE</span>
                     ) : (
-                      <span className="text-xs text-white/40 bg-white/5 px-2 py-0.5 rounded">{cert.fee}</span>
+                      <span className="text-xs font-semibold font-mono text-muted-foreground bg-background border border-border/40 px-2 py-0.5 rounded">{cert.fee}</span>
                     )}
                   </div>
-                  <p className="text-sm text-white/50 mb-2">{cert.provider}</p>
-                  <p className="text-sm text-white/40">{cert.description}</p>
+                  <p className="text-sm text-muted-foreground mb-2">{cert.provider}</p>
+                  <p className="text-sm text-muted-foreground/80">{cert.description}</p>
                 </div>
 
                 {/* Right: Meta */}
                 <div className="flex items-center gap-6 text-sm">
-                  <div className="text-white/40">
+                  <div className="text-muted-foreground font-mono">
                     <Clock className="w-4 h-4 inline mr-1" />
                     {cert.duration}
                   </div>
-                  <div className="text-white/40">{cert.difficulty}</div>
-                  <div className="text-white/50">
-                    <Star className="w-4 h-4 inline mr-1 text-white/40" />
+                  <div className="text-muted-foreground font-sans font-semibold">{cert.difficulty}</div>
+                  <div className="text-muted-foreground font-mono">
+                    <Star className="w-4 h-4 inline mr-1 text-muted-foreground/50" />
                     {cert.rating}
                   </div>
-                  <ExternalLink className="w-4 h-4 text-white/30 group-hover:text-white/60 transition-colors" />
+                  <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors" />
                 </div>
               </div>
             </div>
@@ -241,15 +241,15 @@ export default function CertificatesPage() {
 
       {/* Empty State */}
       {filteredCerts.length === 0 && (
-        <div className="text-center py-16 rounded-xl bg-white/5 border border-white/10">
-          <GraduationCap className="w-12 h-12 mx-auto text-white/20 mb-4" />
-          <p className="text-white/40">No certificates match your filter</p>
+        <div className="text-center py-16 rounded-2xl bg-card border border-border/40">
+          <GraduationCap className="w-12 h-12 mx-auto text-muted-foreground/20 mb-4" />
+          <p className="text-muted-foreground">No certificates match your filter</p>
         </div>
       )}
 
       {/* Tip */}
-      <div className="p-4 rounded-lg bg-white/5 border border-white/10 text-sm text-white/50">
-        💡 <strong className="text-white/70">Tip:</strong> Coursera courses offer free audit access - you can learn the full course for free, and only pay if you want the certificate.
+      <div className="p-4 rounded bg-primary/5 border border-primary/20 text-sm text-foreground">
+        <strong className="text-foreground font-display font-semibold">Tip:</strong> Coursera courses offer free audit access - you can learn the full course for free, and only pay if you want the certificate.
       </div>
     </div>
   );

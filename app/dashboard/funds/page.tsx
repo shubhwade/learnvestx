@@ -32,66 +32,82 @@ export default function FundComparisonPage() {
   }, [funds]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 font-sans">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-sm text-slate-500">Compare multiple funds side-by-side</p>
-          <h1 className="text-2xl font-bold text-[#0A2342]">Fund Comparison</h1>
+          <h1 className="text-4xl font-bold text-foreground font-display tracking-tight">Fund Comparison</h1>
+          <p className="text-sm text-muted-foreground mt-2">Compare multiple funds side-by-side</p>
         </div>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Funds</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
+      {/* Funds Card */}
+      <div className="rounded-2xl border border-border/40 bg-card overflow-hidden">
+        <div className="p-6 border-b border-border/40">
+          <h2 className="text-xl font-semibold font-display tracking-tight text-foreground">Funds</h2>
+        </div>
+        <div className="p-6 space-y-4">
           {funds.map((fund, idx) => (
             <div
               key={fund.id}
-              className="grid gap-3 rounded-2xl border border-slate-100 p-3 md:grid-cols-4"
+              className="grid gap-3 rounded-xl border border-border/40 p-4 bg-background md:grid-cols-4"
             >
-              <Input
-                value={fund.name}
-                onChange={(e) =>
-                  setFunds((prev) =>
-                    prev.map((f) => (f.id === fund.id ? { ...f, name: e.target.value } : f))
-                  )
-                }
-              />
-              <Input
-                type="number"
-                value={fund.amount}
-                onChange={(e) =>
-                  setFunds((prev) =>
-                    prev.map((f) => (f.id === fund.id ? { ...f, amount: Number(e.target.value) } : f))
-                  )
-                }
-                placeholder="SIP amount"
-              />
-              <Input
-                type="number"
-                value={fund.months}
-                onChange={(e) =>
-                  setFunds((prev) =>
-                    prev.map((f) => (f.id === fund.id ? { ...f, months: Number(e.target.value) } : f))
-                  )
-                }
-                placeholder="Months"
-              />
-              <Input
-                type="number"
-                value={fund.expected}
-                onChange={(e) =>
-                  setFunds((prev) =>
-                    prev.map((f) => (f.id === fund.id ? { ...f, expected: Number(e.target.value) } : f))
-                  )
-                }
-                placeholder="Return %"
-              />
+              <div className="space-y-1">
+                <label className="text-xs text-muted-foreground font-sans">Fund Name</label>
+                <input
+                  value={fund.name}
+                  onChange={(e) =>
+                    setFunds((prev) =>
+                      prev.map((f) => (f.id === fund.id ? { ...f, name: e.target.value } : f))
+                    )
+                  }
+                  className="w-full px-3 py-2 bg-card border border-border/40 rounded text-foreground text-sm font-sans focus:outline-none focus:border-border"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs text-muted-foreground font-sans">SIP Amount (₹)</label>
+                <input
+                  type="number"
+                  value={fund.amount}
+                  onChange={(e) =>
+                    setFunds((prev) =>
+                      prev.map((f) => (f.id === fund.id ? { ...f, amount: Number(e.target.value) } : f))
+                    )
+                  }
+                  placeholder="SIP amount"
+                  className="w-full px-3 py-2 bg-card border border-border/40 rounded text-foreground text-sm font-mono focus:outline-none focus:border-border"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs text-muted-foreground font-sans">Duration (Months)</label>
+                <input
+                  type="number"
+                  value={fund.months}
+                  onChange={(e) =>
+                    setFunds((prev) =>
+                      prev.map((f) => (f.id === fund.id ? { ...f, months: Number(e.target.value) } : f))
+                    )
+                  }
+                  placeholder="Months"
+                  className="w-full px-3 py-2 bg-card border border-border/40 rounded text-foreground text-sm font-mono focus:outline-none focus:border-border"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs text-muted-foreground font-sans">Return (% p.a.)</label>
+                <input
+                  type="number"
+                  value={fund.expected}
+                  onChange={(e) =>
+                    setFunds((prev) =>
+                      prev.map((f) => (f.id === fund.id ? { ...f, expected: Number(e.target.value) } : f))
+                    )
+                  }
+                  placeholder="Return %"
+                  className="w-full px-3 py-2 bg-card border border-border/40 rounded text-foreground text-sm font-mono focus:outline-none focus:border-border"
+                />
+              </div>
+
               {idx === funds.length - 1 && (
-                <Button
-                  variant="ghost"
-                  className="md:col-span-4 w-full"
+                <button
                   onClick={() =>
                     setFunds((prev) => [
                       ...prev,
@@ -104,39 +120,50 @@ export default function FundComparisonPage() {
                       }
                     ])
                   }
+                  className="md:col-span-4 w-full py-2.5 rounded font-semibold bg-card border border-border/40 text-foreground hover:bg-accent transition-colors text-sm"
                 >
-                  Add fund
-                </Button>
+                  + Add Fund
+                </button>
               )}
             </div>
           ))}
-        </CardContent>
-      </Card>
+        </div>
+      </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Comparison chart</CardTitle>
-        </CardHeader>
-        <CardContent className="h-80">
+      {/* Comparison Chart */}
+      <div className="rounded-2xl border border-border/40 bg-card overflow-hidden">
+        <div className="p-6 border-b border-border/40">
+          <h2 className="text-xl font-semibold font-display tracking-tight text-foreground">Comparison Chart</h2>
+        </div>
+        <div className="p-6 h-80">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={chartData}>
-              <XAxis dataKey="month" stroke="#94a3b8" />
-              <Tooltip />
+              <XAxis 
+                dataKey="month" 
+                stroke="rgba(255,255,255,0.2)"
+                tick={{ fill: 'rgba(255,255,255,0.5)', fontSize: 12 }}
+                tickFormatter={(v) => `m ${v}`}
+              />
+              <Tooltip 
+                contentStyle={{ backgroundColor: '#0C0C0C', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px' }}
+                labelStyle={{ color: 'rgba(255,255,255,0.5)', fontFamily: 'monospace' }}
+                itemStyle={{ color: '#fff', fontFamily: 'monospace' }}
+              />
               {funds.map((fund, idx) => (
                 <Line
                   key={fund.id}
                   type="monotone"
                   dataKey={fund.id}
                   name={fund.name}
-                  stroke={idx % 2 === 0 ? "#0A2342" : "#00C26F"}
+                  stroke={idx % 2 === 0 ? "#ffffff" : "#3b82f6"}
                   strokeWidth={3}
                   dot={false}
                 />
               ))}
             </LineChart>
           </ResponsiveContainer>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     </div>
   );
 }

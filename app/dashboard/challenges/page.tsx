@@ -62,7 +62,7 @@ export default function ChallengesPage() {
         actionHint = "Trade wisely in Stock Simulator to grow your portfolio!";
       }
 
-      alert(`🎯 Challenge Started!\n\n"${challenge?.title}"\n\n👉 ${actionHint}`);
+      alert(`Challenge Started!\n\n"${challenge?.title}"\n\n${actionHint}`);
 
       await fetchChallenges(); // Refresh to get updated progress
     } catch (err: any) {
@@ -111,7 +111,6 @@ export default function ChallengesPage() {
 
   const getActionLink = (title: string) => {
     const t = title.toLowerCase();
-    // Match challenge titles: First Trade, Portfolio Builder, Consistent Investor, Knowledge Seeker, Quiz Master, Profit Maker
     if (t.includes("first trade") || t.includes("portfolio") || t.includes("consistent") || t.includes("investor") || t.includes("profit")) {
       return "/dashboard/stocks";
     } else if (t.includes("knowledge") || t.includes("seeker") || t.includes("lesson")) {
@@ -119,7 +118,7 @@ export default function ChallengesPage() {
     } else if (t.includes("quiz") || t.includes("master")) {
       return "/dashboard/quiz";
     }
-    return "/dashboard/stocks"; // Default to stocks for any challenge
+    return "/dashboard/stocks";
   };
 
   const getProgress = (challenge: Challenge) => {
@@ -143,16 +142,16 @@ export default function ChallengesPage() {
 
   if (loading) {
     return (
-      <div className="space-y-8">
+      <div className="space-y-8 font-sans">
         <div className="flex items-center justify-between">
           <div>
-            <div className="h-10 w-48 bg-white/10 rounded-lg animate-pulse" />
-            <div className="h-5 w-64 bg-white/5 rounded mt-2 animate-pulse" />
+            <div className="h-10 w-48 bg-card border border-border/40 rounded animate-pulse" />
+            <div className="h-5 w-64 bg-card border border-border/40 rounded mt-2 animate-pulse" />
           </div>
         </div>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3, 4, 5, 6].map((i) => (
-            <div key={i} className="h-64 rounded-xl bg-white/5 border border-white/10 animate-pulse" />
+            <div key={i} className="h-64 rounded-2xl bg-card border border-border/40 animate-pulse" />
           ))}
         </div>
       </div>
@@ -160,16 +159,16 @@ export default function ChallengesPage() {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 font-sans">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-4xl font-bold text-white">Challenges</h1>
-          <p className="text-white/50 mt-2">Complete goals to earn points and level up your skills</p>
+          <h1 className="text-4xl font-bold text-foreground font-display tracking-tight">Challenges</h1>
+          <p className="text-muted-foreground mt-2">Complete goals to earn points and level up your skills</p>
         </div>
-        <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white/5 border border-white/10">
+        <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-card border border-border/40">
           <Star className="w-5 h-5 text-yellow-400" />
-          <span className="text-white/70 text-sm">
+          <span className="text-foreground text-sm font-semibold font-mono">
             {challenges.filter(c => isCompleted(c)).length}/{challenges.length} Completed
           </span>
         </div>
@@ -188,8 +187,8 @@ export default function ChallengesPage() {
             {/* Section Header */}
             <div className="flex items-center gap-3 py-2">
               <Icon className={`w-6 h-6 ${config.color}`} />
-              <h2 className={`text-xl font-bold ${config.color}`}>{config.label} Challenges</h2>
-              <span className="text-white/30 text-sm">
+              <h2 className={`text-xl font-bold font-display tracking-tight ${config.color}`}>{config.label} Challenges</h2>
+              <span className="text-muted-foreground text-sm font-mono">
                 • {categoryChallenges.filter(c => isCompleted(c)).length}/{categoryChallenges.length} done
               </span>
             </div>
@@ -208,7 +207,7 @@ export default function ChallengesPage() {
                       ? 'bg-green-500/5 border-green-500/30'
                       : started
                         ? `${config.bgColor} ${config.borderColor}`
-                        : 'bg-white/5 border-white/10 hover:border-white/20 hover:bg-white/10'
+                        : 'bg-card border-border/40 hover:border-border'
                       }`}
                   >
                     {/* Header */}
@@ -216,30 +215,30 @@ export default function ChallengesPage() {
                       <div className="flex items-center gap-2">
                         <Icon className={`w-5 h-5 ${config.color}`} />
                         {completed && (
-                          <span className="flex items-center gap-1 text-xs font-medium text-green-400 bg-green-500/20 px-2 py-0.5 rounded-full">
+                          <span className="flex items-center gap-1 text-xs font-semibold font-mono text-green-400 bg-green-500/20 px-2 py-0.5 rounded-full">
                             <CheckCircle2 className="w-3 h-3" />
                             Completed
                           </span>
                         )}
                       </div>
-                      <span className={`text-xs font-semibold ${config.color}`}>
+                      <span className={`text-xs font-bold font-mono ${config.color}`}>
                         +{challenge.rewardPoints} pts
                       </span>
                     </div>
 
                     {/* Title & Description */}
-                    <h3 className="text-lg font-semibold text-white mb-2">{challenge.title}</h3>
-                    <p className="text-white/50 text-sm mb-4">{challenge.goalDescription}</p>
+                    <h3 className="text-lg font-semibold text-foreground font-display mb-2">{challenge.title}</h3>
+                    <p className="text-muted-foreground text-sm mb-4">{challenge.goalDescription}</p>
 
                     {/* Progress Bar */}
                     <div className="mb-4">
-                      <div className="flex items-center justify-between text-xs text-white/40 mb-1">
+                      <div className="flex items-center justify-between text-xs text-muted-foreground mb-1 font-mono">
                         <span>Progress</span>
                         <span>{Math.floor(progress)}%</span>
                       </div>
-                      <div className="h-2 rounded-full bg-white/10 overflow-hidden">
+                      <div className="h-2 rounded bg-background border border-border/40 overflow-hidden">
                         <div
-                          className={`h-full rounded-full transition-all duration-500 ${completed ? 'bg-green-400' : config.color.replace('text-', 'bg-')
+                          className={`h-full rounded transition-all duration-500 ${completed ? 'bg-green-400' : config.color.replace('text-', 'bg-')
                             }`}
                           style={{ width: `${progress}%` }}
                         />
@@ -249,7 +248,7 @@ export default function ChallengesPage() {
                     {/* Footer */}
                     <div className="flex items-center justify-between">
                       {challenge.durationDays && (
-                        <div className="flex items-center gap-1 text-white/40 text-xs">
+                        <div className="flex items-center gap-1 text-muted-foreground text-xs font-mono">
                           <Clock className="w-3 h-3" />
                           {challenge.durationDays} days
                         </div>
@@ -260,9 +259,9 @@ export default function ChallengesPage() {
                         <button
                           onClick={() => handleStartChallenge(challenge.id)}
                           disabled={starting === challenge.id}
-                          className={`flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${starting === challenge.id
-                            ? 'bg-white/20 text-white/50 cursor-wait'
-                            : 'bg-white text-black hover:bg-white/90'
+                          className={`flex items-center gap-1 px-3 py-1.5 rounded text-xs font-semibold transition-all ${starting === challenge.id
+                            ? 'bg-card border border-border/40 text-muted-foreground/50 cursor-wait'
+                            : 'bg-foreground text-background hover:bg-foreground/90'
                             }`}
                         >
                           <Play className="w-3 h-3" />
@@ -273,7 +272,7 @@ export default function ChallengesPage() {
                       {started && !completed && (
                         <Link
                           href={getActionLink(challenge.title)}
-                          className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 text-white hover:bg-white/20 transition-all"
+                          className="flex items-center gap-1 px-3 py-1.5 rounded text-xs font-semibold bg-card border border-border/40 text-foreground hover:bg-accent transition-all"
                         >
                           Continue
                           <ArrowRight className="w-3 h-3" />
@@ -281,7 +280,7 @@ export default function ChallengesPage() {
                       )}
 
                       {completed && (
-                        <span className="flex items-center gap-1 text-xs text-green-400">
+                        <span className="flex items-center gap-1 text-xs text-green-400 font-mono font-semibold">
                           <Trophy className="w-3 h-3" />
                           +{challenge.rewardPoints} earned
                         </span>
@@ -297,10 +296,10 @@ export default function ChallengesPage() {
 
       {/* Empty State */}
       {challenges.length === 0 && (
-        <div className="text-center py-20 rounded-xl bg-white/5 border border-white/10">
-          <Trophy className="w-16 h-16 mx-auto text-white/20 mb-4" />
-          <h3 className="text-xl font-semibold text-white/60 mb-2">No challenges available</h3>
-          <p className="text-white/40">Check back soon for exciting challenges!</p>
+        <div className="text-center py-20 rounded-2xl bg-card border border-border/40">
+          <Trophy className="w-16 h-16 mx-auto text-muted-foreground/20 mb-4" />
+          <h3 className="text-xl font-semibold font-display text-muted-foreground mb-2">No challenges available</h3>
+          <p className="text-muted-foreground">Check back soon for exciting challenges!</p>
         </div>
       )}
     </div>

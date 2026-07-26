@@ -82,7 +82,7 @@ export default function SignupVisual() {
       </div>
       <div className="absolute bottom-28 right-8 animate-float-delayed">
         <div className="w-12 h-12 bg-white/10 border border-white/40 rounded-lg flex items-center justify-center text-white/80 text-xl font-bold">
-          ₹
+          <span className="font-sans">₹</span>
         </div>
       </div>
       <div className="absolute top-24 right-8 animate-float">
