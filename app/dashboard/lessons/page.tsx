@@ -93,14 +93,14 @@ export default function LessonsPage() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-4xl font-bold text-foreground font-display tracking-tight">Lessons Library</h1>
-          <p className="text-muted-foreground mt-2">Learn the fundamentals of investing</p>
+          <p className="text-muted-foreground mt-2">Structured lessons from beginner to advanced <span className="font-mono text-foreground">· {lessons.filter(l => l.completed).length} of {lessons.length} complete</span></p>
         </div>
 
         {/* Filter Buttons */}
         <div className="flex gap-2">
           <button
             onClick={() => setFilter("")}
-            className={`px-4 py-2 rounded text-sm font-semibold transition-colors ${filter === "" ? "bg-foreground text-background" : "bg-card border border-border/40 text-muted-foreground hover:text-foreground hover:bg-accent"
+            className={`px-4 py-2 rounded text-sm font-semibold transition-all active:scale-[0.97] ${filter === "" ? "bg-foreground text-background" : "bg-card border border-border/40 text-muted-foreground hover:text-foreground hover:bg-accent"
               }`}
           >
             All
@@ -111,7 +111,7 @@ export default function LessonsPage() {
               <button
                 key={cat}
                 onClick={() => setFilter(cat)}
-                className={`px-4 py-2 rounded text-sm font-semibold transition-colors ${filter === cat
+                className={`px-4 py-2 rounded text-sm font-semibold transition-all active:scale-[0.97] ${filter === cat
                   ? `${config.bgColor} ${config.color} border border-transparent`
                   : "bg-card border border-border/40 text-muted-foreground hover:text-foreground hover:bg-accent"
                   }`}
@@ -181,8 +181,8 @@ export default function LessonsPage() {
       {lessons.length === 0 && (
         <div className="text-center py-20 rounded-2xl bg-card border border-border/40">
           <BookOpen className="w-16 h-16 mx-auto text-muted-foreground/20 mb-4" />
-          <h3 className="text-xl font-semibold font-display text-muted-foreground mb-2">No lessons available</h3>
-          <p className="text-muted-foreground">Check back soon for new content!</p>
+          <h3 className="text-xl font-semibold font-display text-muted-foreground mb-2">{filter ? 'No lessons match this filter' : 'No lessons available yet'}</h3>
+          <p className="text-muted-foreground">{filter ? 'Try selecting a different difficulty level, or reset to see all lessons' : 'Lessons are being prepared — check back soon'}</p>
         </div>
       )}
     </div>

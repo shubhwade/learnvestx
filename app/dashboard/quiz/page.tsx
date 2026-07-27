@@ -81,10 +81,10 @@ export default function QuizzesListPage() {
           const config = categoryConfig[quiz.category] || categoryConfig.BEGINNER;
 
           return (
-            <Link key={quiz.id} href={`/dashboard/quiz/${quiz.id}`}>
-              <div className={`group h-full p-6 rounded-xl border transition-all cursor-pointer ${quiz.passed
-                  ? 'bg-green-500/5 border-green-500/30 hover:bg-green-500/10'
-                  : 'bg-card border-border/40 hover:border-border'
+            <Link key={quiz.id} href={`/dashboard/quiz/${quiz.id}`} className="block group">
+              <div className={`h-full p-6 rounded-xl border transition-all duration-200 active:scale-[0.98] ${quiz.passed
+                  ? 'bg-green-500/5 border-green-500/30 group-hover:border-green-500/50 group-hover:bg-green-500/10'
+                  : 'bg-card border-border/40 group-hover:border-border group-hover:brightness-110 shadow-sm hover:shadow-md'
                 }`}>
                 {/* Header */}
                 <div className="flex items-center justify-between mb-4">
@@ -108,12 +108,12 @@ export default function QuizzesListPage() {
                 </h3>
 
                 {/* Info */}
-                <div className="flex items-center gap-4 text-sm text-muted-foreground mb-4">
-                  <span className="flex items-center gap-1 font-mono">
+                <div className="flex items-center gap-4 text-sm text-muted-foreground mb-4 font-mono">
+                  <span className="flex items-center gap-1">
                     <Clock className="w-4 h-4" />
                     ~10 min
                   </span>
-                  <span className="font-mono">Pass: {quiz.passingScore} correct</span>
+                  <span>Pass: {quiz.passingScore} correct</span>
                 </div>
 
                 {/* Footer */}

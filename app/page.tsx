@@ -46,7 +46,7 @@ export default function LandingPage() {
       <section id="learnvest-hero" className="bg-background w-full relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 border-x border-border w-full">
           {/* Hero Content */}
-          <div className="grid gap-10 py-8 lg:grid-cols-[1fr_auto] lg:py-10 border-b border-border items-start">
+          <div className="grid gap-10 lg:gap-16 pt-8 pb-4 lg:grid-cols-[1fr_auto] lg:pt-10 lg:pb-6 border-b border-border items-start">
 
             <motion.div
               className="flex flex-col items-start gap-5 lg:gap-6 max-w-2xl"
@@ -107,12 +107,17 @@ export default function LandingPage() {
                 </div>
 
                 {/* Trust badges */}
-                <div className="flex items-center gap-3 text-[11px] sm:text-xs font-mono text-muted-foreground mt-1">
-                  <span><span className="font-sans">₹</span>1L Virtual Capital</span>
-                  <span className="w-1 h-1 rounded-full bg-border" />
-                  <span>Live NSE·BSE Data</span>
-                  <span className="w-1 h-1 rounded-full bg-border" />
-                  <span>100% Risk-Free</span>
+                <div className="flex flex-col items-start gap-1">
+                  <div className="flex items-center gap-3 text-[11px] sm:text-xs font-mono text-muted-foreground mt-1">
+                    <span><span className="font-sans">₹</span>1L Virtual Capital</span>
+                    <span className="w-1 h-1 rounded-full bg-border" />
+                    <span>Live NSE·BSE Data</span>
+                    <span className="w-1 h-1 rounded-full bg-border" />
+                    <span>100% Risk-Free</span>
+                  </div>
+                  <p className="text-[10px] text-muted-foreground/40 font-mono mt-1">
+                    * No credit card required · 100% simulated environment with virtual funds
+                  </p>
                 </div>
               </motion.div>
             </motion.div>
@@ -122,7 +127,7 @@ export default function LandingPage() {
               initial="hidden"
               animate="show"
               transition={{ delay: 0.5 }}
-              className="w-full max-w-[480px] mx-auto self-start -translate-x-6 -translate-y-4"
+              className="w-full max-w-[480px] mx-auto lg:mx-0 lg:ml-auto self-start lg:mr-12 lg:-translate-y-4"
             >
               <HeroTradingTerminal />
             </motion.div>

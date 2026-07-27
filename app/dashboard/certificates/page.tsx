@@ -169,8 +169,8 @@ export default function CertificatesPage() {
           <button
             key={f}
             onClick={() => setFilter(f as typeof filter)}
-            className={`px-4 py-2 rounded text-sm font-semibold transition-all ${filter === f
-                ? 'bg-foreground text-background'
+            className={`px-4 py-2 rounded text-sm font-semibold transition-all active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-foreground/50 focus-visible:outline-none ${filter === f
+                ? 'bg-foreground text-background hover:brightness-110'
                 : 'bg-card text-muted-foreground border border-border/40 hover:text-foreground hover:bg-accent'
               }`}
           >
@@ -184,9 +184,9 @@ export default function CertificatesPage() {
           <button
             key={d}
             onClick={() => setDifficultyFilter(d)}
-            className={`px-3 py-2 rounded text-sm font-semibold transition-all ${difficultyFilter === d
-                ? 'bg-card border border-border/40 text-foreground'
-                : 'text-muted-foreground hover:text-foreground/80'
+            className={`px-3 py-2 rounded text-sm font-semibold transition-all active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-foreground/50 focus-visible:outline-none ${difficultyFilter === d
+                ? 'bg-foreground text-background hover:brightness-110'
+                : 'bg-card text-muted-foreground border border-border/40 hover:text-foreground hover:bg-accent'
               }`}
           >
             {d === "all" ? "All Levels" : d}
@@ -202,9 +202,9 @@ export default function CertificatesPage() {
             href={cert.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="block group"
+            className="block group active:scale-[0.99] transition-transform duration-150"
           >
-            <div className="p-5 rounded-2xl bg-card border border-border/40 hover:border-border transition-all">
+            <div className="p-5 rounded-2xl bg-card border border-border/40 group-hover:border-border group-hover:brightness-110 transition-all duration-200">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 {/* Left: Info */}
                 <div className="flex-1">
@@ -248,8 +248,11 @@ export default function CertificatesPage() {
       )}
 
       {/* Tip */}
-      <div className="p-4 rounded bg-primary/5 border border-primary/20 text-sm text-foreground">
-        <strong className="text-foreground font-display font-semibold">Tip:</strong> Coursera courses offer free audit access - you can learn the full course for free, and only pay if you want the certificate.
+      <div className="p-5 rounded-2xl bg-card border border-border/40 text-sm text-muted-foreground flex items-start gap-3">
+        <Star className="w-5 h-5 text-yellow-400 shrink-0 mt-0.5" />
+        <p>
+          <strong className="text-foreground font-display font-semibold">Learning tip:</strong> Most online platforms allow free course audit access. You can review the complete curriculum for free, opting to pay only if you require a verified completion certificate.
+        </p>
       </div>
     </div>
   );

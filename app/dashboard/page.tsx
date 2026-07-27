@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/lib/auth-context";
+import { AnimatedNumber } from "@/components/ui/animated-number";
 import {
   ArrowRight,
   TrendingUp,
@@ -167,20 +168,24 @@ export default function DashboardPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 md:gap-4">
         <div>
-          <p className="text-xs md:text-sm text-muted-foreground">
-            Welcome back{data.user.name ? `, ${data.user.name}` : ""}
+          <p className="text-xs md:text-sm text-muted-foreground font-mono">
+            {portfolio.holdingsCount > 0
+              ? `${portfolio.holdingsCount} ${portfolio.holdingsCount === 1 ? "holding" : "holdings"} · ${formatCurrency(portfolio.investedValue)} invested`
+              : `${formatCurrency(portfolio.availableCash)} ready to invest`}
           </p>
-          <h1 className="text-2xl md:text-4xl font-bold font-display mt-1 md:mt-2 tracking-tight">Dashboard</h1>
+          <h1 className="text-2xl md:text-4xl font-bold font-display mt-1 md:mt-2 tracking-tight">
+            {data.user.name ? `${data.user.name}'s Portfolio` : "Your Portfolio"}
+          </h1>
         </div>
         <div className="flex gap-2 md:gap-3">
           <Link href="/dashboard/stocks">
-            <button className="px-4 md:px-6 py-2 md:py-3 text-sm md:text-base bg-foreground text-background font-semibold rounded hover:bg-foreground/90 transition-opacity flex items-center gap-2">
+            <button className="px-4 md:px-6 py-2 md:py-3 text-sm md:text-base bg-foreground text-background font-semibold rounded hover:brightness-110 active:scale-95 focus-visible:ring-2 focus-visible:ring-foreground/50 transition-all flex items-center gap-2">
               Start Trading <ArrowRight className="w-3 h-3 md:w-4 md:h-4" />
             </button>
           </Link>
           <Link href="/dashboard/ai">
-            <button className="px-4 md:px-6 py-2 md:py-3 text-sm md:text-base bg-card border border-border/40 text-foreground font-semibold rounded hover:bg-accent transition-all flex items-center gap-2">
-              <Sparkles className="w-3 h-3 md:w-4 md:h-4 text-primary" /> AI Features
+            <button className="px-4 md:px-6 py-2 md:py-3 text-sm md:text-base bg-card border border-border/40 text-foreground font-semibold rounded hover:bg-accent hover:brightness-110 active:scale-95 focus-visible:ring-2 focus-visible:ring-foreground/50 transition-all flex items-center gap-2">
+              <Sparkles className="w-3 h-3 md:w-4 md:h-4 text-primary" /> AI Copilot
             </button>
           </Link>
         </div>
@@ -194,10 +199,15 @@ export default function DashboardPage() {
             <span className="text-xs md:text-sm text-muted-foreground">Total Portfolio</span>
             <PieChart className="w-4 h-4 md:w-5 md:h-5 text-primary" />
           </div>
-          <p className="text-lg md:text-2xl font-bold text-foreground font-mono">{formatCurrency(portfolio.totalValue)}</p>
+          <p className="text-lg md:text-2xl font-bold text-foreground font-mono">
+            <AnimatedNumber value={portfolio.totalValue} format={formatCurrency} />
+          </p>
           <div className={`flex items-center gap-1 mt-1 md:mt-2 text-xs md:text-sm font-mono ${portfolio.pnl >= 0 ? 'text-green-400' : 'text-red-400'}`}>
             {portfolio.pnl >= 0 ? <TrendingUp className="w-3 h-3 md:w-4 md:h-4" /> : <TrendingDown className="w-3 h-3 md:w-4 md:h-4" />}
-            <span>{portfolio.pnl >= 0 ? '+' : ''}{formatCurrency(portfolio.pnl)} ({portfolio.pnlPercent}%)</span>
+            <span>
+              <AnimatedNumber value={portfolio.pnl} format={(n) => `${portfolio.pnl >= 0 ? '+' : ''}${formatCurrency(n)}`} />
+              {' '}({portfolio.pnlPercent}%)
+            </span>
           </div>
         </div>
 
@@ -205,50 +215,60 @@ export default function DashboardPage() {
         <div className="p-4 md:p-6 rounded-2xl border border-border/40 bg-card">
           <div className="flex items-center justify-between mb-3 md:mb-4">
             <span className="text-xs md:text-sm text-muted-foreground">Available Cash</span>
-            <Wallet className="w-4 h-4 md:w-5 md:h-5 text-green-400" />
+            <Wallet className="w-4 h-4 md:w-5 md:h-5 text-foreground" />
           </div>
-          <p className="text-lg md:text-2xl font-bold text-foreground font-mono">{formatCurrency(portfolio.availableCash)}</p>
-          <p className="text-xs md:text-sm text-muted-foreground mt-1 md:mt-2">Ready to invest</p>
+          <p className="text-lg md:text-2xl font-bold text-foreground font-mono">
+            <AnimatedNumber value={portfolio.availableCash} format={formatCurrency} />
+          </p>
+          <p className="text-xs md:text-sm text-muted-foreground mt-1 md:mt-2">Uninvested balance</p>
         </div>
 
         {/* Invested Value */}
         <div className="p-4 md:p-6 rounded-2xl border border-border/40 bg-card">
           <div className="flex items-center justify-between mb-3 md:mb-4">
             <span className="text-xs md:text-sm text-muted-foreground">Invested</span>
-            <BarChart3 className="w-4 h-4 md:w-5 md:h-5 text-purple-400" />
+            <BarChart3 className="w-4 h-4 md:w-5 md:h-5 text-foreground" />
           </div>
-          <p className="text-lg md:text-2xl font-bold text-foreground font-mono">{formatCurrency(portfolio.investedValue)}</p>
-          <p className="text-xs md:text-sm text-muted-foreground mt-1 md:mt-2 font-mono">{portfolio.holdingsCount} stocks</p>
+          <p className="text-lg md:text-2xl font-bold text-foreground font-mono">
+            <AnimatedNumber value={portfolio.investedValue} format={formatCurrency} />
+          </p>
+          <p className="text-xs md:text-sm text-muted-foreground mt-1 md:mt-2 font-mono">{portfolio.holdingsCount} {portfolio.holdingsCount === 1 ? "holding" : "holdings"}</p>
         </div>
 
         {/* Total Points */}
         <div className="p-4 md:p-6 rounded-2xl border border-border/40 bg-card">
           <div className="flex items-center justify-between mb-3 md:mb-4">
             <span className="text-xs md:text-sm text-muted-foreground">Points</span>
-            <Trophy className="w-4 h-4 md:w-5 md:h-5 text-yellow-400" />
+            <Trophy className="w-4 h-4 md:w-5 md:h-5 text-foreground" />
           </div>
-          <p className="text-lg md:text-2xl font-bold text-foreground font-mono">{formatNumber(data.user.totalPoints)}</p>
-          <p className="text-xs md:text-sm text-muted-foreground mt-1 md:mt-2">From challenges</p>
+          <p className="text-lg md:text-2xl font-bold text-foreground font-mono">
+            <AnimatedNumber value={data.user.totalPoints} format={formatNumber} />
+          </p>
+          <p className="text-xs md:text-sm text-muted-foreground mt-1 md:mt-2">Earned from challenges & quizzes</p>
         </div>
 
         {/* Lessons Completed */}
         <div className="p-4 md:p-6 rounded-2xl border border-border/40 bg-card">
           <div className="flex items-center justify-between mb-3 md:mb-4">
             <span className="text-xs md:text-sm text-muted-foreground">Lessons</span>
-            <BookOpen className="w-4 h-4 md:w-5 md:h-5 text-blue-400" />
+            <BookOpen className="w-4 h-4 md:w-5 md:h-5 text-foreground" />
           </div>
-          <p className="text-lg md:text-2xl font-bold text-foreground font-mono">{stats.lessonsCompleted}</p>
-          <p className="text-xs md:text-sm text-muted-foreground mt-1 md:mt-2">Completed</p>
+          <p className="text-lg md:text-2xl font-bold text-foreground font-mono">
+            <AnimatedNumber value={stats.lessonsCompleted} />
+          </p>
+          <p className="text-xs md:text-sm text-muted-foreground mt-1 md:mt-2">of 12 lessons done</p>
         </div>
 
         {/* Challenges Completed */}
         <div className="p-4 md:p-6 rounded-2xl border border-border/40 bg-card">
           <div className="flex items-center justify-between mb-3 md:mb-4">
             <span className="text-xs md:text-sm text-muted-foreground">Challenges</span>
-            <Target className="w-4 h-4 md:w-5 md:h-5 text-orange-400" />
+            <Target className="w-4 h-4 md:w-5 md:h-5 text-foreground" />
           </div>
-          <p className="text-lg md:text-2xl font-bold text-foreground font-mono">{stats.challengesCompleted}</p>
-          <p className="text-xs md:text-sm text-muted-foreground mt-1 md:mt-2">Completed</p>
+          <p className="text-lg md:text-2xl font-bold text-foreground font-mono">
+            <AnimatedNumber value={stats.challengesCompleted} />
+          </p>
+          <p className="text-xs md:text-sm text-muted-foreground mt-1 md:mt-2">{stats.challengesCompleted === 1 ? 'challenge' : 'challenges'} completed</p>
         </div>
       </div>
 
@@ -257,31 +277,31 @@ export default function DashboardPage() {
         <h2 className="text-xl font-semibold font-display mb-4 tracking-tight">Quick Actions</h2>
         <div className="grid gap-4 grid-cols-2 lg:grid-cols-4">
           <Link href="/dashboard/stocks" className="group">
-            <div className="p-5 rounded-2xl border border-border/40 bg-card hover:border-border transition-all">
-              <TrendingUp className="w-6 h-6 text-blue-400 mb-3" />
+            <div className="p-5 rounded-2xl border border-border/40 bg-card hover:border-border hover:brightness-110 transition-all">
+              <TrendingUp className="w-6 h-6 text-foreground mb-3" />
               <h3 className="font-medium font-display">Trade Stocks</h3>
-              <p className="text-sm text-muted-foreground mt-1">Buy & sell</p>
+              <p className="text-sm text-muted-foreground mt-1">Place buy & sell orders</p>
             </div>
           </Link>
           <Link href="/dashboard/sip" className="group">
-            <div className="p-5 rounded-2xl border border-border/40 bg-card hover:border-border transition-all">
-              <Activity className="w-6 h-6 text-green-400 mb-3" />
+            <div className="p-5 rounded-2xl border border-border/40 bg-card hover:border-border hover:brightness-110 transition-all">
+              <Activity className="w-6 h-6 text-foreground mb-3" />
               <h3 className="font-medium font-display">SIP Calculator</h3>
-              <p className="text-sm text-muted-foreground mt-1">Plan investments</p>
+              <p className="text-sm text-muted-foreground mt-1">Project SIP returns</p>
             </div>
           </Link>
           <Link href="/dashboard/lessons" className="group">
-            <div className="p-5 rounded-2xl border border-border/40 bg-card hover:border-border transition-all">
-              <BookOpen className="w-6 h-6 text-purple-400 mb-3" />
-              <h3 className="font-medium font-display">Learn</h3>
-              <p className="text-sm text-muted-foreground mt-1">Take lessons</p>
+            <div className="p-5 rounded-2xl border border-border/40 bg-card hover:border-border hover:brightness-110 transition-all">
+              <BookOpen className="w-6 h-6 text-foreground mb-3" />
+              <h3 className="font-medium font-display">Lessons</h3>
+              <p className="text-sm text-muted-foreground mt-1">Learn investing concepts</p>
             </div>
           </Link>
           <Link href="/dashboard/challenges" className="group">
-            <div className="p-5 rounded-2xl border border-border/40 bg-card hover:border-border transition-all">
-              <Zap className="w-6 h-6 text-orange-400 mb-3" />
+            <div className="p-5 rounded-2xl border border-border/40 bg-card hover:border-border hover:brightness-110 transition-all">
+              <Zap className="w-6 h-6 text-foreground mb-3" />
               <h3 className="font-medium font-display">Challenges</h3>
-              <p className="text-sm text-muted-foreground mt-1">Earn points</p>
+              <p className="text-sm text-muted-foreground mt-1">Earn points & level up</p>
             </div>
           </Link>
         </div>
@@ -293,20 +313,20 @@ export default function DashboardPage() {
           <div className="w-16 h-16 mx-auto bg-background border border-border/40 rounded-full flex items-center justify-center mb-6">
             <TrendingUp className="w-8 h-8 text-primary" />
           </div>
-          <h3 className="text-2xl font-bold font-display mb-2 tracking-tight">Start Your Investment Journey</h3>
+          <h3 className="text-2xl font-bold font-display mb-2 tracking-tight">Place your first trade</h3>
           <p className="text-muted-foreground mb-6 max-w-md mx-auto">
-            You have <span className="font-mono">{formatCurrency(portfolio.availableCash)}</span> virtual cash ready to invest.
-            Start by exploring stocks or learn the basics first.
+            Your account starts with <span className="font-mono text-foreground">{formatCurrency(portfolio.availableCash)}</span> in virtual cash.
+            Pick a stock to buy, or build your foundation with the beginner lessons first.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/dashboard/stocks">
-              <button className="px-6 py-3 bg-foreground text-background font-semibold rounded hover:bg-foreground/90 transition-colors">
-                Explore Stocks
+            <Link href="/dashboard/stocks/search">
+              <button className="px-6 py-3 bg-foreground text-background font-semibold rounded hover:brightness-110 active:scale-95 focus-visible:ring-2 focus-visible:ring-foreground/50 transition-all">
+                Browse Stocks
               </button>
             </Link>
             <Link href="/dashboard/lessons">
-              <button className="px-6 py-3 border border-border/40 text-foreground font-semibold rounded bg-card hover:bg-accent transition-colors">
-                Start Learning
+              <button className="px-6 py-3 border border-border/40 text-foreground font-semibold rounded bg-card hover:bg-accent hover:brightness-110 active:scale-95 focus-visible:ring-2 focus-visible:ring-foreground/50 transition-all">
+                Start with Lessons
               </button>
             </Link>
           </div>
@@ -318,7 +338,7 @@ export default function DashboardPage() {
             <div className="rounded-2xl border border-border/40 bg-card overflow-hidden">
               <div className="p-6 border-b border-border/40">
                 <h2 className="text-xl font-semibold font-display tracking-tight">Your Holdings</h2>
-                <p className="text-sm text-muted-foreground mt-1 font-mono">{holdings.length} stocks in portfolio</p>
+                <p className="text-sm text-muted-foreground mt-1 font-mono">{holdings.length} {holdings.length === 1 ? "position" : "positions"} · {formatCurrency(portfolio.investedValue)} invested</p>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">

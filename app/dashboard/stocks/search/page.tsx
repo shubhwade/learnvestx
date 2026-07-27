@@ -110,7 +110,7 @@ export default function StockSearchTradePage() {
         <div className="text-center">
           <p className="text-muted-foreground mb-4">Please log in to trade stocks</p>
           <Link href="/login">
-            <button className="px-6 py-3 bg-card text-background font-medium rounded-lg">Login</button>
+            <button className="btn-primary px-6 py-3">Login</button>
           </Link>
         </div>
       </div>
@@ -262,16 +262,16 @@ export default function StockSearchTradePage() {
                   <button
                     onClick={() => handleTrade("BUY")}
                     disabled={!canBuy || trading}
-                    className="py-3 bg-green-600 text-foreground font-semibold rounded hover:bg-green-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="py-3 bg-green-600 text-foreground font-semibold rounded hover:bg-green-700 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-green-400/50 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    {trading ? "Processing..." : "Buy"}
+                    {trading ? "Placing Order..." : `Buy ${qty} ${qty === 1 ? 'Share' : 'Shares'}`}
                   </button>
                   <button
                     onClick={() => handleTrade("SELL")}
                     disabled={trading}
-                    className="py-3 bg-background text-foreground font-semibold rounded hover:bg-accent transition-colors border border-border"
+                    className="py-3 bg-background text-foreground font-semibold rounded hover:bg-accent active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-foreground/50 transition-all border border-border"
                   >
-                    {trading ? "Processing..." : "Sell"}
+                    {trading ? "Placing Order..." : `Sell ${qty} ${qty === 1 ? 'Share' : 'Shares'}`}
                   </button>
                 </div>
               </div>
@@ -279,7 +279,7 @@ export default function StockSearchTradePage() {
           ) : (
             <div className="p-12 text-center bg-card">
               <Search className="w-12 h-12 mx-auto text-muted-foreground/30 mb-4" />
-              <p className="text-muted-foreground">Select a stock from the list to trade</p>
+              <p className="text-muted-foreground">Search for a stock above, then select it to place an order</p>
             </div>
           )}
         </div>

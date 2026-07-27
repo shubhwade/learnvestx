@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth-context";
 import { api } from "@/lib/api";
 import Link from "next/link";
-import { TrendingUp, TrendingDown } from "lucide-react";
+import { TrendingUp, TrendingDown, PieChart, Search } from "lucide-react";
 
 export default function PortfolioPage() {
   const { user } = useAuth();
@@ -35,7 +35,7 @@ export default function PortfolioPage() {
   return (
     <div className="space-y-8 font-sans">
       <div>
-        <p className="text-sm text-muted-foreground">Positions and history</p>
+        <p className="text-sm text-muted-foreground font-mono">{holdings.length} {holdings.length === 1 ? 'position' : 'positions'} · {transactions.length} {transactions.length === 1 ? 'transaction' : 'transactions'}</p>
         <h1 className="mt-2 text-4xl font-bold font-display tracking-tight text-foreground">Portfolio</h1>
       </div>
 
@@ -82,8 +82,15 @@ export default function PortfolioPage() {
             </table>
           </div>
         ) : (
-          <div className="p-12 text-center text-muted-foreground">
-            No holdings yet. <Link href="/dashboard/stocks" className="text-foreground hover:underline">Start trading</Link>
+          <div className="p-12 text-center">
+            <PieChart className="w-12 h-12 mx-auto text-muted-foreground/20 mb-4" />
+            <h3 className="text-lg font-semibold font-display mb-2 text-foreground">No positions yet</h3>
+            <p className="text-muted-foreground mb-6">Buy your first stock to see your holdings here</p>
+            <Link href="/dashboard/stocks/search">
+              <button className="px-6 py-3 bg-foreground text-background font-semibold rounded hover:brightness-110 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-foreground/50 transition-all">
+                Browse Stocks to Buy Your First
+              </button>
+            </Link>
           </div>
         )}
       </div>
@@ -123,8 +130,10 @@ export default function PortfolioPage() {
             ))}
           </div>
         ) : (
-          <div className="p-12 text-center text-muted-foreground">
-            No transactions yet. <Link href="/dashboard/stocks" className="text-foreground hover:underline">Start trading</Link>
+          <div className="p-12 text-center">
+            <Search className="w-12 h-12 mx-auto text-muted-foreground/20 mb-4" />
+            <h3 className="text-lg font-semibold font-display mb-2 text-foreground">No transactions yet</h3>
+            <p className="text-muted-foreground">Place your first trade to see transaction history here</p>
           </div>
         )}
       </div>

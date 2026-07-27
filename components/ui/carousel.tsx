@@ -1,6 +1,7 @@
 import * as React from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import Image from "next/image";
 
 export interface Report {
   id: string;
@@ -128,11 +129,13 @@ export const ShareholderReports = React.forwardRef<
               className="flex-shrink-0 w-[240px] sm:w-[280px] snap-start"
             >
               <div className="group cursor-pointer">
-                <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 mb-3 transition-all duration-300 ease-in-out group-hover:shadow-[0_20px_60px_rgba(37,99,235,0.25)] group-hover:-translate-y-1">
-                  <img
+                <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 mb-3 transition-all duration-300 ease-in-out group-hover:shadow-[0_20px_60px_rgba(37,99,235,0.25)] group-hover:-translate-y-1 w-full h-[320px] sm:h-[380px]">
+                  <Image
                     src={report.imageSrc}
                     alt={`Report for ${report.quarter}`}
-                    className="w-full h-[320px] sm:h-[380px] object-cover"
+                    fill
+                    sizes="(max-width: 640px) 240px, 280px"
+                    className="object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent p-4 flex flex-col justify-between text-white">
                     <div>

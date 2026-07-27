@@ -161,17 +161,19 @@ export default function QuizTakePage() {
                         )}
                         <div>
                             <h2 className={`text-xl font-bold font-display tracking-tight ${result.passed ? 'text-green-400' : 'text-red-400'}`}>
-                                {result.passed ? 'Congratulations! You Passed!' : 'Try Again'}
+                                {result.passed ? 'Quiz Passed: Certification Criteria Met' : 'Certification Criteria Not Met'}
                             </h2>
-                            <p className="text-muted-foreground mt-1 font-mono">
-                                Score: <span className="text-foreground font-semibold">{result.score}/{totalQuestions}</span>
-                                {result.passed && ' • +100 points earned!'}
+                            <p className="text-muted-foreground mt-1 text-sm">
+                                {result.passed 
+                                    ? `You have successfully completed this module. A score of ${result.score}/${totalQuestions} satisfies the passing threshold of ${quiz.passingScore} correct answers. 100 learning points have been credited to your profile.`
+                                    : `A score of ${result.score}/${totalQuestions} is below the required passing threshold of ${quiz.passingScore} correct answers. Review the detailed explanations below to strengthen your understanding, then try the assessment again.`
+                                }
                             </p>
                             {result.certificateId && (
-                                <p className="text-green-400 mt-2 font-mono">
-                                    Certificate earned! ID: {result.certificateId}
+                                <p className="text-green-400 mt-2 font-mono text-sm">
+                                    Certificate Earned ID: {result.certificateId}
                                     {' - '}
-                                    <Link href="/dashboard/certificates" className="underline font-sans">View certificates</Link>
+                                    <Link href="/dashboard/certificates" className="underline font-sans font-semibold">View Certificates</Link>
                                 </p>
                             )}
                         </div>
@@ -205,14 +207,14 @@ export default function QuizTakePage() {
                                             key={opt.id}
                                             onClick={() => !submitted && setSelected(prev => ({ ...prev, [q.id]: opt.id }))}
                                             disabled={submitted}
-                                            className={`w-full rounded border p-4 text-left transition-all flex items-center justify-between ${isCorrect
+                                            className={`w-full rounded border p-4 text-left transition-all flex items-center justify-between focus-visible:ring-1 focus-visible:ring-foreground/50 focus-visible:outline-none ${isCorrect
                                                     ? 'border-green-500/50 bg-green-500/10'
                                                     : isWrong
                                                         ? 'border-red-500/50 bg-red-500/10'
                                                         : isSelected
-                                                            ? 'border-primary/50 bg-primary/10'
-                                                            : 'border-border/40 hover:border-border bg-background'
-                                                } ${submitted ? 'cursor-default' : 'cursor-pointer'}`}
+                                                            ? 'border-primary bg-primary/10'
+                                                            : 'border-border/40 bg-background hover:border-border hover:bg-accent/40 active:scale-[0.995]'
+                                                } ${submitted ? 'cursor-default active:scale-100' : 'cursor-pointer'}`}
                                         >
                                             <span className={`text-sm ${isCorrect ? 'text-green-400 font-semibold' : isWrong ? 'text-red-400 font-semibold' : 'text-foreground'}`}>
                                                 {opt.text}
@@ -250,10 +252,7 @@ export default function QuizTakePage() {
                     <button
                         onClick={handleSubmit}
                         disabled={submitting || answeredCount === 0}
-                        className={`px-6 py-3 rounded font-semibold transition-all ${submitting || answeredCount === 0
-                                ? 'bg-card border border-border/40 text-muted-foreground/50 cursor-not-allowed'
-                                : 'bg-foreground text-background hover:bg-foreground/90'
-                            }`}
+                        className="btn-primary px-6 py-3 disabled:opacity-50 disabled:cursor-not-allowed disabled:scale-100"
                     >
                         {submitting ? 'Submitting...' : `Submit Quiz (${answeredCount}/${totalQuestions} answered)`}
                     </button>
@@ -265,12 +264,12 @@ export default function QuizTakePage() {
                                 setSubmitted(false);
                                 setResult(null);
                             }}
-                            className="px-6 py-3 rounded font-semibold bg-card border border-border/40 text-foreground hover:bg-accent transition-all"
+                            className="btn-secondary px-6 py-3"
                         >
                             Retake Quiz
                         </button>
                         <Link href="/dashboard/quiz">
-                            <button className="px-6 py-3 rounded font-semibold bg-foreground text-background hover:bg-foreground/90 transition-all">
+                            <button className="btn-primary px-6 py-3">
                                 Back to Quizzes
                             </button>
                         </Link>

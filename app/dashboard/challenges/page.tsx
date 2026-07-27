@@ -259,10 +259,7 @@ export default function ChallengesPage() {
                         <button
                           onClick={() => handleStartChallenge(challenge.id)}
                           disabled={starting === challenge.id}
-                          className={`flex items-center gap-1 px-3 py-1.5 rounded text-xs font-semibold transition-all ${starting === challenge.id
-                            ? 'bg-card border border-border/40 text-muted-foreground/50 cursor-wait'
-                            : 'bg-foreground text-background hover:bg-foreground/90'
-                            }`}
+                          className="btn-primary flex items-center gap-1 px-3 py-1.5 text-xs disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                           <Play className="w-3 h-3" />
                           {starting === challenge.id ? 'Starting...' : 'Join Challenge'}
@@ -272,7 +269,7 @@ export default function ChallengesPage() {
                       {started && !completed && (
                         <Link
                           href={getActionLink(challenge.title)}
-                          className="flex items-center gap-1 px-3 py-1.5 rounded text-xs font-semibold bg-card border border-border/40 text-foreground hover:bg-accent transition-all"
+                          className="btn-secondary flex items-center gap-1 px-3 py-1.5 text-xs text-foreground"
                         >
                           Continue
                           <ArrowRight className="w-3 h-3" />

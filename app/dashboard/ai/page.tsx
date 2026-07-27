@@ -37,7 +37,7 @@ function generateResponse(input: string, userName: string, data: DashboardData |
     const lowerInput = input.toLowerCase();
 
     if (!data) {
-        return "I'm still loading your portfolio data. Please try again in a moment!";
+        return "I am still loading your live account data. Please resubmit your request in a moment.";
     }
 
     const { portfolio, holdings, recentTransactions } = data;
@@ -45,13 +45,13 @@ function generateResponse(input: string, userName: string, data: DashboardData |
     // Portfolio questions
     if (lowerInput.includes("portfolio") || lowerInput.includes("how am i doing")) {
         const status = portfolio.pnl >= 0 ? "in profit" : "at a loss";
-        return `Your portfolio is worth **₹${portfolio.totalValue.toLocaleString('en-IN')}** (${status} by ₹${Math.abs(portfolio.pnl).toLocaleString('en-IN')} / ${portfolio.pnlPercent}%).\n\nYou have **${holdings.length} stocks** and **₹${portfolio.availableCash.toLocaleString('en-IN')}** in cash.`;
+        return `Your portfolio is currently valued at **₹${portfolio.totalValue.toLocaleString('en-IN')}** (showing a net status of ${status} by ₹${Math.abs(portfolio.pnl).toLocaleString('en-IN')} / ${portfolio.pnlPercent}%).\n\nYour active positions consist of **${holdings.length} stocks** and an available cash balance of **₹${portfolio.availableCash.toLocaleString('en-IN')}**.`;
     }
 
     // Holdings analysis
     if (lowerInput.includes("holdings") || lowerInput.includes("stocks") || lowerInput.includes("what do i own")) {
         if (holdings.length === 0) {
-            return "You don't own any stocks yet! Go to the Simulator to start trading.";
+            return "There are currently no active stock positions in your portfolio. You can navigate to the Stock Simulator to search for equities and execute your first mock order.";
         }
         const holdingsList = holdings.map(h =>
             `• **${h.symbol}**: ${h.quantity} shares @ ₹${h.currentPrice.toFixed(2)} (${h.pnl >= 0 ? '+' : ''}${h.pnlPercent.toFixed(1)}%)`
@@ -63,13 +63,13 @@ function generateResponse(input: string, userName: string, data: DashboardData |
     const stockMatch = holdings.find(h => lowerInput.includes(h.symbol.toLowerCase()));
     if (stockMatch) {
         const status = stockMatch.pnl >= 0 ? "up" : "down";
-        return `You own **${stockMatch.quantity} shares of ${stockMatch.symbol}** bought at ₹${stockMatch.avgPrice.toFixed(2)}.\n\nCurrent price: ₹${stockMatch.currentPrice.toFixed(2)} (${status} ${Math.abs(stockMatch.pnlPercent).toFixed(1)}%)\nTotal value: ₹${stockMatch.value.toLocaleString('en-IN')}\nP&L: ${stockMatch.pnl >= 0 ? '+' : ''}₹${stockMatch.pnl.toFixed(2)}`;
+        return `You own **${stockMatch.quantity} shares of ${stockMatch.symbol}** bought at an average cost of ₹${stockMatch.avgPrice.toFixed(2)}.\n\nCurrent market price: ₹${stockMatch.currentPrice.toFixed(2)} (${status} ${Math.abs(stockMatch.pnlPercent).toFixed(1)}%)\nTotal asset value: ₹${stockMatch.value.toLocaleString('en-IN')}\nNet P&L: ${stockMatch.pnl >= 0 ? '+' : ''}₹${stockMatch.pnl.toFixed(2)}`;
     }
 
     // Recent activity
     if (lowerInput.includes("recent") || lowerInput.includes("transaction") || lowerInput.includes("activity")) {
         if (recentTransactions.length === 0) {
-            return "No recent transactions. Start trading to see your activity here!";
+            return "No transaction history was found. Once you execute buy or sell orders, your activity logs will appear here.";
         }
         const txList = recentTransactions.slice(0, 3).map(tx =>
             `• ${tx.type} ${tx.quantity} ${tx.symbol} @ ₹${tx.price.toFixed(2)}`
@@ -80,38 +80,38 @@ function generateResponse(input: string, userName: string, data: DashboardData |
     // Sell advice
     if (lowerInput.includes("sell")) {
         if (holdings.length === 0) {
-            return "You don't have any holdings to sell!";
+            return "Your portfolio has no active stock holdings, so no sell orders can be initiated.";
         }
         const profitableHoldings = holdings.filter(h => h.pnl > 0);
         if (profitableHoldings.length > 0) {
             const bestPerformer = profitableHoldings.reduce((a, b) => a.pnlPercent > b.pnlPercent ? a : b);
-            return `Your best performer is **${bestPerformer.symbol}** (up ${bestPerformer.pnlPercent.toFixed(1)}%). You could consider booking profits, but remember: "Let your winners run!" is a common strategy.`;
+            return `Your best performing position is **${bestPerformer.symbol}** (up ${bestPerformer.pnlPercent.toFixed(1)}%). Booking partial profits is one option, though holding high-momentum assets is also a common long-term strategy.`;
         }
-        return "All your holdings are currently at a loss. Selling now would lock in losses. Consider holding if you believe in the stocks long-term.";
+        return "Your open positions are currently showing unrealized losses. Liquidating them now would lock in realized losses. Consider reviewing the long-term prospects of these equities before placing sell orders.";
     }
 
     // Buy advice
     if (lowerInput.includes("buy")) {
         const cashPercent = (portfolio.availableCash / portfolio.totalValue) * 100;
         if (cashPercent < 10) {
-            return `You only have ${cashPercent.toFixed(0)}% cash left. Consider keeping some cash for opportunities!`;
+            return `Your liquid cash reserve is low at ${cashPercent.toFixed(0)}% of total assets. Keeping some capital liquid provides flexibility for future opportunities.`;
         }
-        return `You have ₹${portfolio.availableCash.toLocaleString('en-IN')} available to invest. Look for stocks with good fundamentals. Visit the Simulator to browse available stocks!`;
+        return `You have an available cash reserve of ₹${portfolio.availableCash.toLocaleString('en-IN')} to deploy. Consider researching stocks with sound fundamentals in the Simulator.`;
     }
 
     // General concepts
     if (lowerInput.includes("p/e") || lowerInput.includes("pe ratio")) {
-        return "**P/E Ratio** shows how much investors pay per rupee of earnings. Lower P/E might mean undervalued, higher P/E suggests growth expectations.";
+        return "**Price-to-Earnings (P/E) Ratio** is a valuation metric measuring a company's current share price relative to its per-share earnings. A lower P/E may indicate undervaluation, while a higher P/E often points to growth expectations.";
     }
     if (lowerInput.includes("sip")) {
-        return "**SIP** is Systematic Investment Plan - invest a fixed amount regularly to average out market volatility.";
+        return "**Systematic Investment Plan (SIP)** is an investment methodology where a fixed amount is deployed at regular intervals to benefit from rupee cost averaging.";
     }
     if (lowerInput.includes("diversify") || lowerInput.includes("diversification")) {
-        return "**Diversification** means spreading investments across sectors to reduce risk. Check if your holdings are concentrated in one sector!";
+        return "**Diversification** is the practice of allocating capital across diverse asset classes or sectors to mitigate risk. Auditing your holdings for excessive concentration is recommended.";
     }
 
     // Default
-    return `I understand you're asking about "${input}". Try asking about your portfolio, specific stocks you own (like "${holdings[0]?.symbol || 'TCS'}"), or investment concepts like P/E ratio!`;
+    return `Regarding your inquiry on "${input}": you can ask me to analyze your portfolio performance, discuss individual positions (e.g. "${holdings[0]?.symbol || 'TCS'}"), or explain financial concepts like the P/E ratio.`;
 }
 
 // ===== NEWS GENERATION (Based on actual holdings) =====
@@ -232,7 +232,7 @@ export default function AIFeaturesPage() {
             setMessages([{
                 id: "welcome",
                 role: "assistant",
-                content: `Hello ${user.name || "Trader"}! I'm **Dr. Finance**, your AI assistant.\n\nI have access to your **real portfolio data**. Ask me:\n• "How is my portfolio doing?"\n• "What stocks do I own?"\n• "Should I sell any stock?"`
+                content: `Welcome back, ${user.name || "investor"}. I am **Dr. Finance**, your virtual portfolio strategist.\n\nI have analyzed your live account details and holdings to provide personalized support. Ask me to:\n• Analyze current portfolio performance and P&L metrics\n• Review your open positions and sector concentrations\n• Assess your transaction history for trading patterns\n• Explain technical ratios such as P/E or compounding dynamics`
             }]);
         }
     }, [user, messages.length]);
@@ -324,9 +324,9 @@ export default function AIFeaturesPage() {
                     <form onSubmit={handleSubmit} className="p-3 md:p-4 border-t border-border/40 bg-background/20">
                         <div className="relative flex items-center">
                             <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask about your portfolio..."
-                                className="w-full bg-background border border-border/40 text-foreground text-xs md:text-sm rounded-xl pl-3 md:pl-4 pr-10 md:pr-12 py-2 md:py-3 focus:outline-none focus:border-border placeholder:text-muted-foreground" />
+                                className="w-full bg-background border border-border/40 text-foreground text-xs md:text-sm rounded-xl pl-3 md:pl-4 pr-10 md:pr-12 py-2 md:py-3 focus:outline-none focus:border-border focus:ring-1 focus:ring-border transition-all placeholder:text-muted-foreground" />
                             <button type="submit" disabled={isTyping || !input.trim()}
-                                className="absolute right-1.5 md:right-2 p-1.5 md:p-2 bg-foreground hover:bg-foreground/90 text-background font-bold rounded-lg disabled:opacity-50 transition">
+                                className="absolute right-1.5 md:right-2 p-1.5 md:p-2 bg-foreground hover:brightness-110 active:scale-95 text-background font-bold rounded-lg disabled:opacity-50 transition-all focus-visible:ring-1 focus-visible:ring-foreground/50">
                                 <Send className="w-3 h-3 md:w-4 md:h-4" />
                             </button>
                         </div>

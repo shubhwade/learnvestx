@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { MobileNav } from "@/components/layout/MobileNav";
+import { Toaster } from "@/components/ui/toaster";
+import { PageTransition } from "@/components/dashboard/page-transition";
 import type { ReactNode } from "react";
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
@@ -40,10 +42,13 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
       <div className="flex">
         <Sidebar />
         <main className="flex-1 p-4 pb-20 lg:p-8 lg:pb-8">
-          <div className="mx-auto max-w-7xl space-y-6">{children}</div>
+          <div className="mx-auto max-w-7xl space-y-6">
+            <PageTransition>{children}</PageTransition>
+          </div>
         </main>
       </div>
       <MobileNav />
+      <Toaster />
     </div>
   );
 }

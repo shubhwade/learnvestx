@@ -86,8 +86,8 @@ export default function LeaderboardPage() {
             <button
               key={t.id}
               onClick={() => setTab(t.id as typeof tab)}
-              className={`px-4 py-2 rounded flex items-center gap-2 text-sm font-semibold transition-all ${isActive
-                  ? 'bg-foreground text-background'
+              className={`px-4 py-2 rounded flex items-center gap-2 text-sm font-semibold transition-all active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-foreground/50 focus-visible:outline-none ${isActive
+                  ? 'bg-foreground text-background hover:brightness-110'
                   : 'bg-card text-muted-foreground border border-border/40 hover:text-foreground hover:bg-accent'
                 }`}
             >
@@ -123,43 +123,43 @@ export default function LeaderboardPage() {
             <div className="flex items-end justify-center gap-3 py-4">
               {/* 2nd Place */}
               <div className="flex flex-col items-center">
-                <div className="w-12 h-12 rounded-full bg-card border border-border/40 flex items-center justify-center text-muted-foreground font-semibold mb-2">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-b from-white/10 to-transparent border border-border/40 flex items-center justify-center text-muted-foreground font-semibold mb-2">
                   {getInitials(top3[1].name, top3[1].email)}
                 </div>
                 <p className="text-sm font-semibold text-foreground mb-1 truncate max-w-[80px] font-sans">
                   {top3[1].name || top3[1].email.split("@")[0]}
                 </p>
                 <p className="text-xs text-muted-foreground mb-2 font-mono">{formatScore(top3[1])}</p>
-                <div className="w-20 h-20 bg-card rounded-t-lg flex items-center justify-center border-t border-x border-border/40">
-                  <span className="text-2xl font-bold text-muted-foreground/50 font-display">2</span>
+                <div className="w-20 h-20 bg-gradient-to-t from-card to-white/5 rounded-t-lg flex items-center justify-center border-t border-x border-border/40">
+                  <span className="text-2xl font-bold text-muted-foreground/30 font-display">2</span>
                 </div>
               </div>
 
               {/* 1st Place */}
               <div className="flex flex-col items-center -mt-4">
-                <div className="w-14 h-14 rounded-full bg-card border border-border/40 flex items-center justify-center text-foreground font-semibold mb-2">
+                <div className="w-14 h-14 rounded-full bg-gradient-to-b from-white/20 to-white/5 border border-white flex items-center justify-center text-foreground font-bold mb-2 shadow-lg shadow-white/5">
                   {getInitials(top3[0].name, top3[0].email)}
                 </div>
                 <p className="text-sm font-bold text-foreground mb-1 truncate max-w-[90px] font-sans">
                   {top3[0].name || top3[0].email.split("@")[0]}
                 </p>
                 <p className="text-xs text-muted-foreground mb-2 font-mono">{formatScore(top3[0])}</p>
-                <div className="w-24 h-28 bg-card rounded-t-lg flex items-center justify-center border-t border-x border-border/40">
-                  <span className="text-3xl font-bold text-foreground/75 font-display">1</span>
+                <div className="w-24 h-28 bg-gradient-to-t from-card to-white/10 rounded-t-lg flex items-center justify-center border-t-2 border-t-white border-x border-border/40 shadow-xl shadow-white/5">
+                  <span className="text-3xl font-bold text-foreground font-display">1</span>
                 </div>
               </div>
 
               {/* 3rd Place */}
               <div className="flex flex-col items-center">
-                <div className="w-12 h-12 rounded-full bg-card border border-border/40 flex items-center justify-center text-muted-foreground font-semibold mb-2">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-b from-white/10 to-transparent border border-border/40 flex items-center justify-center text-muted-foreground font-semibold mb-2">
                   {getInitials(top3[2].name, top3[2].email)}
                 </div>
                 <p className="text-sm font-semibold text-foreground mb-1 truncate max-w-[80px] font-sans">
                   {top3[2].name || top3[2].email.split("@")[0]}
                 </p>
                 <p className="text-xs text-muted-foreground mb-2 font-mono">{formatScore(top3[2])}</p>
-                <div className="w-20 h-16 bg-card rounded-t-lg flex items-center justify-center border-t border-x border-border/40">
-                  <span className="text-2xl font-bold text-muted-foreground/50 font-display">3</span>
+                <div className="w-20 h-16 bg-gradient-to-t from-card to-white/5 rounded-t-lg flex items-center justify-center border-t border-x border-border/40">
+                  <span className="text-2xl font-bold text-muted-foreground/30 font-display">3</span>
                 </div>
               </div>
             </div>

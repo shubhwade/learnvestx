@@ -60,7 +60,7 @@ export default function FundComparisonPage() {
                       prev.map((f) => (f.id === fund.id ? { ...f, name: e.target.value } : f))
                     )
                   }
-                  className="w-full px-3 py-2 bg-card border border-border/40 rounded text-foreground text-sm font-sans focus:outline-none focus:border-border"
+                  className="w-full px-3 py-2 bg-card border border-border/40 rounded text-foreground text-sm font-sans focus:outline-none focus:border-border focus:ring-1 focus:ring-border transition-all"
                 />
               </div>
               <div className="space-y-1">
@@ -74,7 +74,7 @@ export default function FundComparisonPage() {
                     )
                   }
                   placeholder="SIP amount"
-                  className="w-full px-3 py-2 bg-card border border-border/40 rounded text-foreground text-sm font-mono focus:outline-none focus:border-border"
+                  className="w-full px-3 py-2 bg-card border border-border/40 rounded text-foreground text-sm font-mono focus:outline-none focus:border-border focus:ring-1 focus:ring-border transition-all"
                 />
               </div>
               <div className="space-y-1">
@@ -88,7 +88,7 @@ export default function FundComparisonPage() {
                     )
                   }
                   placeholder="Months"
-                  className="w-full px-3 py-2 bg-card border border-border/40 rounded text-foreground text-sm font-mono focus:outline-none focus:border-border"
+                  className="w-full px-3 py-2 bg-card border border-border/40 rounded text-foreground text-sm font-mono focus:outline-none focus:border-border focus:ring-1 focus:ring-border transition-all"
                 />
               </div>
               <div className="space-y-1">
@@ -102,7 +102,7 @@ export default function FundComparisonPage() {
                     )
                   }
                   placeholder="Return %"
-                  className="w-full px-3 py-2 bg-card border border-border/40 rounded text-foreground text-sm font-mono focus:outline-none focus:border-border"
+                  className="w-full px-3 py-2 bg-card border border-border/40 rounded text-foreground text-sm font-mono focus:outline-none focus:border-border focus:ring-1 focus:ring-border transition-all"
                 />
               </div>
 
@@ -120,7 +120,7 @@ export default function FundComparisonPage() {
                       }
                     ])
                   }
-                  className="md:col-span-4 w-full py-2.5 rounded font-semibold bg-card border border-border/40 text-foreground hover:bg-accent transition-colors text-sm"
+                  className="btn-secondary md:col-span-4 w-full py-2.5 text-sm"
                 >
                   + Add Fund
                 </button>

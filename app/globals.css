@@ -94,6 +94,25 @@
   font-family: var(--font-mono), monospace;
 }
 
+/* Dashboard button utilities — consistent hover/press/focus across all pages */
+.btn-primary {
+  @apply bg-foreground text-background font-semibold rounded transition-all
+    hover:brightness-110 active:scale-[0.97]
+    focus-visible:ring-2 focus-visible:ring-foreground/50 focus-visible:outline-none;
+}
+.btn-secondary {
+  @apply bg-card border border-border/40 text-foreground font-semibold rounded transition-all
+    hover:bg-accent active:scale-[0.97]
+    focus-visible:ring-2 focus-visible:ring-foreground/50 focus-visible:outline-none;
+}
+
+/* Smooth focus ring for form inputs */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  @apply ring-1 ring-border outline-none transition-shadow duration-150;
+}
+
 @theme inline {
   @keyframes marquee {
   from {

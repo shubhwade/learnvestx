@@ -86,7 +86,7 @@ export default function SIPPage() {
         </div>
         {!user && (
           <Link href="/login">
-            <button className="px-6 py-3 bg-card text-background font-medium rounded-lg hover:bg-white/90 transition-colors">
+            <button className="btn-primary px-6 py-3">
               Login to Save
             </button>
           </Link>
@@ -109,7 +109,7 @@ export default function SIPPage() {
                   value={fundName}
                   onChange={(e) => setFundName(e.target.value)}
                   placeholder="e.g., Nifty 50 Index Fund"
-                  className="w-full px-4 py-3 bg-card border border-border/40 rounded-lg text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-blue-500/50 transition-colors"
+                  className="w-full px-4 py-3 bg-card border border-border/40 rounded-lg text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-border focus:ring-1 focus:ring-border transition-all"
                 />
               </div>
               <div>
@@ -118,7 +118,7 @@ export default function SIPPage() {
                   type="number"
                   value={amount}
                   onChange={(e) => setAmount(Number(e.target.value))}
-                  className="w-full px-4 py-3 bg-card border border-border/40 rounded-lg text-foreground font-bold focus:outline-none focus:border-blue-500/50 transition-colors"
+                  className="w-full px-4 py-3 bg-card border border-border/40 rounded-lg text-foreground font-bold font-mono focus:outline-none focus:border-border focus:ring-1 focus:ring-border transition-all"
                 />
               </div>
               <div>
@@ -131,7 +131,7 @@ export default function SIPPage() {
                     step="12"
                     value={months}
                     onChange={(e) => setMonths(Number(e.target.value))}
-                    className="flex-1"
+                    className="flex-1 accent-foreground cursor-pointer"
                   />
                   <span className="w-16 text-right font-medium text-foreground">{months}m</span>
                 </div>
@@ -146,7 +146,7 @@ export default function SIPPage() {
                     step="0.5"
                     value={expected}
                     onChange={(e) => setExpected(Number(e.target.value))}
-                    className="flex-1"
+                    className="flex-1 accent-foreground cursor-pointer"
                   />
                   <span className="w-16 text-right font-medium text-foreground">{expected}%</span>
                 </div>
@@ -189,10 +189,10 @@ export default function SIPPage() {
           </div>
 
           {/* Helper Text */}
-          <div className="p-4 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-200 text-sm flex items-start gap-3">
-            <TrendingUp className="w-5 h-5 shrink-0" />
+          <div className="p-5 rounded-2xl bg-card border border-border/40 text-muted-foreground text-sm flex items-start gap-3">
+            <TrendingUp className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
             <p>
-              Investing <strong>₹{amount.toLocaleString()}</strong> monthly for <strong>{months / 12} years</strong> at <strong>{expected}%</strong> return could grow your wealth significantly due to the power of compounding.
+              Investing <strong className="text-foreground font-mono">₹{amount.toLocaleString()}</strong> monthly for <strong className="text-foreground font-mono">{(months / 12).toFixed(0)} years</strong> at <strong className="text-foreground font-mono">{expected}%</strong> return could grow your wealth significantly due to the power of compounding.
             </p>
           </div>
         </div>
@@ -205,15 +205,15 @@ export default function SIPPage() {
             <div className="space-y-6">
               <div>
                 <p className="text-sm text-muted-foreground mb-1">Total Investment</p>
-                <p className="text-2xl font-bold text-foreground">₹{invested.toLocaleString()}</p>
+                <p className="text-2xl font-bold text-foreground font-mono">₹{invested.toLocaleString()}</p>
               </div>
               <div>
                 <p className="text-sm text-muted-foreground mb-1">Estimated Returns</p>
-                <p className="text-2xl font-bold text-green-400">₹{profit.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}</p>
+                <p className="text-2xl font-bold text-green-400 font-mono">₹{profit.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}</p>
               </div>
               <div className="pt-4 border-t border-border/40">
                 <p className="text-sm text-muted-foreground mb-1">Maturity Value</p>
-                <p className="text-4xl font-bold text-foreground">₹{fv.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}</p>
+                <p className="text-4xl font-bold text-foreground font-mono">₹{fv.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}</p>
               </div>
             </div>
 
@@ -221,7 +221,7 @@ export default function SIPPage() {
               <button
                 onClick={handleSave}
                 disabled={saving || !fundName.trim()}
-                className="w-full mt-8 py-3 bg-card text-background font-medium rounded-lg hover:bg-white/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="btn-primary w-full mt-8 py-3 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {saving ? "Saving..." : "Save Projection"}
               </button>
@@ -247,7 +247,7 @@ export default function SIPPage() {
                         <p className="font-medium text-foreground">{sim.fundName}</p>
                         <ArrowRight className="w-4 h-4 text-muted-foreground/50 group-hover:text-muted-foreground transition-colors" />
                       </div>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-xs text-muted-foreground font-mono">
                         ₹{sim.sipAmount}/m • {sim.durationMonths}m • {sim.expectedReturn}%
                       </p>
                     </div>

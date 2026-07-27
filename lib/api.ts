@@ -65,10 +65,7 @@ export const api = {
     get: (id: number) => fetchAPI(`/api/lessons/${id}`),
     complete: (id: number) => fetchAPI(`/api/lessons/${id}/complete`, { method: "POST" })
   },
-  caseStudies: {
-    list: () => fetchAPI("/api/case-studies"),
-    get: (id: number) => fetchAPI(`/api/case-studies/${id}`)
-  },
+
   challenges: {
     list: () => fetchAPI("/api/challenges"),
     get: (id: number) => fetchAPI(`/api/challenges/${id}`),

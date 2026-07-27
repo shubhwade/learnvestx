@@ -12,8 +12,9 @@ import {
   Wallet,
   PieChart,
   ArrowRight,
-  RefreshCw
+  RefreshCw,
 } from "lucide-react";
+import { AnimatedNumber } from "@/components/ui/animated-number";
 import { BrokerComparisonBanner } from "@/components/monetization/AffiliateBanner";
 
 type Holding = {
@@ -98,10 +99,10 @@ export default function StockSimulatorPage() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-4xl font-bold font-display tracking-tight">Stock Simulator</h1>
-          <p className="text-muted-foreground mt-2">Virtual trading with real market data</p>
+          <p className="text-muted-foreground mt-2">Live market quotes · virtual trading</p>
         </div>
         <Link href="/dashboard/stocks/search">
-          <button className="px-6 py-3 bg-foreground text-background font-semibold rounded hover:bg-foreground/90 transition-opacity flex items-center gap-2">
+          <button className="px-6 py-3 bg-foreground text-background font-semibold rounded hover:brightness-110 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-foreground/50 transition-all flex items-center gap-2">
             <Search className="w-4 h-4" />
             Search & Trade
           </button>
@@ -127,7 +128,7 @@ export default function StockSimulatorPage() {
         <div className="p-6 rounded-2xl border border-border/40 bg-card">
           <div className="flex items-center justify-between mb-3">
             <span className="text-sm text-muted-foreground">Available Cash</span>
-            <Wallet className="w-5 h-5 text-green-400" />
+            <Wallet className="w-5 h-5 text-foreground" />
           </div>
           <p className="text-2xl font-bold text-foreground font-mono">₹{virtualBalance.toLocaleString()}</p>
           <p className="text-sm text-muted-foreground mt-2">Ready to invest</p>
@@ -137,7 +138,7 @@ export default function StockSimulatorPage() {
         <div className="p-6 rounded-2xl border border-border/40 bg-card">
           <div className="flex items-center justify-between mb-3">
             <span className="text-sm text-muted-foreground">Portfolio</span>
-            <TrendingUp className="w-5 h-5 text-purple-400" />
+            <TrendingUp className="w-5 h-5 text-foreground" />
           </div>
           <p className="text-2xl font-bold text-foreground font-mono">₹{portfolioValue.toLocaleString()}</p>
           <p className="text-sm text-muted-foreground mt-2 font-mono">{holdings.length} stocks</p>
@@ -221,7 +222,7 @@ export default function StockSimulatorPage() {
                       <td className="px-6 py-4 text-right font-medium text-foreground font-mono">₹{value.toLocaleString()}</td>
                       <td className="px-6 py-4 text-right">
                         <Link href={`/dashboard/stocks/search?symbol=${h.stockSymbol}`}>
-                          <button className="px-3 py-1 text-xs bg-foreground text-background font-semibold rounded hover:bg-foreground/90 transition-colors">
+                          <button className="px-3 py-1 text-xs bg-foreground text-background font-semibold rounded hover:brightness-110 active:scale-[0.97] transition-all">
                             Trade
                           </button>
                         </Link>
@@ -236,11 +237,11 @@ export default function StockSimulatorPage() {
       ) : !loading && (
         <div className="p-12 rounded-2xl border border-border/40 bg-card text-center">
           <TrendingUp className="w-12 h-12 mx-auto text-muted-foreground/30 mb-4" />
-          <h3 className="text-lg font-semibold font-display mb-2">No holdings yet</h3>
-          <p className="text-muted-foreground mb-6">Start your investment journey with <span className="font-mono">₹{virtualBalance.toLocaleString()}</span> virtual cash</p>
+          <h3 className="text-lg font-semibold font-display mb-2">You haven't bought any stocks yet</h3>
+          <p className="text-muted-foreground mb-6">You have <span className="font-mono">₹{virtualBalance.toLocaleString()}</span> in virtual cash ready to invest</p>
           <Link href="/dashboard/stocks/search">
-            <button className="px-6 py-3 bg-foreground text-background font-semibold rounded hover:bg-foreground/90 transition-colors">
-              Start Trading
+            <button className="px-6 py-3 bg-foreground text-background font-semibold rounded hover:brightness-110 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-foreground/50 transition-all">
+              Browse Stocks & Place First Order
             </button>
           </Link>
         </div>
