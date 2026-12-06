@@ -1,9 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { LineChart, Line, ResponsiveContainer, XAxis, Tooltip } from "recharts";
 
 type Fund = { id: string; name: string; amount: number; months: number; expected: number };
@@ -145,9 +142,9 @@ export default function FundComparisonPage() {
                 tickFormatter={(v) => `m ${v}`}
               />
               <Tooltip 
-                contentStyle={{ backgroundColor: '#0C0C0C', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px' }}
+                contentStyle={{ backgroundColor: '#10100F', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px' }}
                 labelStyle={{ color: 'rgba(255,255,255,0.5)', fontFamily: 'monospace' }}
-                itemStyle={{ color: '#fff', fontFamily: 'monospace' }}
+                itemStyle={{ color: '#EDEAE3', fontFamily: 'monospace' }}
               />
               {funds.map((fund, idx) => (
                 <Line
@@ -155,7 +152,7 @@ export default function FundComparisonPage() {
                   type="monotone"
                   dataKey={fund.id}
                   name={fund.name}
-                  stroke={idx % 2 === 0 ? "#ffffff" : "#3b82f6"}
+                  stroke={idx % 2 === 0 ? "#EDEAE3" : "#8E8C85"}
                   strokeWidth={3}
                   dot={false}
                 />

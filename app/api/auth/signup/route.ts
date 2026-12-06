@@ -43,8 +43,8 @@ export async function POST(request: Request) {
     });
 
     // Generate tokens so user is automatically logged in
-    const accessToken = jwt.sign({ userId: user.id }, JWT_SECRET, { expiresIn: "15m" });
-    const refreshToken = jwt.sign({ userId: user.id }, JWT_REFRESH_SECRET, { expiresIn: "7d" });
+    const accessToken = jwt.sign({ userId: user.id }, JWT_SECRET, { expiresIn: "30d" });
+    const refreshToken = jwt.sign({ userId: user.id }, JWT_REFRESH_SECRET, { expiresIn: "90d" });
 
     const response = NextResponse.json(
       {
@@ -62,7 +62,7 @@ export async function POST(request: Request) {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
-      maxAge: 7 * 24 * 60 * 60
+      maxAge: 90 * 24 * 60 * 60
     });
 
     return response;

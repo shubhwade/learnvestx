@@ -131,7 +131,7 @@ export default function StockSearchTradePage() {
           </div>
         </div>
         <div className="flex items-center gap-2 px-4 py-2 rounded-lg border border-border/40 bg-card">
-          <Wallet className="w-4 h-4 text-green-400" />
+          <Wallet className="w-4 h-4 text-success" />
           <span className="text-sm text-muted-foreground">Balance:</span>
           <span className="font-bold text-foreground font-mono">₹{Number(user.virtualBalance).toLocaleString()}</span>
         </div>
@@ -139,12 +139,12 @@ export default function StockSearchTradePage() {
 
       {/* Alerts */}
       {error && (
-        <div className="p-4 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 font-mono text-sm">
+        <div className="p-4 rounded-lg bg-error/10 border border-error/20 text-error font-mono text-sm">
           {error}
         </div>
       )}
       {success && (
-        <div className="p-4 rounded-lg bg-green-500/10 border border-green-500/20 text-green-400 font-mono text-sm">
+        <div className="p-4 rounded-lg bg-success/10 border border-success/20 text-success font-mono text-sm">
           {success}
         </div>
       )}
@@ -203,7 +203,7 @@ export default function StockSearchTradePage() {
                   </div>
                   <div className="text-right">
                     <p className="text-2xl font-bold text-foreground font-mono">₹{parseFloat(quote.price).toLocaleString()}</p>
-                    <p className={`text-sm flex items-center gap-1 justify-end font-mono ${parseFloat(quote.changePercent) >= 0 ? 'text-green-400' : 'text-red-400'
+                    <p className={`text-sm flex items-center gap-1 justify-end font-mono ${parseFloat(quote.changePercent) >= 0 ? 'text-success' : 'text-error'
                       }`}>
                       {parseFloat(quote.changePercent) >= 0 ? (
                         <TrendingUp className="w-4 h-4" />
@@ -254,7 +254,7 @@ export default function StockSearchTradePage() {
 
                 {/* Insufficient Balance Warning */}
                 {!canBuy && total > 0 && (
-                  <p className="text-sm text-red-400 font-mono">Insufficient balance for this purchase</p>
+                  <p className="text-sm text-error font-mono">Insufficient balance for this purchase</p>
                 )}
 
                 {/* Trade Buttons */}
@@ -262,7 +262,7 @@ export default function StockSearchTradePage() {
                   <button
                     onClick={() => handleTrade("BUY")}
                     disabled={!canBuy || trading}
-                    className="py-3 bg-green-600 text-foreground font-semibold rounded hover:bg-green-700 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-green-400/50 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="py-3 bg-success text-background font-semibold rounded hover:brightness-110 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-success/50 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {trading ? "Placing Order..." : `Buy ${qty} ${qty === 1 ? 'Share' : 'Shares'}`}
                   </button>

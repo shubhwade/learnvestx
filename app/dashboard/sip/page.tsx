@@ -98,7 +98,7 @@ export default function SIPPage() {
         <div className="space-y-6">
           <div className="p-6 rounded-2xl border border-border/40 bg-card">
             <div className="flex items-center gap-2 mb-6">
-              <Calculator className="w-5 h-5 text-blue-400" />
+              <Calculator className="w-5 h-5 text-foreground" />
               <h2 className="text-xl font-semibold">Configuration</h2>
             </div>
 
@@ -161,7 +161,10 @@ export default function SIPPage() {
                     dataKey="month"
                     stroke="rgba(255,255,255,0.2)"
                     tick={{ fill: 'rgba(255,255,255,0.5)', fontSize: 12 }}
-                    tickFormatter={(v) => `${(v / 12).toFixed(0)}y`}
+                    type="number"
+                    domain={["dataMin", "dataMax"]}
+                    ticks={Array.from({ length: Math.floor(months / 12) + 1 }, (_, i) => i * 12).filter((_, i, a) => a.length <= 11 || i % Math.ceil(a.length / 10) === 0)}
+                    tickFormatter={(v) => `${Math.round(v / 12)}y`}
                   />
                   <YAxis
                     stroke="rgba(255,255,255,0.2)"
@@ -169,19 +172,19 @@ export default function SIPPage() {
                     tickFormatter={(v) => `₹${(v / 1000).toFixed(0)}k`}
                   />
                   <Tooltip
-                    contentStyle={{ backgroundColor: '#111', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px' }}
+                    contentStyle={{ backgroundColor: '#10100F', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px' }}
                     labelStyle={{ color: 'rgba(255,255,255,0.5)' }}
-                    itemStyle={{ color: '#fff' }}
+                    itemStyle={{ color: '#EDEAE3' }}
                     formatter={(v: number) => [`₹${v.toFixed(0)}`, 'Value']}
                     labelFormatter={(v) => `Month ${v}`}
                   />
                   <Line
                     type="monotone"
                     dataKey="value"
-                    stroke="#FFFFFF"
+                    stroke="#EDEAE3"
                     strokeWidth={3}
                     dot={false}
-                    activeDot={{ r: 6, fill: '#FFFFFF', stroke: '#0A0A0A', strokeWidth: 2 }}
+                    activeDot={{ r: 6, fill: '#EDEAE3', stroke: '#080808', strokeWidth: 2 }}
                   />
                 </LineChart>
               </ResponsiveContainer>
@@ -190,7 +193,7 @@ export default function SIPPage() {
 
           {/* Helper Text */}
           <div className="p-5 rounded-2xl bg-card border border-border/40 text-muted-foreground text-sm flex items-start gap-3">
-            <TrendingUp className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
+            <TrendingUp className="w-5 h-5 text-foreground shrink-0 mt-0.5" />
             <p>
               Investing <strong className="text-foreground font-mono">₹{amount.toLocaleString()}</strong> monthly for <strong className="text-foreground font-mono">{(months / 12).toFixed(0)} years</strong> at <strong className="text-foreground font-mono">{expected}%</strong> return could grow your wealth significantly due to the power of compounding.
             </p>
@@ -200,7 +203,7 @@ export default function SIPPage() {
         {/* Results & History */}
         <div className="space-y-6">
           {/* Results Card */}
-          <div className="p-6 rounded-xl border border-border/40 bg-gradient-to-br from-green-500/10 to-transparent">
+          <div className="p-6 rounded-xl border border-border/40 bg-gradient-to-br from-success/10 to-transparent">
             <h2 className="text-xl font-semibold mb-6">Projection</h2>
             <div className="space-y-6">
               <div>
@@ -209,7 +212,7 @@ export default function SIPPage() {
               </div>
               <div>
                 <p className="text-sm text-muted-foreground mb-1">Estimated Returns</p>
-                <p className="text-2xl font-bold text-green-400 font-mono">₹{profit.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}</p>
+                <p className="text-2xl font-bold text-success font-mono">₹{profit.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}</p>
               </div>
               <div className="pt-4 border-t border-border/40">
                 <p className="text-sm text-muted-foreground mb-1">Maturity Value</p>

@@ -264,7 +264,7 @@ export default function AIFeaturesPage() {
     // Calculate health based on real data
     const healthData = calculateHealth(data);
 
-    const getScoreColor = (s: number) => s >= 75 ? 'text-green-400' : s >= 50 ? 'text-yellow-400' : 'text-red-400';
+    const getScoreColor = (s: number) => s >= 75 ? 'text-success' : s >= 50 ? 'text-foreground' : 'text-error';
 
     if (!user) return null;
 
@@ -277,7 +277,7 @@ export default function AIFeaturesPage() {
                 </Link>
                 <div>
                     <h1 className="text-xl md:text-3xl font-bold flex items-center gap-2 font-display tracking-tight text-foreground">
-                        <Sparkles className="w-5 h-5 md:w-7 md:h-7 text-purple-400" /> AI Features
+                        <Sparkles className="w-5 h-5 md:w-7 md:h-7 text-foreground" /> AI Features
                     </h1>
                     <p className="text-muted-foreground text-xs md:text-sm">Connected to your real portfolio</p>
                 </div>
@@ -292,8 +292,8 @@ export default function AIFeaturesPage() {
                         </div>
                         <div>
                             <h3 className="text-sm md:text-base font-semibold text-foreground font-display">Dr. Finance</h3>
-                            <p className="text-[10px] md:text-xs text-green-400 flex items-center gap-1 font-mono">
-                                <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
+                            <p className="text-[10px] md:text-xs text-success flex items-center gap-1 font-mono">
+                                <span className="w-1.5 h-1.5 rounded-full bg-success" />
                                 {dataLoading ? "Loading data..." : `Connected (${data?.holdings.length || 0} stocks)`}
                             </p>
                         </div>
@@ -337,13 +337,13 @@ export default function AIFeaturesPage() {
                 <div className="p-4 md:p-6 rounded-2xl border border-border/40 bg-card">
                     <div className="flex items-center justify-between mb-3 md:mb-4">
                         <div className="flex items-center gap-2">
-                            <Newspaper className="w-4 h-4 md:w-5 md:h-5 text-blue-400" />
+                            <Newspaper className="w-4 h-4 md:w-5 md:h-5 text-foreground" />
                             <span className="text-xs md:text-sm text-muted-foreground font-semibold">Your Stock News</span>
                         </div>
                         {dataLoading ? (
                             <Loader2 className="w-3 h-3 md:w-4 md:h-4 animate-spin text-muted-foreground/30" />
                         ) : (
-                            <span className="text-[10px] bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded-full border border-blue-500/20 font-mono font-semibold">
+                            <span className="text-[10px] bg-foreground/20 text-foreground px-2 py-0.5 rounded-full border border-foreground/20 font-mono font-semibold">
                                 Live
                             </span>
                         )}
@@ -351,13 +351,13 @@ export default function AIFeaturesPage() {
                     <div className="space-y-2 md:space-y-3">
                         {headlines.length > 0 ? headlines.map((news) => (
                             <div key={news.id} className="flex items-start gap-2 md:gap-3">
-                                <div className={`mt-1.5 w-2 h-2 rounded-full shrink-0 ${news.sentiment === 'positive' ? 'bg-green-400' : news.sentiment === 'negative' ? 'bg-red-400' : 'bg-muted-foreground'}`} />
+                                <div className={`mt-1.5 w-2 h-2 rounded-full shrink-0 ${news.sentiment === 'positive' ? 'bg-success' : news.sentiment === 'negative' ? 'bg-error' : 'bg-muted-foreground'}`} />
                                 <div>
                                     <p className="text-xs md:text-sm text-foreground">{news.text}</p>
                                     <div className="flex items-center gap-1 mt-0.5 md:mt-1 font-mono">
                                         <span className="text-[10px] md:text-xs text-muted-foreground">{news.relatedStock}</span>
-                                        {news.sentiment === 'positive' && <TrendingUp className="w-3 h-3 text-green-400" />}
-                                        {news.sentiment === 'negative' && <TrendingDown className="w-3 h-3 text-red-400" />}
+                                        {news.sentiment === 'positive' && <TrendingUp className="w-3 h-3 text-success" />}
+                                        {news.sentiment === 'negative' && <TrendingDown className="w-3 h-3 text-error" />}
                                     </div>
                                 </div>
                             </div>
@@ -371,13 +371,13 @@ export default function AIFeaturesPage() {
                 <div className="p-4 md:p-6 rounded-2xl border border-border/40 bg-card">
                     <div className="flex items-center justify-between mb-3 md:mb-4">
                         <div className="flex items-center gap-2">
-                            <Activity className="w-4 h-4 md:w-5 md:h-5 text-purple-400" />
+                            <Activity className="w-4 h-4 md:w-5 md:h-5 text-foreground" />
                             <span className="text-xs md:text-sm text-muted-foreground font-semibold">Portfolio Health</span>
                         </div>
                         {dataLoading ? (
                             <Loader2 className="w-3 h-3 md:w-4 md:h-4 animate-spin text-muted-foreground/30" />
                         ) : (
-                            <span className="text-[10px] bg-green-500/20 text-green-400 px-2 py-0.5 rounded-full border border-green-500/20 font-mono font-semibold">
+                            <span className="text-[10px] bg-success/20 text-success px-2 py-0.5 rounded-full border border-success/20 font-mono font-semibold">
                                 Analyzed
                             </span>
                         )}
@@ -385,9 +385,9 @@ export default function AIFeaturesPage() {
                     <div className="flex items-center gap-4 md:gap-6">
                         <div className={`text-3xl md:text-5xl font-bold font-mono ${getScoreColor(healthData.score)}`}>{healthData.score}</div>
                         <div>
-                            <span className={`px-2 md:px-3 py-0.5 md:py-1 rounded text-[10px] md:text-xs font-semibold font-mono border ${healthData.riskLevel === 'Low' ? 'border-green-500/30 text-green-400 bg-green-500/10' :
-                                healthData.riskLevel === 'Moderate' ? 'border-yellow-500/30 text-yellow-400 bg-yellow-500/10' :
-                                    'border-red-500/30 text-red-400 bg-red-500/10'
+                            <span className={`px-2 md:px-3 py-0.5 md:py-1 rounded text-[10px] md:text-xs font-semibold font-mono border ${healthData.riskLevel === 'Low' ? 'border-success/30 text-success bg-success/10' :
+                                healthData.riskLevel === 'Moderate' ? 'border-foreground/30 text-foreground bg-foreground/10' :
+                                    'border-error/30 text-error bg-error/10'
                                 }`}>{healthData.riskLevel} Risk</span>
                             <p className="text-xs md:text-sm text-muted-foreground mt-1 md:mt-2">{healthData.verdict}</p>
                         </div>
