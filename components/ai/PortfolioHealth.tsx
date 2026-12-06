@@ -62,15 +62,15 @@ export function PortfolioHealth() {
     }, [user]);
 
     const getScoreColor = (score: number) => {
-        if (score >= 80) return 'text-green-400';
-        if (score >= 50) return 'text-yellow-400';
-        return 'text-red-400';
+        if (score >= 80) return 'text-success';
+        if (score >= 50) return 'text-foreground';
+        return 'text-error';
     };
 
     const getRiskColor = (risk: RiskLevel) => {
-        if (risk === 'Low') return 'text-green-400 border-green-500/30 bg-green-500/10';
-        if (risk === 'Moderate') return 'text-yellow-400 border-yellow-500/30 bg-yellow-500/10';
-        return 'text-red-400 border-red-500/30 bg-red-500/10';
+        if (risk === 'Low') return 'text-success border-success/30 bg-success/10';
+        if (risk === 'Moderate') return 'text-foreground border-foreground/30 bg-foreground/10';
+        return 'text-error border-error/30 bg-error/10';
     };
 
     if (!user) return null;
@@ -79,10 +79,10 @@ export function PortfolioHealth() {
         <div className="p-6 rounded-2xl border border-border/40 bg-card h-full font-sans">
             <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
-                    <Activity className="w-5 h-5 text-purple-400" />
+                    <Activity className="w-5 h-5 text-foreground" />
                     <span className="text-sm text-muted-foreground font-semibold font-display">Portfolio Health</span>
                 </div>
-                <span className="text-[10px] bg-purple-500/20 text-purple-400 px-2 py-0.5 rounded border border-purple-500/20 flex items-center gap-1 font-mono font-semibold">
+                <span className="text-[10px] bg-foreground/20 text-foreground px-2 py-0.5 rounded border border-foreground/20 flex items-center gap-1 font-mono font-semibold">
                     <Sparkles className="w-3 h-3" /> AI
                 </span>
             </div>

@@ -10,8 +10,8 @@ const VARIANT_STYLES: Record<
   { accent: string; Icon: typeof CheckCircle2 }
 > = {
   default: { accent: "text-foreground", Icon: Info },
-  success: { accent: "text-green-400", Icon: CheckCircle2 },
-  error: { accent: "text-red-400", Icon: XCircle },
+  success: { accent: "text-success", Icon: CheckCircle2 },
+  error: { accent: "text-error", Icon: XCircle },
   info: { accent: "text-foreground", Icon: Info },
 };
 

@@ -77,9 +77,9 @@ export default function QuizTakePage() {
     };
 
     const categoryConfig: Record<string, { color: string; bgColor: string }> = {
-        BEGINNER: { color: "text-green-400", bgColor: "bg-green-500/10" },
-        INTERMEDIATE: { color: "text-blue-400", bgColor: "bg-blue-500/10" },
-        ADVANCED: { color: "text-purple-400", bgColor: "bg-purple-500/10" }
+        BEGINNER: { color: "text-success", bgColor: "bg-success/10" },
+        INTERMEDIATE: { color: "text-foreground", bgColor: "bg-foreground/10" },
+        ADVANCED: { color: "text-foreground", bgColor: "bg-foreground/10" }
     };
 
     if (loading) {
@@ -100,7 +100,7 @@ export default function QuizTakePage() {
             <div className="text-center py-20">
                 <BookOpen className="w-16 h-16 mx-auto text-muted-foreground/50 mb-4" />
                 <p className="text-muted-foreground">Quiz not found</p>
-                <Link href="/dashboard/quiz" className="text-blue-400 hover:underline mt-4 inline-block">
+                <Link href="/dashboard/quiz" className="text-foreground hover:underline mt-4 inline-block">
                     ← Back to quizzes
                 </Link>
             </div>
@@ -150,17 +150,17 @@ export default function QuizTakePage() {
             {/* Result Banner */}
             {result && (
                 <div className={`rounded-xl border p-6 ${result.passed
-                        ? 'bg-green-500/10 border-green-500/30'
-                        : 'bg-red-500/10 border-red-500/30'
+                        ? 'bg-success/10 border-success/30'
+                        : 'bg-error/10 border-error/30'
                     }`}>
                     <div className="flex items-center gap-4">
                         {result.passed ? (
-                          <Trophy className="w-12 h-12 text-green-400" />
+                          <Trophy className="w-12 h-12 text-success" />
                         ) : (
-                          <XCircle className="w-12 h-12 text-red-400" />
+                          <XCircle className="w-12 h-12 text-error" />
                         )}
                         <div>
-                            <h2 className={`text-xl font-bold font-display tracking-tight ${result.passed ? 'text-green-400' : 'text-red-400'}`}>
+                            <h2 className={`text-xl font-bold font-display tracking-tight ${result.passed ? 'text-success' : 'text-error'}`}>
                                 {result.passed ? 'Quiz Passed: Certification Criteria Met' : 'Certification Criteria Not Met'}
                             </h2>
                             <p className="text-muted-foreground mt-1 text-sm">
@@ -170,7 +170,7 @@ export default function QuizTakePage() {
                                 }
                             </p>
                             {result.certificateId && (
-                                <p className="text-green-400 mt-2 font-mono text-sm">
+                                <p className="text-success mt-2 font-mono text-sm">
                                     Certificate Earned ID: {result.certificateId}
                                     {' - '}
                                     <Link href="/dashboard/certificates" className="underline font-sans font-semibold">View Certificates</Link>
@@ -208,19 +208,19 @@ export default function QuizTakePage() {
                                             onClick={() => !submitted && setSelected(prev => ({ ...prev, [q.id]: opt.id }))}
                                             disabled={submitted}
                                             className={`w-full rounded border p-4 text-left transition-all flex items-center justify-between focus-visible:ring-1 focus-visible:ring-foreground/50 focus-visible:outline-none ${isCorrect
-                                                    ? 'border-green-500/50 bg-green-500/10'
+                                                    ? 'border-success/50 bg-success/10'
                                                     : isWrong
-                                                        ? 'border-red-500/50 bg-red-500/10'
+                                                        ? 'border-error/50 bg-error/10'
                                                         : isSelected
                                                             ? 'border-primary bg-primary/10'
                                                             : 'border-border/40 bg-background hover:border-border hover:bg-accent/40 active:scale-[0.995]'
                                                 } ${submitted ? 'cursor-default active:scale-100' : 'cursor-pointer'}`}
                                         >
-                                            <span className={`text-sm ${isCorrect ? 'text-green-400 font-semibold' : isWrong ? 'text-red-400 font-semibold' : 'text-foreground'}`}>
+                                            <span className={`text-sm ${isCorrect ? 'text-success font-semibold' : isWrong ? 'text-error font-semibold' : 'text-foreground'}`}>
                                                 {opt.text}
                                             </span>
-                                            {isCorrect && <CheckCircle className="w-5 h-5 text-green-400" />}
-                                            {isWrong && <XCircle className="w-5 h-5 text-red-400" />}
+                                            {isCorrect && <CheckCircle className="w-5 h-5 text-success" />}
+                                            {isWrong && <XCircle className="w-5 h-5 text-error" />}
                                         </button>
                                     );
                                 })}

@@ -11,8 +11,8 @@ const steps = [
   {
     n: "01",
     icon: BookOpen,
-    title: "Learn in 5-minute bites",
-    body: "30 lessons from “What is a share?” to options and valuation. Plain language, real Indian examples, no jargon walls.",
+    title: "Learn in short, clear lessons",
+    body: "30 lessons from “What is the stock market?” all the way to advanced topics. Plain language, real Indian examples, no jargon walls.",
   },
   {
     n: "02",
@@ -38,7 +38,7 @@ function Visual({ i }: { i: number }) {
   if (i === 0)
     return (
       <div className="space-y-3">
-        {["What is a share?", "How the stock market works", "Reading a price chart", "What is a P/E ratio?"].map((t, k) => (
+        {["What is the Stock Market?", "Understanding Stocks & Shares", "How to Buy & Sell Stocks", "Reading Stock Quotes"].map((t, k) => (
           <motion.div
             key={t}
             initial={{ opacity: 0, x: -20 }}
@@ -48,7 +48,7 @@ function Visual({ i }: { i: number }) {
           >
             <span className="text-sm">{t}</span>
             <span className={cn("font-mono text-[11px]", k < 3 ? "text-foreground" : "text-muted-foreground")}>
-              {k < 3 ? "✓ done" : "5 min"}
+              {k < 3 ? "✓ done" : "up next"}
             </span>
           </motion.div>
         ))}

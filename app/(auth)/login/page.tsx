@@ -1,160 +1,116 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import Link from 'next/link';
-import { ArrowRight, Mail, Lock, Eye, EyeOff } from 'lucide-react';
-import { NavBar } from '@/components/landing/nav-bar';
-import { Card, CardContent } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Button } from '@/components/ui/button';
-import { LiveTicker } from '@/components/ui/live-ticker';
+import { useState } from "react";
+import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
+import { AlertCircle, ArrowRight, Eye, EyeOff, Loader2, Lock, Mail } from "lucide-react";
+import { AuthShell, Divider, Field, SocialButtons } from "@/components/auth/auth-shell";
 
 export default function LoginPage() {
-  const router = useRouter();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState('');
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [show, setShow] = useState(false);
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError('');
+    setError("");
     setLoading(true);
-
     try {
-      const res = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim(), password }),
       });
-
-      if (!res.ok) {
-        const data = await res.json();
-        throw new Error(data.error || 'Login failed');
-      }
-
-      const data = await res.json();
-      localStorage.setItem('accessToken', data.accessToken);
-
-      window.location.href = '/dashboard';
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Could not sign you in. Please try again.");
+      localStorage.setItem("accessToken", data.accessToken);
+      window.location.href = "/dashboard";
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Login failed');
-    } finally {
+      setError(err instanceof Error ? err.message : "Could not sign you in. Please try again.");
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground selection:bg-primary selection:text-black flex flex-col">
-      <NavBar />
+    <AuthShell
+      title="Welcome back."
+      subtitle="Pick up right where you left off."
+      footer={
+        <>
+          New to LearnVestX?{" "}
+          <Link href="/signup" className="font-medium text-foreground underline-offset-4 hover:underline">
+            Create a free account
+          </Link>
+        </>
+      }
+    >
+      <SocialButtons />
+      <Divider />
+      <form onSubmit={handleLogin} className="space-y-5" noValidate={false}>
+        <Field
+          id="email"
+          label="Email"
+          icon={Mail}
+          type="email"
+          placeholder="you@gmail.com"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          required
+          autoComplete="email"
+          autoFocus
+        />
+        <Field
+          id="password"
+          label="Password"
+          icon={Lock}
+          type={show ? "text" : "password"}
+          placeholder="Your password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          required
+          autoComplete="current-password"
+          right={
+            <button
+              type="button"
+              onClick={() => setShow((s) => !s)}
+              className="flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              aria-label={show ? "Hide password" : "Show password"}
+            >
+              {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
+          }
+        />
 
-      <main className="flex-grow flex pt-[72px]">
-        {/* Left: Form (50%) */}
-        <div className="w-full lg:w-1/2 flex items-center justify-center p-6 sm:p-12">
-          <div className="max-w-md w-full">
-            <div className="mb-8">
-              <h1 className="text-4xl md:text-5xl font-display font-bold leading-none mb-4 tracking-tight">
-                Welcome back.
-              </h1>
-              <p className="text-lg text-muted-foreground">
-                Sign in to continue your investment journey.
-              </p>
-            </div>
+        <AnimatePresence>
+          {error && (
+            <motion.div
+              initial={{ opacity: 0, height: 0, x: 0 }}
+              animate={{ opacity: 1, height: "auto", x: [0, -6, 6, -4, 4, 0] }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.4 }}
+              role="alert"
+              className="flex items-start gap-2.5 rounded-xl border border-error/30 bg-error/10 px-4 py-3 text-sm text-error"
+            >
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+              {error}
+            </motion.div>
+          )}
+        </AnimatePresence>
 
-            <form onSubmit={handleLogin} className="space-y-6">
-              <div className="space-y-2 relative">
-                <Label htmlFor="email">Email Address</Label>
-                <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                  <Input
-                    id="email"
-                    type="email"
-                    placeholder="you@example.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                    className="pl-10 h-12 bg-background border-border/40 focus-visible:ring-primary"
-                    autoComplete="email"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <Label htmlFor="password">Password</Label>
-                  <a href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
-                    Forgot password?
-                  </a>
-                </div>
-                <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                  <Input
-                    id="password"
-                    type={showPassword ? 'text' : 'password'}
-                    placeholder="••••••••"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                    className="pl-10 pr-10 h-12 bg-background border-border/40 focus-visible:ring-primary"
-                    autoComplete="current-password"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-                  </button>
-                </div>
-              </div>
-
-              {error && (
-                <p className="text-sm text-destructive">{error}</p>
-              )}
-
-              <Button
-                type="submit"
-                disabled={loading}
-                className="w-full h-12 bg-foreground text-background hover:bg-foreground/90 font-semibold text-base flex items-center justify-center gap-2 rounded-xl transition-colors"
-              >
-                {loading ? 'Signing in...' : 'Sign In'}
-                <ArrowRight size={18} />
-              </Button>
-            </form>
-
-            <p className="mt-8 text-center text-muted-foreground">
-              Don't have an account?{' '}
-              <Link href="/signup" className="text-foreground hover:text-primary transition-colors font-medium">
-                Sign up
-              </Link>
-            </p>
-          </div>
-        </div>
-
-        {/* Right: Portfolio Card Visual (50%) */}
-        <div className="hidden lg:flex w-1/2 bg-card border-l border-border/20 items-center justify-center p-12 relative overflow-hidden">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-          
-          <div className="bg-background border border-border p-8 rounded-[1rem] relative overflow-hidden group shadow-2xl w-full max-w-lg z-10">
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-            <LiveTicker initialValue={100000.00} label="Virtual Portfolio Value" />
-            
-            <div className="mt-8 pt-8 border-t border-border/40 grid grid-cols-2 gap-6">
-              <div>
-                <div className="text-xs text-muted-foreground mb-2 uppercase tracking-widest font-semibold">Today's P&L</div>
-                <div className="text-2xl font-mono text-error tabular-nums font-bold">-<span className="font-sans">₹</span>1,240.50</div>
-              </div>
-              <div>
-                <div className="text-xs text-muted-foreground mb-2 uppercase tracking-widest font-semibold">Available Margin</div>
-                <div className="text-2xl font-mono text-foreground tabular-nums font-bold"><span className="font-sans">₹</span>82,400.00</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </main>
-    </div>
+        <button type="submit" disabled={loading} className="btn-primary group h-12 w-full rounded-xl text-[15px]">
+          {loading ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" /> Signing in…
+            </>
+          ) : (
+            <>
+              Sign in <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </>
+          )}
+        </button>
+      </form>
+    </AuthShell>
   );
 }

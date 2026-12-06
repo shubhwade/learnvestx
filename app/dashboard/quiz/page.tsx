@@ -36,9 +36,9 @@ export default function QuizzesListPage() {
   };
 
   const categoryConfig: Record<string, { color: string; bgColor: string }> = {
-    BEGINNER: { color: "text-green-400", bgColor: "bg-green-500/10" },
-    INTERMEDIATE: { color: "text-blue-400", bgColor: "bg-blue-500/10" },
-    ADVANCED: { color: "text-purple-400", bgColor: "bg-purple-500/10" }
+    BEGINNER: { color: "text-success", bgColor: "bg-success/10" },
+    INTERMEDIATE: { color: "text-foreground", bgColor: "bg-foreground/10" },
+    ADVANCED: { color: "text-foreground", bgColor: "bg-foreground/10" }
   };
 
   if (loading) {
@@ -68,7 +68,7 @@ export default function QuizzesListPage() {
           <p className="text-muted-foreground mt-2">Test your financial knowledge and earn certificates</p>
         </div>
         <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-card border border-border/40">
-          <Trophy className="w-5 h-5 text-yellow-400" />
+          <Trophy className="w-5 h-5 text-foreground" />
           <span className="text-foreground text-sm font-semibold font-mono">
             {quizzes.filter(q => q.passed).length}/{quizzes.length} Passed
           </span>
@@ -83,7 +83,7 @@ export default function QuizzesListPage() {
           return (
             <Link key={quiz.id} href={`/dashboard/quiz/${quiz.id}`} className="block group">
               <div className={`h-full p-6 rounded-xl border transition-all duration-200 active:scale-[0.98] ${quiz.passed
-                  ? 'bg-green-500/5 border-green-500/30 group-hover:border-green-500/50 group-hover:bg-green-500/10'
+                  ? 'bg-success/5 border-success/30 group-hover:border-success/50 group-hover:bg-success/10'
                   : 'bg-card border-border/40 group-hover:border-border group-hover:brightness-110 shadow-sm hover:shadow-md'
                 }`}>
                 {/* Header */}
@@ -91,7 +91,7 @@ export default function QuizzesListPage() {
                   <div className="flex items-center gap-2">
                     <BookOpen className={`w-5 h-5 ${config.color}`} />
                     {quiz.passed && (
-                      <span className="flex items-center gap-1 text-xs font-semibold font-mono text-green-400 bg-green-500/20 px-2 py-0.5 rounded-full">
+                      <span className="flex items-center gap-1 text-xs font-semibold font-mono text-success bg-success/20 px-2 py-0.5 rounded-full">
                         <CheckCircle2 className="w-3 h-3" />
                         Passed
                       </span>
@@ -133,7 +133,7 @@ export default function QuizzesListPage() {
                 </div>
 
                 {/* Reward Badge */}
-                <div className="mt-4 flex items-center gap-1 text-xs text-yellow-400 font-mono">
+                <div className="mt-4 flex items-center gap-1 text-xs text-foreground font-mono">
                   <Star className="w-3 h-3" />
                   <span>+100 points on pass</span>
                 </div>

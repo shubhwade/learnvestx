@@ -21,7 +21,7 @@ export const faqs = [
   },
   {
     q: "I know nothing about investing. Where do I start?",
-    a: "Start with the Beginner lessons in order — each takes about five minutes. Take the quiz after, then make your first small trade in the simulator. Our docs have a 10-minute getting-started path.",
+    a: "Start with the Beginner lessons in order — each is a short, plain-English read. Take the quiz after, then make your first small trade in the simulator. Our docs have a step-by-step getting-started guide.",
   },
   {
     q: "Can I start over if my portfolio goes badly?",

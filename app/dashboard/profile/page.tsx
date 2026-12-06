@@ -78,7 +78,7 @@ export default function ProfilePage() {
           <h3 className="mb-4 text-lg font-semibold font-display tracking-tight text-foreground">Stats</h3>
           <div className="space-y-4">
             <div className="flex items-start gap-3">
-              <Trophy className="w-5 h-5 text-yellow-400 shrink-0 mt-0.5" />
+              <Trophy className="w-5 h-5 text-foreground shrink-0 mt-0.5" />
               <div>
                 <p className="text-sm text-muted-foreground">Total Points</p>
                 <p className="font-semibold text-foreground font-mono">{user.totalPoints.toLocaleString()}</p>
@@ -86,7 +86,7 @@ export default function ProfilePage() {
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <Wallet className="w-5 h-5 text-green-400 shrink-0 mt-0.5" />
+              <Wallet className="w-5 h-5 text-success shrink-0 mt-0.5" />
               <div>
                 <p className="text-sm text-muted-foreground">Virtual Balance</p>
                 <p className="font-semibold text-foreground font-mono">₹{Number(user.virtualBalance).toLocaleString()}</p>
@@ -94,7 +94,7 @@ export default function ProfilePage() {
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <Award className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
+              <Award className="w-5 h-5 text-foreground shrink-0 mt-0.5" />
               <div>
                 <p className="text-sm text-muted-foreground">Certificates</p>
                 <p className="font-semibold text-foreground font-mono">{loading ? '...' : certificates.length}</p>

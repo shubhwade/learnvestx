@@ -2,12 +2,12 @@ import Link from "next/link";
 
 export default function AboutPage() {
     return (
-        <div className="min-h-screen bg-black text-white">
+        <div className="min-h-screen bg-background text-foreground">
             {/* Header */}
-            <header className="border-b border-white/10 py-4 px-6">
+            <header className="border-b border-foreground/10 py-4 px-6">
                 <div className="max-w-4xl mx-auto flex items-center justify-between">
                     <Link href="/" className="text-xl font-bold">LearnVestX</Link>
-                    <Link href="/login" className="px-4 py-2 bg-white text-black rounded-lg font-medium text-sm">
+                    <Link href="/login" className="px-4 py-2 bg-foreground text-background rounded-lg font-medium text-sm">
                         Get Started
                     </Link>
                 </div>
@@ -17,9 +17,9 @@ export default function AboutPage() {
             <main className="max-w-4xl mx-auto py-16 px-6">
                 <h1 className="text-4xl font-bold mb-8">About LearnVestX</h1>
 
-                <div className="space-y-8 text-white/70">
+                <div className="space-y-8 text-foreground/70">
                     <section>
-                        <h2 className="text-2xl font-semibold text-white mb-4">Our Mission</h2>
+                        <h2 className="text-2xl font-semibold text-foreground mb-4">Our Mission</h2>
                         <p className="leading-relaxed">
                             LearnVestX is on a mission to democratize financial education in India. We believe everyone
                             deserves access to quality investment education without risking their hard-earned money.
@@ -28,7 +28,7 @@ export default function AboutPage() {
                     </section>
 
                     <section>
-                        <h2 className="text-2xl font-semibold text-white mb-4">What We Offer</h2>
+                        <h2 className="text-2xl font-semibold text-foreground mb-4">What We Offer</h2>
                         <ul className="space-y-3 list-disc list-inside">
                             <li>Virtual stock trading with ₹1,00,000 simulated money</li>
                             <li>SIP calculator to plan your investments</li>
@@ -40,7 +40,7 @@ export default function AboutPage() {
                     </section>
 
                     <section>
-                        <h2 className="text-2xl font-semibold text-white mb-4">Why Choose Us?</h2>
+                        <h2 className="text-2xl font-semibold text-foreground mb-4">Why Choose Us?</h2>
                         <p className="leading-relaxed">
                             Unlike traditional courses that only teach theory, LearnVestX provides a hands-on
                             learning experience. Practice trading with real market conditions, make mistakes
@@ -49,7 +49,7 @@ export default function AboutPage() {
                     </section>
 
                     <section>
-                        <h2 className="text-2xl font-semibold text-white mb-4">Our Team</h2>
+                        <h2 className="text-2xl font-semibold text-foreground mb-4">Our Team</h2>
                         <p className="leading-relaxed">
                             Built by finance enthusiasts and technologists who understand the challenges
                             faced by new investors in India. We're committed to making financial literacy
@@ -59,7 +59,7 @@ export default function AboutPage() {
                 </div>
 
                 <div className="mt-12">
-                    <Link href="/signup" className="px-6 py-3 bg-white text-black font-medium rounded-lg inline-block">
+                    <Link href="/signup" className="px-6 py-3 bg-foreground text-background font-medium rounded-lg inline-block">
                         Start Learning Free →
                     </Link>
                 </div>

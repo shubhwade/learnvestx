@@ -40,9 +40,9 @@ export function AdPlaceholder({ label = "Advertisement" }: { label?: string }) {
     }
 
     return (
-        <div className="p-4 rounded-lg bg-white/5 border border-dashed border-white/20 text-center">
-            <p className="text-xs text-white/30">{label}</p>
-            <p className="text-xs text-white/20">Ad will appear here</p>
+        <div className="p-4 rounded-lg bg-foreground/5 border border-dashed border-foreground/20 text-center">
+            <p className="text-xs text-foreground/30">{label}</p>
+            <p className="text-xs text-foreground/20">Ad will appear here</p>
         </div>
     );
 }

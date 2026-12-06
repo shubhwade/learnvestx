@@ -123,13 +123,13 @@ export function AICopilot() {
                     {/* Header */}
                     <div className="p-4 bg-background/20 border-b border-border/40 flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center">
+                            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-foreground to-foreground flex items-center justify-center">
                                 <Bot className="w-5 h-5 text-foreground" />
                             </div>
                             <div>
                                 <h3 className="font-semibold text-foreground font-display">Dr. Finance</h3>
-                                <p className="text-xs text-green-400 flex items-center gap-1 font-mono">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
+                                <p className="text-xs text-success flex items-center gap-1 font-mono">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-success" />
                                     Online
                                 </p>
                             </div>
@@ -203,11 +203,11 @@ export function AICopilot() {
             {/* Toggle Button */}
             <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="pointer-events-auto group relative flex items-center justify-center w-14 h-14 bg-gradient-to-tr from-indigo-500 to-purple-600 text-foreground rounded-full shadow-lg hover:scale-110 active:scale-95 transition-all duration-300"
+                className="pointer-events-auto group relative flex items-center justify-center w-14 h-14 bg-gradient-to-tr from-foreground to-foreground text-foreground rounded-full shadow-lg hover:scale-110 active:scale-95 transition-all duration-300"
             >
                 {isOpen ? <ChevronDown className="w-7 h-7" /> : <Sparkles className="w-6 h-6" />}
                 {!isOpen && (
-                    <span className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-foreground text-xs font-bold flex items-center justify-center rounded-full border-2 border-background">
+                    <span className="absolute -top-1 -right-1 w-5 h-5 bg-error text-background text-xs font-bold flex items-center justify-center rounded-full border-2 border-background">
                         1
                     </span>
                 )}

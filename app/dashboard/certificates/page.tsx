@@ -211,7 +211,7 @@ export default function CertificatesPage() {
                   <div className="flex items-center gap-3 mb-2">
                     <h3 className="text-lg font-semibold text-foreground font-display group-hover:text-foreground/90">{cert.title}</h3>
                     {cert.free ? (
-                      <span className="text-xs font-semibold font-mono text-green-400 bg-green-500/10 px-2 py-0.5 rounded">FREE</span>
+                      <span className="text-xs font-semibold font-mono text-success bg-success/10 px-2 py-0.5 rounded">FREE</span>
                     ) : (
                       <span className="text-xs font-semibold font-mono text-muted-foreground bg-background border border-border/40 px-2 py-0.5 rounded">{cert.fee}</span>
                     )}
@@ -249,7 +249,7 @@ export default function CertificatesPage() {
 
       {/* Tip */}
       <div className="p-5 rounded-2xl bg-card border border-border/40 text-sm text-muted-foreground flex items-start gap-3">
-        <Star className="w-5 h-5 text-yellow-400 shrink-0 mt-0.5" />
+        <Star className="w-5 h-5 text-foreground shrink-0 mt-0.5" />
         <p>
           <strong className="text-foreground font-display font-semibold">Learning tip:</strong> Most online platforms allow free course audit access. You can review the complete curriculum for free, opting to pay only if you require a verified completion certificate.
         </p>

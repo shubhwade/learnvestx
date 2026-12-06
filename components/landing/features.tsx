@@ -65,7 +65,7 @@ export function Features() {
         {/* Lessons */}
         <Reveal className="md:col-span-2" delay={0.08}>
           <SpotlightCard className="h-full">
-            <CardHead icon={BookOpen} title="30 micro-lessons" body="Beginner → Intermediate → Advanced. Five minutes each." />
+            <CardHead icon={BookOpen} title="30 micro-lessons" body="Beginner → Intermediate → Advanced. Short, plain-English reads." />
             <div className="space-y-3 px-7 pb-7">
               {[
                 ["Beginner", 100],

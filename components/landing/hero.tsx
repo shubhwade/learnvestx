@@ -172,7 +172,7 @@ export function Hero() {
             </span>
             <div className="text-left">
               <div className="text-[11px] text-muted-foreground">Lesson 4 of 30</div>
-              <div className="text-sm font-medium">What is a P/E ratio?</div>
+              <div className="text-sm font-medium">Reading Stock Quotes</div>
               <div className="mt-1.5 h-1 w-36 overflow-hidden rounded-full bg-muted">
                 <motion.div
                   className="h-full rounded-full bg-foreground"

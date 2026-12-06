@@ -88,23 +88,23 @@ export default function ChallengesPage() {
   }> = {
     EASY: {
       icon: Zap,
-      color: "text-green-400",
-      bgColor: "bg-green-500/10",
-      borderColor: "border-green-500/30",
+      color: "text-success",
+      bgColor: "bg-success/10",
+      borderColor: "border-success/30",
       label: "Easy"
     },
     MEDIUM: {
       icon: Target,
-      color: "text-blue-400",
-      bgColor: "bg-blue-500/10",
-      borderColor: "border-blue-500/30",
+      color: "text-foreground",
+      bgColor: "bg-foreground/10",
+      borderColor: "border-foreground/30",
       label: "Medium"
     },
     HARD: {
       icon: Trophy,
-      color: "text-purple-400",
-      bgColor: "bg-purple-500/10",
-      borderColor: "border-purple-500/30",
+      color: "text-foreground",
+      bgColor: "bg-foreground/10",
+      borderColor: "border-foreground/30",
       label: "Hard"
     }
   };
@@ -167,7 +167,7 @@ export default function ChallengesPage() {
           <p className="text-muted-foreground mt-2">Complete goals to earn points and level up your skills</p>
         </div>
         <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-card border border-border/40">
-          <Star className="w-5 h-5 text-yellow-400" />
+          <Star className="w-5 h-5 text-foreground" />
           <span className="text-foreground text-sm font-semibold font-mono">
             {challenges.filter(c => isCompleted(c)).length}/{challenges.length} Completed
           </span>
@@ -204,7 +204,7 @@ export default function ChallengesPage() {
                   <div
                     key={challenge.id}
                     className={`group p-6 rounded-xl border transition-all ${completed
-                      ? 'bg-green-500/5 border-green-500/30'
+                      ? 'bg-success/5 border-success/30'
                       : started
                         ? `${config.bgColor} ${config.borderColor}`
                         : 'bg-card border-border/40 hover:border-border'
@@ -215,7 +215,7 @@ export default function ChallengesPage() {
                       <div className="flex items-center gap-2">
                         <Icon className={`w-5 h-5 ${config.color}`} />
                         {completed && (
-                          <span className="flex items-center gap-1 text-xs font-semibold font-mono text-green-400 bg-green-500/20 px-2 py-0.5 rounded-full">
+                          <span className="flex items-center gap-1 text-xs font-semibold font-mono text-success bg-success/20 px-2 py-0.5 rounded-full">
                             <CheckCircle2 className="w-3 h-3" />
                             Completed
                           </span>
@@ -238,7 +238,7 @@ export default function ChallengesPage() {
                       </div>
                       <div className="h-2 rounded bg-background border border-border/40 overflow-hidden">
                         <div
-                          className={`h-full rounded transition-all duration-500 ${completed ? 'bg-green-400' : config.color.replace('text-', 'bg-')
+                          className={`h-full rounded transition-all duration-500 ${completed ? 'bg-success' : config.color.replace('text-', 'bg-')
                             }`}
                           style={{ width: `${progress}%` }}
                         />
@@ -277,7 +277,7 @@ export default function ChallengesPage() {
                       )}
 
                       {completed && (
-                        <span className="flex items-center gap-1 text-xs text-green-400 font-mono font-semibold">
+                        <span className="flex items-center gap-1 text-xs text-success font-mono font-semibold">
                           <Trophy className="w-3 h-3" />
                           +{challenge.rewardPoints} earned
                         </span>

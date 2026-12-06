@@ -50,7 +50,7 @@ export function FinalCta() {
             <SplitText text="Your future self will thank you." inView />
           </h2>
           <p className="mx-auto mt-6 max-w-md text-background/60">
-            Start with five minutes today. Lesson one is waiting, and so is your ₹1,00,000.
+            Start with one lesson today. It is waiting for you, and so is your ₹1,00,000.
           </p>
           <div className="mt-10 flex justify-center">
             <Magnetic>

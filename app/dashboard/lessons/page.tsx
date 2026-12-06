@@ -46,20 +46,20 @@ export default function LessonsPage() {
   }> = {
     BEGINNER: {
       icon: BookOpen,
-      color: "text-green-400",
-      bgColor: "bg-green-500/10",
+      color: "text-success",
+      bgColor: "bg-success/10",
       duration: "15 min"
     },
     INTERMEDIATE: {
       icon: TrendingUp,
-      color: "text-blue-400",
-      bgColor: "bg-blue-500/10",
+      color: "text-foreground",
+      bgColor: "bg-foreground/10",
       duration: "30 min"
     },
     ADVANCED: {
       icon: Award,
-      color: "text-purple-400",
-      bgColor: "bg-purple-500/10",
+      color: "text-foreground",
+      bgColor: "bg-foreground/10",
       duration: "60 min"
     }
   };
@@ -146,14 +146,14 @@ export default function LessonsPage() {
               {categoryLessons.map((lesson) => (
                 <Link key={lesson.id} href={`/dashboard/lessons/${lesson.id}`}>
                   <div className={`group h-full p-6 rounded-xl border transition-all cursor-pointer ${lesson.completed
-                      ? 'bg-green-500/5 border-green-500/30 hover:bg-green-500/10'
+                      ? 'bg-success/5 border-success/30 hover:bg-success/10'
                       : 'bg-card border-border/40 hover:border-border'
                     }`}>
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2">
                         <Icon className={`w-5 h-5 ${config.color}`} />
                         {lesson.completed && (
-                          <span className="flex items-center gap-1 text-xs font-semibold font-mono text-green-400 bg-green-500/20 px-2 py-0.5 rounded-full">
+                          <span className="flex items-center gap-1 text-xs font-semibold font-mono text-success bg-success/20 px-2 py-0.5 rounded-full">
                             <CheckCircle2 className="w-3 h-3" />
                             Completed
                           </span>

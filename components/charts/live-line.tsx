@@ -113,11 +113,22 @@ export function LiveLine({
     <div className={cn("relative h-full w-full", className)} aria-hidden>
       <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible">
         <defs>
+          <clipPath id={`c${id}`}>
+            <motion.rect
+              x="-10"
+              y="-10"
+              height={H + 20}
+              initial={{ width: draw && !reduce ? 0 : W + 20 }}
+              animate={{ width: W + 20 }}
+              transition={{ duration: 1.6, ease: [0.65, 0, 0.35, 1] }}
+            />
+          </clipPath>
           <linearGradient id={`g${id}`} x1="0" x2="0" y1="0" y2="1">
             <stop offset="0%" stopColor={color} stopOpacity="0.22" />
             <stop offset="100%" stopColor={color} stopOpacity="0" />
           </linearGradient>
         </defs>
+        <g clipPath={`url(#c${id})`}>
         {fill && (
           <motion.path
             d={area}
@@ -136,10 +147,8 @@ export function LiveLine({
           vectorEffect="non-scaling-stroke"
           strokeLinecap="round"
           style={{ transition: "d 0.8s ease-out" }}
-          initial={draw && !reduce ? { pathLength: 0 } : false}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 1.6, ease: [0.65, 0, 0.35, 1] }}
         />
+        </g>
       </svg>
       {dot && (
         <motion.span

@@ -52,7 +52,7 @@ export function MicroCelebration({
               ease: [0.16, 1, 0.3, 1],
             }}
             style={{ willChange: "transform, opacity" }}
-            className="pointer-events-none absolute -right-1 -top-1 flex items-center gap-1 rounded-full bg-background px-1.5 py-0.5 text-[10px] font-mono font-semibold text-green-400 ring-1 ring-green-500/30 shadow-lg"
+            className="pointer-events-none absolute -right-1 -top-1 flex items-center gap-1 rounded-full bg-background px-1.5 py-0.5 text-[10px] font-mono font-semibold text-success ring-1 ring-success/30 shadow-lg"
             aria-live="polite"
           >
             <CheckCircle2 className="h-3 w-3" />

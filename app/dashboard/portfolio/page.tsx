@@ -72,7 +72,7 @@ export default function PortfolioPage() {
                       <td className="px-6 py-4 text-right text-muted-foreground font-mono">₹{avgPrice.toFixed(2)}</td>
                       <td className="px-6 py-4 text-right text-foreground font-mono">₹{currentPrice.toFixed(2)}</td>
                       <td className="px-6 py-4 text-right font-medium text-foreground font-mono">₹{value.toFixed(2)}</td>
-                      <td className={`px-6 py-4 text-right font-semibold font-mono ${pnl >= 0 ? 'text-green-400' : 'text-red-400'}`}>
+                      <td className={`px-6 py-4 text-right font-semibold font-mono ${pnl >= 0 ? 'text-success' : 'text-error'}`}>
                         {pnl >= 0 ? '+' : ''}₹{pnl.toFixed(2)} ({pct.toFixed(2)}%)
                       </td>
                     </tr>
@@ -106,18 +106,18 @@ export default function PortfolioPage() {
             {transactions.map((tx) => (
               <div key={tx.id} className="px-6 py-4 flex items-center justify-between hover:bg-background/40 transition-colors">
                 <div className="flex items-center gap-4">
-                  <div className={`w-10 h-10 rounded-full flex items-center justify-center ${tx.type === 'BUY' ? 'bg-green-500/20' : 'bg-red-500/20'
+                  <div className={`w-10 h-10 rounded-full flex items-center justify-center ${tx.type === 'BUY' ? 'bg-success/20' : 'bg-error/20'
                     }`}>
                     {tx.type === 'BUY' ? (
-                      <TrendingUp className="w-5 h-5 text-green-400" />
+                      <TrendingUp className="w-5 h-5 text-success" />
                     ) : (
-                      <TrendingDown className="w-5 h-5 text-red-400" />
+                      <TrendingDown className="w-5 h-5 text-error" />
                     )}
                   </div>
                   <div>
                     <p className="font-medium text-foreground">{tx.stockSymbol}</p>
                     <p className="text-sm text-muted-foreground">
-                      <span className={tx.type === 'BUY' ? 'text-green-400' : 'text-red-400'}>{tx.type}</span>
+                      <span className={tx.type === 'BUY' ? 'text-success' : 'text-error'}>{tx.type}</span>
                       {' '}• <span className="font-mono">{tx.quantity}</span> shares
                     </p>
                   </div>

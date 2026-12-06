@@ -87,8 +87,12 @@ export default function StockSimulatorPage() {
     );
   }
 
-  const portfolioValue = Number(user.portfolioValue) || 0;
-  const virtualBalance = Number(user.virtualBalance) || 100000;
+  // Value holdings at the live simulated price (fall back to cost basis).
+  const portfolioValue = holdings.reduce((sum, h) => {
+    const live = stockPrices.find((p) => p.symbol === h.stockSymbol)?.price;
+    return sum + (live ?? Number(h.avgPrice)) * h.quantity;
+  }, 0);
+  const virtualBalance = Number(user.virtualBalance ?? 100000);
   const totalValue = portfolioValue + virtualBalance;
   const pnl = totalValue - 100000;
   const pnlPercent = (pnl / 100000) * 100;
@@ -117,10 +121,10 @@ export default function StockSimulatorPage() {
             <span className="text-sm text-muted-foreground">Total Value</span>
             <PieChart className="w-5 h-5 text-primary" />
           </div>
-          <p className="text-2xl font-bold text-foreground font-mono">₹{totalValue.toLocaleString()}</p>
-          <div className={`flex items-center gap-1 mt-2 text-sm font-mono ${pnl >= 0 ? 'text-green-400' : 'text-red-400'}`}>
+          <p className="text-2xl font-bold text-foreground font-mono">₹{Math.round(totalValue).toLocaleString("en-IN")}</p>
+          <div className={`flex items-center gap-1 mt-2 text-sm font-mono ${pnl >= 0 ? 'text-success' : 'text-error'}`}>
             {pnl >= 0 ? <TrendingUp className="w-4 h-4" /> : <TrendingDown className="w-4 h-4" />}
-            <span>{pnl >= 0 ? '+' : ''}₹{pnl.toLocaleString()} ({pnlPercent.toFixed(2)}%)</span>
+            <span>{pnl >= 0 ? '+' : '−'}₹{Math.abs(pnl).toLocaleString("en-IN", { maximumFractionDigits: 2 })} ({pnlPercent.toFixed(2)}%)</span>
           </div>
         </div>
 
@@ -140,7 +144,7 @@ export default function StockSimulatorPage() {
             <span className="text-sm text-muted-foreground">Portfolio</span>
             <TrendingUp className="w-5 h-5 text-foreground" />
           </div>
-          <p className="text-2xl font-bold text-foreground font-mono">₹{portfolioValue.toLocaleString()}</p>
+          <p className="text-2xl font-bold text-foreground font-mono">₹{Math.round(portfolioValue).toLocaleString("en-IN")}</p>
           <p className="text-sm text-muted-foreground mt-2 font-mono">{holdings.length} stocks</p>
         </div>
       </div>
@@ -150,7 +154,7 @@ export default function StockSimulatorPage() {
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
             <h2 className="text-xl font-semibold font-display tracking-tight">Live Market</h2>
-            <span className="flex items-center gap-1 text-xs text-green-400 bg-green-500/20 px-2 py-1 rounded-full font-mono">
+            <span className="flex items-center gap-1 text-xs text-success bg-success/20 px-2 py-1 rounded-full font-mono">
               <RefreshCw className="w-3 h-3 animate-spin" />
               Live
             </span>
@@ -170,15 +174,15 @@ export default function StockSimulatorPage() {
                   <div className="flex items-center justify-between mb-2">
                     <p className="font-semibold text-foreground text-sm font-sans">{stock.symbol}</p>
                     {isUp ? (
-                      <TrendingUp className="w-4 h-4 text-green-400" />
+                      <TrendingUp className="w-4 h-4 text-success" />
                     ) : (
-                      <TrendingDown className="w-4 h-4 text-red-400" />
+                      <TrendingDown className="w-4 h-4 text-error" />
                     )}
                   </div>
                   <p className="text-xs text-muted-foreground mb-2 truncate font-sans">{stockInfo?.name}</p>
                   <div className="flex items-center justify-between">
                     <p className="font-medium text-foreground text-sm font-mono">₹{stock.price.toLocaleString()}</p>
-                    <span className={`text-xs font-medium font-mono ${isUp ? 'text-green-400' : 'text-red-400'}`}>
+                    <span className={`text-xs font-medium font-mono ${isUp ? 'text-success' : 'text-error'}`}>
                       {isUp ? '+' : ''}{stock.changePercent.toFixed(2)}%
                     </span>
                   </div>
@@ -197,7 +201,7 @@ export default function StockSimulatorPage() {
               <h2 className="text-xl font-semibold font-display tracking-tight">Your Holdings</h2>
               <p className="text-sm text-muted-foreground mt-1 font-mono">{holdings.length} stocks in portfolio</p>
             </div>
-            <span className="px-3 py-1 rounded-full bg-green-500/20 text-green-400 text-xs font-mono">Live</span>
+            <span className="px-3 py-1 rounded-full bg-success/20 text-success text-xs font-mono">Live</span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
@@ -258,18 +262,18 @@ export default function StockSimulatorPage() {
             {transactions.slice(0, 5).map((tx) => (
               <div key={tx.id} className="px-6 py-4 flex items-center justify-between hover:bg-background/40 transition-colors">
                 <div className="flex items-center gap-4">
-                  <div className={`w-10 h-10 rounded-full flex items-center justify-center ${tx.type === 'BUY' ? 'bg-green-500/20' : 'bg-red-500/20'
+                  <div className={`w-10 h-10 rounded-full flex items-center justify-center ${tx.type === 'BUY' ? 'bg-success/20' : 'bg-error/20'
                     }`}>
                     {tx.type === 'BUY' ? (
-                      <TrendingUp className="w-5 h-5 text-green-400" />
+                      <TrendingUp className="w-5 h-5 text-success" />
                     ) : (
-                      <TrendingDown className="w-5 h-5 text-red-400" />
+                      <TrendingDown className="w-5 h-5 text-error" />
                     )}
                   </div>
                   <div>
                     <p className="font-medium text-foreground">{tx.stockSymbol}</p>
                     <p className="text-sm text-muted-foreground">
-                      <span className={tx.type === 'BUY' ? 'text-green-400' : 'text-red-400'}>{tx.type}</span>
+                      <span className={tx.type === 'BUY' ? 'text-success' : 'text-error'}>{tx.type}</span>
                       {' '}• <span className="font-mono">{tx.quantity}</span> shares
                     </p>
                   </div>

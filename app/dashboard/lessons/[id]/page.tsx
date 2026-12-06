@@ -118,9 +118,9 @@ export default function LessonDetailPage() {
   };
 
   const categoryConfig: Record<string, { icon: any; color: string; bgColor: string; duration: string }> = {
-    BEGINNER: { icon: BookOpen, color: "text-green-400", bgColor: "bg-green-500/10", duration: "15 min" },
-    INTERMEDIATE: { icon: TrendingUp, color: "text-blue-400", bgColor: "bg-blue-500/10", duration: "30 min" },
-    ADVANCED: { icon: Award, color: "text-purple-400", bgColor: "bg-purple-500/10", duration: "60 min" }
+    BEGINNER: { icon: BookOpen, color: "text-success", bgColor: "bg-success/10", duration: "15 min" },
+    INTERMEDIATE: { icon: TrendingUp, color: "text-foreground", bgColor: "bg-foreground/10", duration: "30 min" },
+    ADVANCED: { icon: Award, color: "text-foreground", bgColor: "bg-foreground/10", duration: "60 min" }
   };
 
   const renderMarkdown = (content: string) => {
@@ -134,7 +134,7 @@ export default function LessonDetailPage() {
       .replace(/^# (.*$)/gim, '<h1 class="text-3xl font-bold text-foreground font-display mt-6 mb-6">$1</h1>')
       // Bold and italic
       .replace(/\*\*(.*?)\*\*/g, '<strong class="text-foreground font-semibold">$1</strong>')
-      .replace(/\*Source: (.*?)\*/g, '<p class="text-green-400/80 text-sm mt-3 mb-6 italic border-l-2 border-green-400/50 pl-4">Source: $1</p>')
+      .replace(/\*Source: (.*?)\*/g, '<p class="text-success/80 text-sm mt-3 mb-6 italic border-l-2 border-success/50 pl-4">Source: $1</p>')
       .replace(/\*(.*?)\*/g, '<em class="text-muted-foreground">$1</em>')
       // Special characters
       .replace(/\u2713/g, '<span class="text-foreground font-bold">check</span>')
@@ -209,8 +209,8 @@ export default function LessonDetailPage() {
       {/* YouTube Resources */}
       <div className="p-6 rounded-2xl bg-card border border-border/40">
         <div className="flex items-center gap-3 mb-4">
-          <div className="p-2 rounded-lg bg-red-500/10">
-            <Youtube className="w-5 h-5 text-red-400" />
+          <div className="p-2 rounded-lg bg-error/10">
+            <Youtube className="w-5 h-5 text-error" />
           </div>
           <div>
             <h3 className="text-lg font-bold text-foreground font-display tracking-tight">Video Resources</h3>
@@ -225,16 +225,16 @@ export default function LessonDetailPage() {
               href={video.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 p-4 rounded-lg bg-background hover:bg-accent border border-border/40 hover:border-red-500/30 transition-all group"
+              className="flex items-center gap-3 p-4 rounded-lg bg-background hover:bg-accent border border-border/40 hover:border-error/30 transition-all group"
             >
-              <div className="p-2 rounded-lg bg-red-500/20">
-                <Play className="w-4 h-4 text-red-400" />
+              <div className="p-2 rounded-lg bg-error/20">
+                <Play className="w-4 h-4 text-error" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="font-medium text-foreground truncate group-hover:text-red-400">{video.title}</p>
+                <p className="font-medium text-foreground truncate group-hover:text-error">{video.title}</p>
                 <p className="text-sm text-muted-foreground">{video.channel}</p>
               </div>
-              <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-red-400" />
+              <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-error" />
             </a>
           ))}
         </div>
@@ -246,7 +246,7 @@ export default function LessonDetailPage() {
           onClick={handleMarkComplete}
           disabled={completed || marking}
           className={`flex-1 py-3 px-6 rounded font-semibold flex items-center justify-center gap-2 transition-all ${completed
-            ? 'bg-green-500/20 text-green-400 border border-green-500/30 font-mono'
+            ? 'bg-success/20 text-success border border-success/30 font-mono'
             : marking
               ? 'bg-foreground/50 text-background/50 cursor-wait'
               : 'bg-foreground text-background hover:bg-foreground/90'
