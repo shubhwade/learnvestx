@@ -1,42 +1,41 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Outfit, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/lib/auth-context";
 import { PHProvider } from "./providers/PostHogProvider";
 import PostHogPageView from "./providers/PostHogPageView";
 import { cn } from "@/lib/utils";
 
-const inter = Inter({ 
-  subsets: ["latin"], 
+const inter = Inter({
+  subsets: ["latin"],
   variable: "--font-inter",
-  display: 'swap',
+  display: "swap",
 });
 
-const outfit = Outfit({ 
-  subsets: ["latin"], 
-  variable: "--font-outfit",
-  display: 'swap',
-});
-
-const jetbrainsMono = JetBrains_Mono({ 
-  subsets: ["latin"], 
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
   variable: "--font-mono",
-  display: 'swap',
+  display: "swap",
 });
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://learnvestx.vercel.app";
 
 export const viewport: Viewport = {
-  width: 'device-width',
+  width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#0A0A0A',
+  themeColor: "#080808",
+  colorScheme: "dark",
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "LearnVestX - Master Investing Through Realistic Simulations",
-    template: "%s | LearnVestX"
+    default: "LearnVestX — Learn investing by doing",
+    template: "%s · LearnVestX",
   },
-  description: "Learn investing through realistic stock trading simulations, SIP calculators, micro-lessons, and gamified challenges. Practice with virtual money, master real skills. India's #1 Finance Learning Platform.",
+  description:
+    "Learn investing with ₹1,00,000 of virtual money. Bite-sized lessons, quizzes, a stock trading simulator, SIP calculator and challenges — zero risk.",
   keywords: [
     "stock trading simulator",
     "learn investing",
@@ -44,72 +43,39 @@ export const metadata: Metadata = {
     "SIP calculator",
     "finance education",
     "stock market learning",
-    "investment courses",
     "paper trading India",
     "financial literacy",
-    "stock market course"
   ],
-  authors: [{ name: "LearnVestX Team" }],
+  authors: [{ name: "LearnVestX" }],
   creator: "LearnVestX",
   publisher: "LearnVestX",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
+  robots: { index: true, follow: true },
   openGraph: {
-    type: 'website',
-    locale: 'en_IN',
-    url: 'https://learnvestx.com',
-    siteName: 'LearnVestX',
-    title: 'LearnVestX - Master Investing Through Realistic Simulations',
-    description: 'Learn investing through realistic stock trading simulations. Practice with ₹1,00,000 virtual money, master real skills.',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'LearnVestX - Finance Learning Platform',
-      },
-    ],
+    type: "website",
+    locale: "en_IN",
+    url: siteUrl,
+    siteName: "LearnVestX",
+    title: "LearnVestX — Learn investing by doing",
+    description: "Practice with ₹1,00,000 of virtual money. Learn the market, risk nothing.",
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'LearnVestX - Master Investing',
-    description: 'Learn investing through realistic simulations. Practice with virtual money, master real skills.',
-    images: ['/og-image.png'],
-    creator: '@learnvestx',
+    card: "summary_large_image",
+    title: "LearnVestX — Learn investing by doing",
+    description: "Practice with ₹1,00,000 of virtual money. Learn the market, risk nothing.",
   },
-  icons: {
-    icon: '/favicon.ico',
-    apple: '/apple-touch-icon.png',
-  },
-  manifest: '/manifest.json',
-  category: 'education',
+  manifest: "/manifest.json",
+  category: "education",
 };
 
-export default function RootLayout({
-  children
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={cn(inter.variable, outfit.variable, jetbrainsMono.variable, "font-sans dark")}>
-      <body className="antialiased selection:bg-[#333333] selection:text-white">
+    <html lang="en" className={cn(inter.variable, jetbrainsMono.variable, "dark relative")}>
+      <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         <PHProvider>
           <PostHogPageView />
-          <AuthProvider>
-            {children}
-          </AuthProvider>
+          <AuthProvider>{children}</AuthProvider>
         </PHProvider>
       </body>
     </html>
   );
 }
-
