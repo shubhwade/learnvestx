@@ -44,7 +44,7 @@ export default function OpengraphImage() {
           </div>
         </div>
         <div style={{ display: "flex", gap: 32, fontSize: 26, color: "#8E8C85" }}>
-          <span>₹1,00,000 virtual capital</span>
+          <span>1 lakh in virtual money</span>
           <span>·</span>
           <span>Lessons & quizzes</span>
           <span>·</span>

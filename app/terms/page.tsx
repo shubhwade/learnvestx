@@ -1,13 +1,9 @@
+import { MarketingShell } from "@/components/site/marketing-shell";
 import Link from "next/link";
 
 export default function TermsPage() {
     return (
-        <div className="min-h-screen bg-background text-foreground">
-            <header className="border-b border-foreground/10 py-4 px-6">
-                <div className="max-w-4xl mx-auto flex items-center justify-between">
-                    <Link href="/" className="text-xl font-bold">LearnVestX</Link>
-                </div>
-            </header>
+        <MarketingShell>
 
             <main className="max-w-4xl mx-auto py-16 px-6">
                 <h1 className="text-4xl font-bold mb-8">Terms of Service</h1>
@@ -65,6 +61,6 @@ export default function TermsPage() {
                     </section>
                 </div>
             </main>
-        </div>
+        </MarketingShell>
     );
 }

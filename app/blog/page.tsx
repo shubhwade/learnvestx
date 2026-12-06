@@ -1,3 +1,4 @@
+import { MarketingShell } from "@/components/site/marketing-shell";
 import Link from "next/link";
 
 const BLOG_POSTS = [
@@ -33,15 +34,7 @@ const BLOG_POSTS = [
 
 export default function BlogPage() {
     return (
-        <div className="min-h-screen bg-background text-foreground">
-            <header className="border-b border-foreground/10 py-4 px-6">
-                <div className="max-w-4xl mx-auto flex items-center justify-between">
-                    <Link href="/" className="text-xl font-bold">LearnVestX</Link>
-                    <Link href="/signup" className="px-4 py-2 bg-foreground text-background rounded-lg font-medium text-sm">
-                        Get Started
-                    </Link>
-                </div>
-            </header>
+        <MarketingShell>
 
             <main className="max-w-4xl mx-auto py-16 px-6">
                 <h1 className="text-4xl font-bold mb-4">Blog</h1>
@@ -74,6 +67,6 @@ export default function BlogPage() {
                     </Link>
                 </div>
             </main>
-        </div>
+        </MarketingShell>
     );
 }

@@ -1,38 +1,32 @@
-'use client';
+"use client";
 
-import { useEffect } from 'react';
+import { useEffect } from "react";
+import Link from "next/link";
+import { RotateCcw } from "lucide-react";
+import { LogoMark } from "@/components/brand/logo";
 
-export default function Error({
-    error,
-    reset,
-}: {
-    error: Error & { digest?: string };
-    reset: () => void;
-}) {
-    useEffect(() => {
-        // Log error to analytics/monitoring service
-        console.error('Application error:', error);
-    }, [error]);
+export default function Error({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
+  useEffect(() => {
+    console.error("Application error:", error);
+  }, [error]);
 
-    return (
-        <div className="min-h-screen bg-background flex items-center justify-center p-6">
-            <div className="max-w-md w-full text-center">
-                <div className="w-16 h-16 mx-auto bg-foreground/10 rounded-full flex items-center justify-center mb-6">
-                    <svg className="w-8 h-8 text-foreground/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                    </svg>
-                </div>
-                <h2 className="text-2xl font-bold text-foreground mb-2">Something went wrong!</h2>
-                <p className="text-foreground/50 mb-6">
-                    An unexpected error occurred. Please try again.
-                </p>
-                <button
-                    onClick={reset}
-                    className="px-6 py-3 bg-foreground text-background font-medium rounded-lg hover:bg-foreground/90 transition-colors"
-                >
-                    Try Again
-                </button>
-            </div>
+  return (
+    <div className="relative flex min-h-[70vh] items-center justify-center p-6">
+      <div className="relative max-w-md text-center">
+        <div className="mx-auto mb-8 w-fit">
+          <LogoMark size={48} />
         </div>
-    );
+        <h2 className="display text-4xl">Something went wrong.</h2>
+        <p className="mt-4 text-muted-foreground">
+          An unexpected error occurred. Your portfolio and progress are safe — try again, or head home.
+        </p>
+        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <button onClick={reset} className="btn-primary h-11">
+            <RotateCcw className="h-4 w-4" /> Try again
+          </button>
+          <Link href="/" className="btn-secondary h-11">Go home</Link>
+        </div>
+      </div>
+    </div>
+  );
 }

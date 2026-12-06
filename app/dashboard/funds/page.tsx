@@ -1,9 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { LineChart, Line, ResponsiveContainer, XAxis, Tooltip } from "recharts";
 
 type Fund = { id: string; name: string; amount: number; months: number; expected: number };

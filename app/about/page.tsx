@@ -1,17 +1,9 @@
+import { MarketingShell } from "@/components/site/marketing-shell";
 import Link from "next/link";
 
 export default function AboutPage() {
     return (
-        <div className="min-h-screen bg-background text-foreground">
-            {/* Header */}
-            <header className="border-b border-foreground/10 py-4 px-6">
-                <div className="max-w-4xl mx-auto flex items-center justify-between">
-                    <Link href="/" className="text-xl font-bold">LearnVestX</Link>
-                    <Link href="/login" className="px-4 py-2 bg-foreground text-background rounded-lg font-medium text-sm">
-                        Get Started
-                    </Link>
-                </div>
-            </header>
+        <MarketingShell>
 
             {/* Content */}
             <main className="max-w-4xl mx-auto py-16 px-6">
@@ -64,6 +56,6 @@ export default function AboutPage() {
                     </Link>
                 </div>
             </main>
-        </div>
+        </MarketingShell>
     );
 }
